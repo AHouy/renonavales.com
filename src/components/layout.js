@@ -1,5 +1,4 @@
 import * as React from "react";
-import { Link } from "gatsby";
 import { Container } from "react-bootstrap";
 
 import { container, frame } from "./layout.module.css";
