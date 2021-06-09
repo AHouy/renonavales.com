@@ -5,12 +5,14 @@ import { Col, Row } from "react-bootstrap";
 import { useSiteMetadata } from "../common/use-site-metadata";
 import Layout from "../components/layout";
 
-const Home = ({}) => {
+const Home = () => {
   const { title } = useSiteMetadata();
   return (
     <Layout>
       <h1 className="mb-5" style={{ fontSize: "80px" }}>
-        👾
+        <span role="img" aria-label="alien">
+          👾
+        </span>
       </h1>
       <h1 className="w-100 glow">{title}</h1>
       <p className="mb-5">Save the world!</p>
