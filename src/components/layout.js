@@ -1,16 +1,34 @@
 import * as React from "react";
+import { Link } from "gatsby";
 import { Container } from "react-bootstrap";
 
 import { container, frame } from "./layout.module.css";
+import Marquee from "../components/marquee";
 
-// import "@fontsource/press-start-2p.css"
+const Layout = ({ children, home }) => {
+  let containerClassName = "text-center";
+  if (home) containerClassName += " h-100";
 
-const Layout = ({ pageTitle, children }) => {
   return (
     <div className={frame}>
       <main className={container}>
-        <Container className="text-center h-100">{children}</Container>
+        <Container className={containerClassName}>
+          {home ? null : (
+            <>
+              <Link to="/home/">BACK</Link>
+              <br />
+            </>
+          )}
+          {children}
+          {home ? null : (
+            <>
+              <br />
+              <Link to="/home/">BACK</Link>
+            </>
+          )}
+        </Container>
       </main>
+      <Marquee />
     </div>
   );
 };
