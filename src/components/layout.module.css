@@ -4,11 +4,11 @@
   left: 2rem;
   right: 2rem;
   bottom: 2rem; */
-  inset: 2rem;
-  padding: 1.5rem;
+  inset: 1rem;
+  padding: 2rem;
   overflow-y: scroll;
   overflow-x: hidden;
-  border-radius: 6rem;
+  border-radius: 2rem;
   /* background-image: url("https://64.media.tumblr.com/a818df2d2aa93a68b129c9d41132cd7e/tumblr_oetmprsX7G1sk0xezo1_640.gifv"); */
   background-image: url("https://cdn.wallpapersafari.com/83/72/vi9s3k.gif");
   background-repeat: no-repeat;
@@ -21,35 +21,6 @@
   z-index: 100;
 }
 
-@media screen and (max-width: 699px) {
-  .container{
-    inset: 1rem;
-    border-radius: 2rem;
-  }
-}
-
-.container::after {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 100%;
-  overflow: hidden;
-  z-index: 100;
-  background: -webkit-gradient(
-    linear,
-    left top,
-    left bottom,
-    color-stop(50%, transparent),
-    color-stop(50%, rgba(0, 0, 0, 0.25))
-  );
-  background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.25) 0);
-  background-size: 100% 4px;
-  opacity: 0.5;
-  pointer-events: none;
-}
-
 .container::-webkit-scrollbar {
   display: none;
 }
@@ -58,4 +29,19 @@
   position: relative;
   background-color: #111;
   height: 100vh;
+}
+
+.content {
+  height: 100vh;
+}
+
+@media screen and (min-width: 576px) {
+  .container{
+    inset: 2rem;
+    border-radius: 6rem;
+  }
+  .content {
+    height: 75vh;
+    margin-top: -50px;
+  }
 }

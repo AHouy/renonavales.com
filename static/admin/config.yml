@@ -1,0 +1,4 @@
+backend:
+  name: git-gateway
+  repo: ahouy/renonavales.com
+  branch: master # Branch to update (optional; defaults to master)
