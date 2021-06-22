@@ -1,6 +1,7 @@
 backend:
   name: git-gateway
   repo: AHouy/renonavales.com
+  branch: main
 
 publish_mode: editorial_workflow
 media_folder: images/uploads
