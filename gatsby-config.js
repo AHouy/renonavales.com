@@ -23,6 +23,23 @@ module.exports = {
       __key: "images",
     },
     {
+      resolve: "gatsby-source-filesystem",
+      options: {
+        name: "images",
+        path: "./static/admin/images/uploads",
+      },
+      __key: "images",
+    },
+    {
+      resolve: "gatsby-source-filesystem",
+      options: {
+        name: "images",
+        path: "./content",
+      },
+      __key: "images",
+    },
+    "gatsby-transformer-remark",
+    {
       resolve: "gatsby-plugin-transition-link",
       // options: {
       //   layout: require.resolve(`./src/components/layout.js`),

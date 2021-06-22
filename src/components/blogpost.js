@@ -1,0 +1,52 @@
+import * as React from "react";
+import { Badge, Col, Row } from "react-bootstrap";
+
+const DATE_SHORT_MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+
+const NewBadge = () => (
+  <span className="small" style={{ verticalAlign: "top" }}>
+    <Badge variant="success">NEW!</Badge>
+  </span>
+);
+
+const BlogPost = ({ frontmatter, html }) => {
+  let date = new Date(frontmatter.date);
+  var lastWeek = Date.parse(
+    new Date(date.getFullYear(), date.getMonth(), date.getDate() - 7)
+  );
+
+  return (
+    <Row>
+      <Col md={3}>
+        <p>
+          {`${DATE_SHORT_MONTHS[date.getMonth()]} ${date.getDate()}`}
+          <br />
+          <span className="text-muted">{date.getFullYear()}</span>
+        </p>
+      </Col>
+      <Col className="text-left small">
+        <h2>
+          {frontmatter.title}
+          {date > lastWeek ? <NewBadge /> : null}
+        </h2>
+        <div class="border-bottom w-25 mb-3"></div>
+        <p dangerouslySetInnerHTML={{ __html: html }}></p>
+      </Col>
+    </Row>
+  );
+};
+
+export default BlogPost;
