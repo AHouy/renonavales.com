@@ -2,22 +2,22 @@ import * as React from "react";
 import { Badge, Col, Row } from "react-bootstrap";
 
 const DATE_SHORT_MONTHS = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
+  "JAN",
+  "FEB",
+  "MAR",
+  "APR",
+  "MAY",
+  "JUN",
+  "JUL",
+  "AUG",
+  "SEP",
+  "OCT",
+  "NOV",
+  "DEC",
 ];
 
 const NewBadge = () => (
-  <span className="small" style={{ verticalAlign: "top" }}>
+  <span className="small ml-2" style={{ verticalAlign: "top" }}>
     <Badge variant="success">NEW!</Badge>
   </span>
 );
