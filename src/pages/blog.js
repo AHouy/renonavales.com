@@ -2,7 +2,6 @@ import * as React from "react";
 import { graphql } from "gatsby";
 import { Col, Row } from "react-bootstrap";
 
-import { useSiteMetadata } from "../common/use-site-metadata";
 import BlogPost from "../components/blogpost";
 import Layout from "../components/layout";
 
