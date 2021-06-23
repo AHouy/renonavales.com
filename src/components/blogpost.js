@@ -37,13 +37,13 @@ const BlogPost = ({ frontmatter, html }) => {
           <span className="text-muted">{date.getFullYear()}</span>
         </p>
       </Col>
-      <Col className="text-left small">
+      <Col className="text-left">
         <h2>
           {frontmatter.title}
           {date > lastWeek ? <NewBadge /> : null}
         </h2>
-        <div class="border-bottom w-25 mb-3"></div>
-        <p dangerouslySetInnerHTML={{ __html: html }}></p>
+        <div className="border-bottom w-25 mb-3"></div>
+        <section className="small" dangerouslySetInnerHTML={{ __html: html }} />
       </Col>
     </Row>
   );

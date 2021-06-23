@@ -1,7 +1,5 @@
 import * as React from "react";
 import { Link } from "gatsby";
-import TransitionLink from "gatsby-plugin-transition-link"
-import AniLink from "gatsby-plugin-transition-link/AniLink"
 import { Col, Row } from "react-bootstrap";
 import { FaFileAlt, FaMailBulk, FaMusic, FaPenFancy, FaUserTie, FaVideo } from "react-icons/fa";
 
@@ -45,7 +43,7 @@ const Home = () => {
   const { title } = useSiteMetadata();
   return (
     <>
-      <Layout home>
+      <Layout displayBack={false}>
         <h1 className="mb-5" style={{ fontSize: "80px" }}>
           <span role="img" aria-label="alien">
             👾

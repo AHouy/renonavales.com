@@ -1,6 +1,5 @@
 import * as React from "react";
 import { graphql } from "gatsby";
-import { Col, Row } from "react-bootstrap";
 
 import BlogPost from "../components/blogpost";
 import Layout from "../components/layout";
@@ -9,13 +8,7 @@ const Blog = ({ data }) => {
   const posts = data.allMarkdownRemark.nodes;
 
   return (
-    <Layout>
-      <h1>Blog</h1>
-      <Row>
-        <Col>
-          <p></p>
-        </Col>
-      </Row>
+    <Layout title={"Blog"}>
       {posts.map((post) => (
         <BlogPost key={post.id} {...post} />
       ))}
@@ -27,7 +20,10 @@ export default Blog;
 
 export const pageQuery = graphql`
   query {
-    allMarkdownRemark {
+    allMarkdownRemark(
+      filter: { fileAbsolutePath: { regex: "/(blog)/" } }
+      sort: { fields: [frontmatter___date], order: DESC }
+    ) {
       nodes {
         id
         html

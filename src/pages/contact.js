@@ -4,10 +4,11 @@ import Layout from "../components/layout";
 
 const Contact = () => {
   return (
-    <Layout>
-      <h1>Contact</h1>
+    <Layout title={"Contact"}>
       <p>ME</p>
-      <a href="mailto:reno.navales@gmail.com">reno.navales@gmail.com</a>
+      <p>
+        <a href="mailto:reno.navales@gmail.com">reno.navales@gmail.com</a>
+      </p>
     </Layout>
   );
 };

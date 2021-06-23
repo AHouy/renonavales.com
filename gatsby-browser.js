@@ -1,5 +1,4 @@
 import React from "react";
-import Layout from "./src/components/layout";
 
 // import "bootstrap/dist/css/bootstrap.min.css";
 import "@forevolve/bootstrap-dark/dist/css/bootstrap-dark.min.css";
