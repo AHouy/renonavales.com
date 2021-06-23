@@ -1,41 +1,61 @@
 import * as React from "react";
 import { Link } from "gatsby";
-import { Container } from "react-bootstrap";
+import { Col, Container, Row } from "react-bootstrap";
 
 import { container, content, frame } from "./layout.module.css";
 import Marquee from "../components/marquee";
 import Socials from "../components/socials";
 import Player from "./player";
 
-const Layout = ({ children, home, displayPlayer = true }) => {
+const Layout = ({
+  children,
+  displayBack = true,
+  displayPlayer = true,
+  title,
+}) => {
   let containerClassName = content + " text-center";
 
   return (
     <>
       <div className={frame} />
       <div className={container}>
-        {/* <div style={{ position: "relative" }}> */}
         {displayPlayer ? (
           <header>
-            <Player />
+            <Container>
+              <Row>
+                <Player />
+                {/* <Col md={4} style={{ zIndex: -1 }} />
+                <Col>
+                  <span style={{ float: "right", zIndex: 1 }}>
+                    <iframe
+                      className="embed-responsive-item"
+                      src="https://www.youtube.com/embed/9KFC6uyBqzM"
+                      title="YouTube video player"
+                      frameborder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowfullscreen
+                    />
+                  </span>
+                </Col> */}
+              </Row>
+            </Container>
           </header>
         ) : null}
         <main role="main">
           <Container className={containerClassName}>
-            {home ? null : (
-              <>
+            {displayBack ? (
+              <div>
                 <Link to="/home/">BACK</Link>
-                <br />
-              </>
-            )}
+              </div>
+            ) : null}
+            <h1>{title}</h1>
             {children}
-            {home ? null : (
-              <>
-                <br />
+            {displayBack ? (
+              <div>
                 <Link to="/home/">BACK</Link>
-              </>
-            )}
-            <footer className="footer text-center mt-3">
+              </div>
+            ) : null}
+            <footer className="footer text-center my-5">
               <Socials />
               <p className="small text-muted">© 2021 Reno Navales</p>
             </footer>

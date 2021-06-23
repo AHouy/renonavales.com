@@ -12,11 +12,9 @@ const Index = () => {
   React.useEffect(() => {
     async function typeSentence(sentence, delay = 100) {
       const letters = sentence.split("");
-      let i = 0;
-      while (i < letters.length) {
+      for (let i = 0; i < letters.length; i++) {
         await waitForMs(delay);
         setStartText((prevState) => prevState + letters[i]);
-        i++;
       }
       return;
     }
@@ -40,10 +38,12 @@ const Index = () => {
 
   const { title } = useSiteMetadata();
   return (
-    <Layout home displayPlayer={false}>
+    <Layout displayBack={false} displayPlayer={false}>
       <Row className="h-100">
         <Col className="my-auto">
-          <h1 className="glow" style={{ fontSize: "80px" }}>{exclamationPoint}</h1>
+          <h1 className="glow" style={{ fontSize: "80px" }}>
+            {exclamationPoint}
+          </h1>
           <h1 className="mb-5" style={{ fontSize: "80px" }}>
             <span role="img" aria-label="alien">
               👾

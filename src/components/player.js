@@ -27,69 +27,65 @@ const Player = ({ player, setMuted, setPlayer, setVolume }) => {
   };
 
   return (
-    <Container>
+    <Col className="text-left" xs={12} md={4}>
+      <ProgressBar
+        id="volume-controller"
+        animated
+        variant="danger"
+        now={muted ? 0 : volume * 100}
+        label="volume"
+        onClick={handleVolumeClick}
+        style={{ userSelect: "none" }}
+      />
       <Row>
-        <Col className="text-left" xs={12} md={4}>
-          <ProgressBar
-            id="volume-controller"
-            animated
-            variant="danger"
-            now={muted ? 0 : volume * 100}
-            label="volume"
-            onClick={handleVolumeClick}
-            style={{ userSelect: "none" }}
-          />
-          <Row>
-            <Col>
-              {status === "paused" && (
-                <p
-                  className="my-1"
-                  onClick={() => {
-                    const playerRef = document.getElementById("player");
-                    playerRef.src = player.src;
-                    playerRef.volume = volume;
-                    playerRef.play();
-                    setPlayer({ status: "playing" });
-                    // Hit play, turn mute off
-                    setMuted(false);
-                  }}
-                >
-                  PLAY
-                </p>
-              )}
-              {status === "playing" && (
-                <p
-                  className="my-1"
-                  onClick={() => {
-                    const playerRef = document.getElementById("player");
-                    playerRef.src = "";
-                    playerRef.pause();
-                    setPlayer({ status: "paused" });
-                  }}
-                >
-                  PAUSE
-                </p>
-              )}
-            </Col>
-            <Col className="text-right">
-              <p
-                className="my-1"
-                onClick={() => {
-                  setMuted(!muted);
-                  const playerRef = document.getElementById("player");
-                  if (!muted) playerRef.volume = 0;
-                  else playerRef.volume = volume;
-                }}
-              >
-                {muted ? "UNMUTE" : "MUTE"}
-              </p>
-            </Col>
-          </Row>
-          <p className="my-1">SONG NAME</p>
-          <p className="my-1 text-muted">ARTIST NAME</p>
+        <Col>
+          {status === "paused" && (
+            <p
+              className="my-1"
+              onClick={() => {
+                const playerRef = document.getElementById("player");
+                playerRef.src = player.src;
+                playerRef.volume = volume;
+                playerRef.play();
+                setPlayer({ status: "playing" });
+                // Hit play, turn mute off
+                setMuted(false);
+              }}
+            >
+              PLAY
+            </p>
+          )}
+          {status === "playing" && (
+            <p
+              className="my-1"
+              onClick={() => {
+                const playerRef = document.getElementById("player");
+                playerRef.src = "";
+                playerRef.pause();
+                setPlayer({ status: "paused" });
+              }}
+            >
+              PAUSE
+            </p>
+          )}
+        </Col>
+        <Col className="text-right">
+          <p
+            className="my-1"
+            onClick={() => {
+              setMuted(!muted);
+              const playerRef = document.getElementById("player");
+              if (!muted) playerRef.volume = 0;
+              else playerRef.volume = volume;
+            }}
+          >
+            {muted ? "UNMUTE" : "MUTE"}
+          </p>
         </Col>
       </Row>
-    </Container>
+      <p className="my-1">SONG NAME</p>
+      <p className="my-1 text-muted">ARTIST NAME</p>
+    </Col>
   );
 };
 

@@ -1,56 +1,66 @@
 import * as React from "react";
+import { graphql } from "gatsby";
 import { Col, Row } from "react-bootstrap";
 
 import Layout from "../components/layout";
 
-const Music = () => {
+const AlbumRow = ({ urls }) => {
+  const col = 12 / urls.length;
+
   return (
-    <Layout>
-      <h1>Music</h1>
-      <Row>
-        <Col xs={12} md={6}>
-          <iframe
-            width="100%"
-            height="400"
-            scrolling="no"
-            frameborder="no"
-            allow="autoplay"
-            src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/206819285&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"
+    <Row>
+      {urls.map((url) => {
+        // if (url.includes("soundcloud"))
+        //   return fetch(`https://soundcloud.com/oembed?format=json&url=${url}`)
+        //     .then((resp) => resp.json())
+        //     .then((data) => (
+        //       <Col
+        //         xs={12}
+        //         md={col}
+        //         dangerouslySetInnerHTML={{ __html: data.html }}
+        //       ></Col>
+        //     ));
+        return (
+          <Col
+            className="mb-3"
+            xs={12}
+            md={col}
+            dangerouslySetInnerHTML={{ __html: url }}
           />
-        </Col>
-        <Col xs={12} md={6}>
-          <iframe
-            width="100%"
-            height="400"
-            scrolling="no"
-            frameborder="no"
-            allow="autoplay"
-            src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/206819285&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"
-          />
-        </Col>
-        <Col xs={12} md={6}>
-          <iframe
-            width="100%"
-            height="400"
-            scrolling="no"
-            frameborder="no"
-            allow="autoplay"
-            src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/206819285&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"
-          />
-        </Col>
-        <Col xs={12} md={6}>
-          <iframe
-            width="100%"
-            height="400"
-            scrolling="no"
-            frameborder="no"
-            allow="autoplay"
-            src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/206819285&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"
-          />
-        </Col>
-      </Row>
+        );
+      })}
+    </Row>
+  );
+};
+
+const Music = ({ data }) => {
+  const albums = data.allMarkdownRemark.nodes;
+
+  return (
+    <Layout title={"Music"}>
+      {albums.map((album) => (
+        <AlbumRow key={album.id} {...album.frontmatter} />
+      ))}
     </Layout>
   );
 };
 
 export default Music;
+
+export const pageQuery = graphql`
+  query {
+    allMarkdownRemark(
+      filter: { fileAbsolutePath: { regex: "/(music)/" } }
+      sort: { fields: [frontmatter___date], order: DESC }
+    ) {
+      nodes {
+        id
+        frontmatter {
+          title
+          description
+          embeds
+        }
+      }
+    }
+  }
+`;

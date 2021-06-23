@@ -7,7 +7,7 @@ import Layout from "../components/layout";
 const About = () => {
   const { title } = useSiteMetadata();
   return (
-    <Layout>
+    <Layout title={"About"}>
       <h1 className="mb-5" style={{ fontSize: "80px" }}>
         <span role="img" aria-label="alien">
           👾
