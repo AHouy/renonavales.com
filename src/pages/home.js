@@ -39,11 +39,11 @@ const navLinks = [
   },
 ];
 
-const Home = () => {
+const Home = ({location}) => {
   const { title } = useSiteMetadata();
   return (
     <>
-      <Layout displayBack={false}>
+      <Layout location={location}>
         <h1 className="mb-5" style={{ fontSize: "80px" }}>
           <span role="img" aria-label="alien">
             👾
