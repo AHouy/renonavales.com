@@ -4,12 +4,12 @@ import { Col, Row } from "react-bootstrap";
 
 import Layout from "../components/layout";
 
-const AlbumRow = ({ urls }) => {
-  const col = 12 / urls.length;
+const AlbumRow = ({ embeds }) => {
+  const col = 12 / embeds.length;
 
   return (
     <Row>
-      {urls.map((url) => {
+      {embeds.map((embed) => {
         // if (url.includes("soundcloud"))
         //   return fetch(`https://soundcloud.com/oembed?format=json&url=${url}`)
         //     .then((resp) => resp.json())
@@ -25,7 +25,7 @@ const AlbumRow = ({ urls }) => {
             className="mb-3"
             xs={12}
             md={col}
-            dangerouslySetInnerHTML={{ __html: url }}
+            dangerouslySetInnerHTML={{ __html: embed }}
           />
         );
       })}
