@@ -5,7 +5,7 @@ import { Col, Row } from "react-bootstrap";
 import { useSiteMetadata } from "../common/use-site-metadata";
 import Layout from "../components/layout";
 
-const Index = () => {
+const Index = ({ location }) => {
   const [exclamationPoint, setExclamationPoint] = React.useState("\xa0");
   const [startText, setStartText] = React.useState("\xa0");
 
@@ -38,7 +38,7 @@ const Index = () => {
 
   const { title } = useSiteMetadata();
   return (
-    <Layout displayBack={false} displayPlayer={false}>
+    <Layout location={location}>
       <Row className="h-100">
         <Col className="my-auto">
           <h1 className="glow" style={{ fontSize: "80px" }}>

@@ -7,12 +7,17 @@ import Marquee from "../components/marquee";
 import Socials from "../components/socials";
 import Player from "./player";
 
-const Layout = ({
-  children,
-  displayBack = true,
-  displayPlayer = true,
-  title,
-}) => {
+const Layout = ({ children, location, title }) => {
+  let displayBack = true,
+    displayPlayer = true;
+  if (location)
+    switch (location.pathname) {
+      case "/":
+        displayPlayer = false;
+      case "/home/":
+        displayBack = false;
+        break;
+    }
   let containerClassName = content + " text-center";
 
   return (
