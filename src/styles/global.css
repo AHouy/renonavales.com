@@ -6,6 +6,7 @@ body {
   min-height: 100vh;
   background-color: #111;
   overflow: hidden;
+  text-align: center;
 }
 
 body::after {
@@ -32,6 +33,10 @@ body::after {
 
 body::-webkit-scrollbar {
   display: none;
+}
+
+a {
+  color: #00ff38;
 }
 
 #___gatsby,
@@ -88,6 +93,10 @@ body::-webkit-scrollbar {
 
 .container {
   padding: 0;
+}
+
+.nav-a {
+  color: #adadad;
 }
 
 .nav-icon {
