@@ -35,7 +35,6 @@ const BlogPost = ({ frontmatter, html }) => {
       <Col md={3}>
         <p>
           {`${DATE_SHORT_MONTHS[date.getMonth()]} ${date.getDate()}`}
-          <br />
           <span className={`${year} text-muted`}>{date.getFullYear()}</span>
         </p>
       </Col>
