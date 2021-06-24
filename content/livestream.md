@@ -1,9 +1,8 @@
 ---
 library:
   - media:
-    - type: "audio"
-    - title: "title"
-    - album: "album"
-    - url: ""
-    - length: "300"
+      type: audio
+      album: album
+      title: title
+      length: 300
 ---
