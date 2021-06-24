@@ -1,0 +1,8 @@
+.year::before {
+  content: "\A";
+}
+@media screen and (min-width: 576px) {
+  .year {
+    display: block;
+  }
+}

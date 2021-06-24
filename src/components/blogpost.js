@@ -1,6 +1,8 @@
 import * as React from "react";
 import { Badge, Col, Row } from "react-bootstrap";
 
+import { year } from "./blogpost.module.css";
+
 const DATE_SHORT_MONTHS = [
   "JAN",
   "FEB",
@@ -34,7 +36,7 @@ const BlogPost = ({ frontmatter, html }) => {
         <p>
           {`${DATE_SHORT_MONTHS[date.getMonth()]} ${date.getDate()}`}
           <br />
-          <span className="text-muted">{date.getFullYear()}</span>
+          <span className={`${year} text-muted`}>{date.getFullYear()}</span>
         </p>
       </Col>
       <Col className="text-left">
