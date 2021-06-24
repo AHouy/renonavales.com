@@ -1,9 +1,5 @@
 .container {
   position: fixed;
-  /* top: 2rem;
-  left: 2rem;
-  right: 2rem;
-  bottom: 2rem; */
   inset: 1rem;
   padding: 2rem;
   overflow-y: scroll;
@@ -21,28 +17,6 @@
   z-index: 100;
 }
 
-.container::after {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 100%;
-  overflow: hidden;
-  z-index: 100;
-  background: -webkit-gradient(
-    linear,
-    left top,
-    left bottom,
-    color-stop(50%, transparent),
-    color-stop(50%, rgba(0, 0, 0, 0.25))
-  );
-  background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.25) 0);
-  background-size: 100% 4px;
-  opacity: 0.5;
-  pointer-events: none;
-}
-
 .container::-webkit-scrollbar {
   display: none;
 }
@@ -53,17 +27,12 @@
   height: 100vh;
 }
 
-.content {
-  height: 100vh;
-}
-
 @media screen and (min-width: 576px) {
-  .container{
+  .container {
     inset: 2rem;
     border-radius: 6rem;
   }
   .content {
-    height: 75vh;
     margin-top: -50px;
   }
 }

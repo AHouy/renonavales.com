@@ -27,7 +27,7 @@ const Player = ({ player, setMuted, setPlayer, setVolume }) => {
   };
 
   return (
-    <Col className="text-left" xs={12} md={4}>
+    <div>
       <ProgressBar
         id="volume-controller"
         animated
@@ -84,8 +84,10 @@ const Player = ({ player, setMuted, setPlayer, setVolume }) => {
         </Col>
       </Row>
       <p className="my-1">SONG NAME</p>
-      <p className="my-1 text-muted">ARTIST NAME</p>
-    </Col>
+      <p className="my-1 text-muted">
+        <span className="small">FROM </span>ALBUM NAME
+      </p>
+    </div>
   );
 };
 

@@ -21,17 +21,18 @@ const Layout = ({ children, location, title }) => {
   let containerClassName = content + " text-center";
 
   return (
-    <>
-      <div className={frame} />
-      <div className={container}>
+    <Container style={{ height: "100vh" }}>
+      <div className={`${container} d-flex flex-column`}>
         {displayPlayer ? (
-          <header>
+          <div>
             <Container>
               <Row>
-                <Player />
-                {/* <Col md={4} style={{ zIndex: -1 }} />
-                <Col>
-                  <span style={{ float: "right", zIndex: 1 }}>
+                <Col xs={12} md={5}>
+                  <Player />
+                </Col>
+                <Col xs={12} md={2} style={{ zIndex: -1 }} />
+                <Col xs={12} md={5}>
+                  {/* <span style={{ float: "right", zIndex: 1 }}>
                     <iframe
                       className="embed-responsive-item"
                       src="https://www.youtube.com/embed/9KFC6uyBqzM"
@@ -40,13 +41,13 @@ const Layout = ({ children, location, title }) => {
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowfullscreen
                     />
-                  </span>
-                </Col> */}
+                  </span> */}
+                </Col>
               </Row>
             </Container>
-          </header>
+          </div>
         ) : null}
-        <main role="main">
+        <main role="main" className="my-auto">
           <Container className={containerClassName}>
             {displayBack ? (
               <div>
@@ -60,15 +61,15 @@ const Layout = ({ children, location, title }) => {
                 <Link to="/home/">BACK</Link>
               </div>
             ) : null}
-            <footer className="footer text-center my-5">
-              <Socials />
-              <p className="small text-muted">© 2021 Reno Navales</p>
-            </footer>
           </Container>
         </main>
+        <footer className="footer text-center mt-3">
+          <Socials />
+          <p className="small text-muted">© 2021 Reno Navales</p>
+        </footer>
       </div>
       <Marquee />
-    </>
+    </Container>
   );
 };
 
