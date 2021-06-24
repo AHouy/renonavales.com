@@ -3,10 +3,42 @@
 body {
   margin: 0;
   font-family: "Press Start 2P";
+  min-height: 100vh;
+  background-color: #111;
+  overflow: hidden;
 }
 
-.body::-webkit-scrollbar {
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  z-index: 100;
+  background: -webkit-gradient(
+    linear,
+    left top,
+    left bottom,
+    color-stop(50%, transparent),
+    color-stop(50%, rgba(0, 0, 0, 0.25))
+  );
+  background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.25) 0);
+  background-size: 100% 4px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+body::-webkit-scrollbar {
   display: none;
+}
+
+#___gatsby,
+#gatsby-focus-wrapper,
+.tl-edges,
+.tl-wrapper {
+  min-height: 100vh;
 }
 
 .glow {
@@ -145,7 +177,6 @@ body {
   color: white;
   font-size: 30px;
   margin: 10px 0 0 10px;
-  white-space: nowrap;
-  overflow: hidden;
+  /* white-space: nowrap; */
   width: 30em;
 }
