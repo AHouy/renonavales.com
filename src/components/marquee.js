@@ -1,9 +1,26 @@
 import * as React from "react";
+import { graphql, useStaticQuery } from "gatsby";
 
 import { marquee, marquee2 } from "./marquee.module.css";
 
 const Marquee = () => {
-  const text = "Upcoming Event!";
+  const data = useStaticQuery(graphql`
+    query {
+      allMarkdownRemark(
+        filter: { fileAbsolutePath: { regex: "/content/marquee.md/" } }
+      ) {
+        nodes {
+          id
+          frontmatter {
+            text
+          }
+        }
+      }
+    }
+  `);
+
+  const text = data ? data.allMarkdownRemark.nodes[0].frontmatter.text : "";
+
   return (
     <>
       <p className={marquee}>
