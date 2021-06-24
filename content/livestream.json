@@ -1,0 +1,12 @@
+{
+  "library": [
+    {
+      "media": {
+        "type": "audio",
+        "title": "Title",
+        "length": 300,
+        "album": "Album"
+      }
+    }
+  ]
+}
