@@ -3,7 +3,6 @@ import { Link } from "gatsby";
 import { Col, Container, Row } from "react-bootstrap";
 
 import { container, content, frame } from "./layout.module.css";
-import Marquee from "../components/marquee";
 import Socials from "../components/socials";
 import Player from "./player";
 
@@ -72,7 +71,6 @@ const Layout = ({ children, location, title }) => {
           <p className="small text-muted">© 2021 Reno Navales</p>
         </footer>
       </div>
-      <Marquee />
     </Container>
   );
 };
