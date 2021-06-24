@@ -5,7 +5,7 @@ function getCurrentTime() {
 }
 
 export default async function handler(req, res) {
-  const now = getCurrentTime();
+  let now = getCurrentTime();
   // Fetch nowPlaying
   let nowPlaying = {
     type: "",
@@ -25,6 +25,7 @@ export default async function handler(req, res) {
         const i = Math.floor(Math.random() * data.library.length);
         return data.library[i].media;
       });
+    now = getCurrentTime();
     
     nowPlaying.type = nextPlaying.type;
     nowPlaying.title = nextPlaying.title;
@@ -33,6 +34,7 @@ export default async function handler(req, res) {
     nowPlaying.startTime = now;
     nowPlaying.endTime = nowPlaying.startTime + nextPlaying.length;
     // Update nowPlaying somewhere
+    // fetch()
   }
 
   // Get how many seconds in to the song/video to start.
