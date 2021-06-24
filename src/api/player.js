@@ -17,7 +17,7 @@ export default async function handler(req, res) {
   }
   
   // Handle now playing doesn't exist or the song/video has ended.
-  if (!nowPlaying || nowPlaying.endTime < currentTime) {
+  if (!nowPlaying || nowPlaying.endTime < now) {
     // Randomly fetch new song/video
     let nextPlaying = await fetch(URL)
       .then((resp) => resp.json())
