@@ -3,6 +3,9 @@ import { createStore as reduxCreateStore } from "redux";
 const reducer = (state, action) => {
   let newState;
   switch (action.type) {
+    case "PLAYER_UPDATE_INFO":
+      newState = { ...state.player, ...action.payload };
+      return { ...state, player: newState };
     case "PLAYER_UPDATE_STATUS":
       newState = { ...state.player, status: action.payload };
       return { ...state, player: newState };
