@@ -45,10 +45,21 @@ collections:
       - { label: "Description", name: "description", widget: "text" }
       - { label: "URL", name: "url", widget: "string", required: false }
       - { label: "File", name: "file", widget: "file", required: false }
+  - name: "pages"
+    label: "Pages"
+    files:
+      - name: "about"
+        label: "About"
+        file: "content/about.md"
+        fields: # The fields for each document, usually in front matter
+          - { label: "Layout", name: "layout", widget: "hidden", default: "about" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
   - name: "misc"
     label: "Miscellaneous"
     files:
       - name: "marquee"
         label: "Marquee"
         file: "content/marquee.md"
-        fields: { label: "Text", name: "text", widget: "string" }
+        fields:
+          - { label: "Text", name: "text", widget: "string" }
