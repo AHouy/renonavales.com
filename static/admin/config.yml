@@ -60,7 +60,7 @@ collections:
     files:
       - name: "livestream"
         label: "Livestream Library"
-        file: "content/livestream.md"
+        file: "content/livestream.json"
         fields:
           - label: "Library"
             name: "library"
