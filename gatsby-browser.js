@@ -1,5 +1,7 @@
 import React from "react";
 
+import Marquee from "./src/components/marquee.js";
+
 // import "bootstrap/dist/css/bootstrap.min.css";
 import "@forevolve/bootstrap-dark/dist/css/bootstrap-dark.min.css";
 import "./src/styles/global.css";
@@ -11,6 +13,7 @@ export const wrapPageElement = ({ element, props }) => {
     <>
       {element}
       <audio id="player" />
+      <Marquee />
     </>
   );
 };
