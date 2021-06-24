@@ -2,7 +2,7 @@ import * as React from "react";
 import { connect } from "react-redux";
 import { Col, Container, Row, ProgressBar } from "react-bootstrap";
 
-const Player = ({ player, setMuted, setPlayer, setVolume }) => {
+const Player = ({ player, setMuted, setPlayerInfo, setPlayerStatus, setVolume }) => {
   const { muted, status, volume } = player;
   const handleVolumeClick = (e) => {
     const volumeController = document.getElementById("volume-controller");
@@ -25,6 +25,9 @@ const Player = ({ player, setMuted, setPlayer, setVolume }) => {
 
     setMuted(false);
   };
+  
+  React.useEffect(() => {
+  }, []);
 
   return (
     <div className="text-left">
@@ -47,7 +50,7 @@ const Player = ({ player, setMuted, setPlayer, setVolume }) => {
                 playerRef.src = player.src;
                 playerRef.volume = volume;
                 playerRef.play();
-                setPlayer({ status: "playing" });
+                setPlayerStatus({ status: "playing" });
                 // Hit play, turn mute off
                 setMuted(false);
               }}
@@ -62,7 +65,7 @@ const Player = ({ player, setMuted, setPlayer, setVolume }) => {
                 const playerRef = document.getElementById("player");
                 playerRef.src = "";
                 playerRef.pause();
-                setPlayer({ status: "paused" });
+                setPlayerStatus({ status: "paused" });
               }}
             >
               PAUSE
@@ -83,23 +86,21 @@ const Player = ({ player, setMuted, setPlayer, setVolume }) => {
           </p>
         </Col>
       </Row>
-      <p className="my-1">SONG NAME</p>
+      <p className="my-1">{player.title}</p>
       <p className="my-1 text-muted">
-        <span className="small">FROM </span>ALBUM NAME
+        <span className="small">FROM </span>{player.album}
       </p>
     </div>
   );
 };
 
-const mapStateToProps = ({ muted, player, volume }) => ({
-  muted,
-  player,
-  volume,
-});
+const mapStateToProps = ({ player }) => ({ player });
 
 const mapDispatchToProps = (dispatch) => ({
   setMuted: (muted) => dispatch({ type: "PLAYER_UPDATE_MUTE", payload: muted }),
-  setPlayer: ({ status }) =>
+  setPlayerInfo: ({ info }) =>
+    dispatch({ type: "PLAYER_UPDATE_INFO", payload: info }),
+  setPlayerStatus: ({ status }) =>
     dispatch({ type: "PLAYER_UPDATE_STATUS", payload: status }),
   setVolume: (volume) =>
     dispatch({ type: "PLAYER_UPDATE_VOLUME", payload: volume }),
