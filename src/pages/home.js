@@ -1,7 +1,14 @@
 import * as React from "react";
 import { Link } from "gatsby";
 import { Col, Row } from "react-bootstrap";
-import { FaFileAlt, FaMailBulk, FaMusic, FaPenFancy, FaUserTie, FaVideo } from "react-icons/fa";
+import {
+  FaFileAlt,
+  FaMailBulk,
+  FaMusic,
+  FaPenFancy,
+  FaUserTie,
+  FaVideo,
+} from "react-icons/fa";
 
 import { useSiteMetadata } from "../common/use-site-metadata";
 import Layout from "../components/layout";
@@ -39,7 +46,7 @@ const navLinks = [
   },
 ];
 
-const Home = ({location}) => {
+const Home = ({ location }) => {
   const { title } = useSiteMetadata();
   return (
     <>
@@ -51,13 +58,19 @@ const Home = ({location}) => {
         </h1>
         <h1 className="glow">{title}</h1>
         <p className="mb-5">Save the world!</p>
-        <Row className="align-items-center" style={{minHeight: "25vh"}}>
+        <Row className="align-items-center" style={{ minHeight: "25vh" }}>
           {navLinks.map((navLink) => (
             <Col xs={6} md={4} className="mb-3">
-              <Link swipe direction="down" color="#111" to={navLink.url} className="hvr-bob">
+              <Link
+                swipe
+                direction="down"
+                color="#111"
+                to={navLink.url}
+                className="hvr-bob"
+              >
                 {navLink.icon}
                 <br />
-                {navLink.title}
+                <span className="nav-a">{navLink.title}</span>
               </Link>
             </Col>
           ))}

@@ -47,22 +47,26 @@ const Layout = ({ children, location, title }) => {
             </Container>
           </div>
         ) : null}
+        {displayBack ? (
+          <div>
+            <Link to="/home/" className="nav-a">
+              BACK
+            </Link>
+          </div>
+        ) : null}
         <main role="main" className="my-auto">
           <Container className={containerClassName}>
-            {displayBack ? (
-              <div>
-                <Link to="/home/">BACK</Link>
-              </div>
-            ) : null}
             <h1>{title}</h1>
             {children}
-            {displayBack ? (
-              <div>
-                <Link to="/home/">BACK</Link>
-              </div>
-            ) : null}
           </Container>
         </main>
+        {displayBack ? (
+          <div>
+            <Link to="/home/" className="nav-a">
+              BACK
+            </Link>
+          </div>
+        ) : null}
         <footer className="footer text-center mt-3">
           <Socials />
           <p className="small text-muted">© 2021 Reno Navales</p>

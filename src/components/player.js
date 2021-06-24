@@ -27,7 +27,7 @@ const Player = ({ player, setMuted, setPlayer, setVolume }) => {
   };
 
   return (
-    <div>
+    <div className="text-left">
       <ProgressBar
         id="volume-controller"
         animated
