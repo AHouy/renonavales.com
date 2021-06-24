@@ -1,4 +1,4 @@
-import {graphql} from "gatsby";
+// import {graphql} from "gatsby";
 
 function getCurrentTime() {
   return new Date().getTime() / 1000;
