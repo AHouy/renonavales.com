@@ -62,8 +62,8 @@ collections:
         label: "Livestream Library"
         file: "content/livestream.md"
         fields:
-          - label: "library"
-            name: "Library"
+          - label: "Library"
+            name: "library"
             widget: "list"
             fields:
               - label: "Media"
