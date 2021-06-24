@@ -58,8 +58,8 @@ collections:
   - name: "misc"
     label: "Miscellaneous"
     files:
-      - name: "Livestream Library"
-        label: "livestream"
+      - name: "livestream"
+        label: "Livestream Library"
         file: "content/livestream.md"
         fields:
           - label: "library"
