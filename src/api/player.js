@@ -1,32 +1,42 @@
-// import {graphql} from "gatsby";
+const URL = "https://raw.githubusercontent.com/AHouy/renonavales.com/player/content/livestream.json?token=AEXQ6XUEO4OKXMWMZQS23WTA3YX2Y"
 
 function getCurrentTime() {
   return new Date().getTime() / 1000;
 }
 
-export default function handler(req, res) {
+export default async function handler(req, res) {
   const now = getCurrentTime();
-  let data = {
-    type: "",
-    src: "",
-    currentTime: 0,
-  };
-  
   // Fetch nowPlaying
+  let nowPlaying = {
+    type: "",
+    title: "",
+    album: "",
+    src: "",
+    startTime: 0,
+    endTime: 0
+  }
+  
   // Handle now playing doesn't exist or the song/video has ended.
-  // if (!nowPlaying || nowPlaying.endTime < currentTime) {
+  if (!nowPlaying || nowPlaying.endTime < currentTime) {
     // Randomly fetch new song/video
-    // useStaticQuery?
-    // nowPlaying.type = "audio" || "video";
-    // nowPlaying.src = src;
-    // nowPlaying.startTime = now;
-    // nowPlaying.endTime = nowPlaying.startTime + length;
+    let nextPlaying = await fetch(URL)
+      .then((resp) => resp.json())
+      .then((data) => {
+        const i = Math.floor(Math.random() * data.library.length);
+        return data.library[i].media;
+      });
+    
+    nowPlaying.type = nextPlaying.type;
+    nowPlaying.title = nextPlaying.title;
+    nowPlaying.album = nextPlaying.album;
+    nowPlaying.src = nextPlaying.src;
+    nowPlaying.startTime = now;
+    nowPlaying.endTime = nowPlaying.startTime + nextPlaying.length;
     // Update nowPlaying somewhere
-  // }
+  }
 
   // Get how many seconds in to the song/video to start.
-  // data.type = nowPlaying.type;
-  // data.src = nowPlaying.src;
-  // data.currentTime = now - nowPlaying.startTime;
+  let data = {...nowPlaying};
+  data.currentTime = now - nowPlaying.startTime;
   res.status(200).json(data);
 }
