@@ -3,7 +3,7 @@ import { graphql } from "gatsby";
 
 import Layout from "../components/layout";
 
-const Videos = ({data}) => {
+const Videos = ({ data }) => {
   const videos = data.allMarkdownRemark.nodes;
 
   return (
@@ -35,8 +35,8 @@ export default Videos;
 export const pageQuery = graphql`
   query {
     allMarkdownRemark(
-      filter: {fileAbsolutePath: {regex: "/(videos)/"}}
-      sort: {fields: [frontmatter___date], order: DESC}
+      filter: { fileAbsolutePath: { regex: "/(videos)/" } }
+      sort: { fields: [frontmatter___date], order: DESC }
     ) {
       nodes {
         id
@@ -49,5 +49,4 @@ export const pageQuery = graphql`
       }
     }
   }
-  
 `;
