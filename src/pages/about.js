@@ -6,11 +6,11 @@ import SEO from "../components/seo";
 import Hero from "../components/hero";
 
 const About = ({ data }) => {
-  const { html } = data.allMarkdownRemark.nodes[0];
+  const { frontmatter, html } = data.allMarkdownRemark.nodes[0];
 
   return (
-    <Layout title={"About"}>
-      <SEO title={"About"} />
+    <Layout title={frontmatter.title}>
+      <SEO title={frontmatter.title} />
       <Hero />
       <div dangerouslySetInnerHTML={{ __html: html }} />
     </Layout>
