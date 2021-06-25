@@ -1,5 +1,5 @@
 ---
-album:
+albums:
   - title: Pride
     description: " "
     embeds:
