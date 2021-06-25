@@ -10,7 +10,7 @@ const Docs = ({ data }) => {
   return (
     <Layout title={frontmatter.title}>
       <SEO title={frontmatter.title} />
-      {frontmatter.docs.map((document, i) => {
+      {frontmatter.documents.map((document, i) => {
         const src = document.url || document.file;
         return <object data={src} width="100%" height="100vh">
           <embed src={src} width="100%" height="100vh" />
@@ -33,7 +33,7 @@ export const pageQuery = graphql`
         id
         frontmatter {
           title
-          docs {
+          documents {
             title
             description
             url
