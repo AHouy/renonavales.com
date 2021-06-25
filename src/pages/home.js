@@ -56,13 +56,7 @@ const Home = ({ location }) => {
         <Row className="align-items-center" style={{ minHeight: "25vh" }}>
           {navLinks.map((navLink) => (
             <Col xs={6} md={4} className="mb-3">
-              <Link
-                swipe
-                direction="down"
-                color="#111"
-                to={navLink.url}
-                className="hvr-bob"
-              >
+              <Link to={navLink.url} className="hvr-bob">
                 {navLink.icon}
                 <br />
                 <span className="nav-a">{navLink.title}</span>
