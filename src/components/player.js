@@ -131,7 +131,7 @@ const Player = ({
       {player.album ? (
         <p className="my-1 text-muted text-uppercase">
           <span className="small">FROM </span>
-          {player.album} {player.currentTime}
+          {player.album}
         </p>
       ) : null}
     </div>
