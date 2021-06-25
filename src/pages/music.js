@@ -41,7 +41,7 @@ const Music = ({ data }) => {
     <Layout title={"Music"}>
       <SEO title={"Music"} />
       {albums.map((album, i) => (
-        <AlbumRow key={i} {...album.frontmatter} />
+        <AlbumRow key={i} {...album} />
       ))}
     </Layout>
   );
