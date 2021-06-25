@@ -34,7 +34,7 @@ export default async function handler(req, res) {
       .then((resp) => resp.json())
       .then((data) => {
         const i = Math.floor(Math.random() * data.library.length);
-        return data.library[i].media;
+        return data.library[i];
       });
     now = getCurrentTime();
 
