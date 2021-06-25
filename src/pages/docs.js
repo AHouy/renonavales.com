@@ -11,7 +11,7 @@ const Docs = ({ data }) => {
     <Layout title={frontmatter.title}>
       <SEO title={frontmatter.title} />
       {frontmatter.documents.map((document, i) => (
-        <iframe src={document.url || document.file} style={{ height: "75vh" }} />
+        <iframe src={document.url || document.file} style={{ width:"100%", height: "75vh" }} />
       ))}
     </Layout>
   );
