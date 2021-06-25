@@ -3,7 +3,7 @@ import { Link } from "gatsby";
 import { Col, Container, Row } from "react-bootstrap";
 
 import { container } from "./layout.module.css";
-import Socials from "../components/socials";
+import Footer from "../components/footer";
 import Player from "./player";
 
 const Layout = ({ children, location, title }) => {
@@ -17,10 +17,8 @@ const Layout = ({ children, location, title }) => {
         displayBack = false;
         break;
     }
-  let containerClassName = "text-center";
 
   return (
-    <Container style={{ height: "100vh" }}>
       <div className={`${container} d-flex flex-column`}>
         {displayPlayer ? (
           <div>
@@ -54,7 +52,7 @@ const Layout = ({ children, location, title }) => {
           </div>
         ) : null}
         <main role="main" className="my-auto">
-          <Container className={containerClassName}>
+          <Container>
             <h1>{title}</h1>
             {children}
           </Container>
@@ -66,12 +64,8 @@ const Layout = ({ children, location, title }) => {
             </Link>
           </div>
         ) : null}
-        <footer className="footer text-center mt-3">
-          <Socials />
-          <p className="small text-muted">© 2021 Reno Navales</p>
-        </footer>
+        <Footer />
       </div>
-    </Container>
   );
 };
 

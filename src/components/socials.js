@@ -1,5 +1,4 @@
 import * as React from "react";
-import { Container } from "react-bootstrap";
 import {
   FaBandcamp,
   FaInstagram,
@@ -38,15 +37,13 @@ const socials = [
 
 const Socials = () => {
   return (
-    <Container>
-      <p style={{ fontSize: "25px" }}>
-        {socials.map((social) => (
-          <a href={social.url} className="mx-2" style={{ color: "white" }}>
-            {social.icon}
-          </a>
-        ))}
-      </p>
-    </Container>
+    <p style={{ fontSize: "25px" }}>
+      {socials.map((social) => (
+        <a href={social.url} className="mx-2" style={{ color: "white" }}>
+          {social.icon}
+        </a>
+      ))}
+    </p>
   );
 };
 
