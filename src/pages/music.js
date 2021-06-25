@@ -35,13 +35,13 @@ const AlbumRow = ({ embeds }) => {
 };
 
 const Music = ({ data }) => {
-  const albums = data.allMarkdownRemark.nodes;
+  const albums = data.allMarkdownRemark.nodes[0].frontmatter.albums;
 
   return (
     <Layout title={"Music"}>
       <SEO title={"Music"} />
-      {albums.map((album) => (
-        <AlbumRow key={album.id} {...album.frontmatter} />
+      {albums.map((album, i) => (
+        <AlbumRow key={i} {...album.frontmatter} />
       ))}
     </Layout>
   );
@@ -51,16 +51,11 @@ export default Music;
 
 export const pageQuery = graphql`
   query {
-    allMarkdownRemark(
-      filter: { fileAbsolutePath: { regex: "/(music)/" } }
-      sort: { fields: [frontmatter___date], order: DESC }
-    ) {
+    allMarkdownRemark(filter: { fileAbsolutePath: { regex: "/(music.md)/" } }) {
       nodes {
         id
         frontmatter {
-          title
-          description
-          embeds
+          albums
         }
       }
     }
