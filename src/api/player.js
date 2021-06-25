@@ -4,54 +4,33 @@ const faunadb = require("faunadb");
 const client = new faunadb.Client({
   secret: "fnAEMhlExFACA2VwQLcpWo5gNVdiNzg4uAmCgOL_",
 });
-
-// FQL functions
-const {
-  Ref,
-  Paginate,
-  Get,
-  Match,
-  Select,
-  Index,
-  Create,
-  Collection,
-  Documents,
-  Join,
-  Call,
-  Update,
-  Function: Fn,
-} = faunadb.query;
-
-const URL = "/livestream.json";
+const q = faunadb.query;
 
 function getCurrentTime() {
   return new Date().getTime() / 1000;
 }
 
 export default async function handler(req, res) {
-  let data, doc;
-  let now = getCurrentTime();
-  // Fetch nowPlaying
-  let nowPlaying = {
-    type: "",
-    title: "",
-    album: "",
-    src: "",
-    startTime: 0,
-    endTime: 0,
-  };
+  let data,
+    doc,
+    now = getCurrentTime(),
+    nowPlaying;
 
+  // Fetch nowPlaying
   try {
-    doc = await client.query(Get(Ref(Collection("nowplaying"), "1")));
+    doc = await client.query(q.Get(q.Ref(q.Collection("nowplaying"), "1")));
     nowPlaying = doc.data;
   } catch (error) {
     console.log(error);
   }
 
   // Handle now playing doesn't exist or the song/video has ended.
+  // Add 5 to change the track 5 seconds sooner because of weird timing stuff
   if (!nowPlaying || nowPlaying.endTime <= now + 5) {
     // Randomly fetch new song/video
-    let nextPlaying = await fetch(URL)
+    let nextPlaying = await fetch(
+      `${req.protocol}://${req.get("host")}/livestream.json`
+    )
       .then((resp) => resp.json())
       .then((data) => {
         const i = Math.floor(Math.random() * data.library.length);
@@ -69,11 +48,11 @@ export default async function handler(req, res) {
     // Update nowPlaying
     if (doc)
       client.query(
-        Update(Ref(Collection("nowplaying"), "1"), { data: nowPlaying })
+        q.Update(q.Ref(q.Collection("nowplaying"), "1"), { data: nowPlaying })
       );
     else
       client.query(
-        Create(Ref(Collection("nowplaying"), "1"), { data: nowPlaying })
+        q.Create(q.Ref(q.Collection("nowplaying"), "1"), { data: nowPlaying })
       );
   }
 

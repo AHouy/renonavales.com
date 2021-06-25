@@ -1,6 +1,8 @@
 import * as React from "react";
 import { connect } from "react-redux";
-import { Col, Row, ProgressBar } from "react-bootstrap";
+import { Col, Row } from "react-bootstrap";
+
+import PlayerVolume from "./playervolume.js";
 
 const Player = ({
   player,
@@ -9,30 +11,9 @@ const Player = ({
   setPlayerStatus,
   setVolume,
 }) => {
-  const [loaded, setLoaded] = React.useState(false);
+  const [loaded, setLoaded] = React.useState(player.title ? true : false);
   const [playerRef, setPlayerRef] = React.useState(null);
   const { muted, status, volume } = player;
-  const handleVolumeClick = (e) => {
-    const volumeController = document.getElementById("volume-controller");
-    const rect = e.target.getBoundingClientRect();
-    const x = e.pageX - rect.left;
-    // Get the percentage
-    // const percentage = Math.round((x / rect.width) * 10) * 10;
-    const percentage = (x / volumeController.clientWidth) * 100;
-    // Round to nearest five
-    const nearestFive =
-      (percentage % 5 >= 2.5
-        ? parseInt(percentage / 5) * 5 + 5
-        : parseInt(percentage / 5) * 5) / 100;
-
-    setVolume(nearestFive);
-
-    // Turn mute off and update volume
-    const playerRef = document.getElementById("player");
-    playerRef.volume = nearestFive;
-
-    setMuted(false);
-  };
 
   const fetchPlayerInfo = () => {
     return fetch("/api/player")
@@ -64,14 +45,12 @@ const Player = ({
 
   return (
     <div className="text-left" style={loaded ? null : { display: "none" }}>
-      <ProgressBar
-        id="volume-controller"
-        animated
-        variant="danger"
-        now={muted ? 0 : volume * 100}
-        label="volume"
-        onClick={handleVolumeClick}
-        style={{ userSelect: "none" }}
+      <PlayerVolume
+        muted={muted}
+        playerRef={playerRef}
+        volume={volume}
+        setMuted={setMuted}
+        setVolume={setVolume}
       />
       <Row>
         <Col>
