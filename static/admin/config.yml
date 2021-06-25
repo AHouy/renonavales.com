@@ -89,7 +89,7 @@ collections:
             widget: "list"
             fields:
               - { label: "Title", name: "title", widget: "string" }
-              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Description", name: "description", widget: "text", required: false }
               - label: "Embeds"
                 name: "embeds"
                 widget: "list"
@@ -105,7 +105,7 @@ collections:
             widget: "list"
             fields:
               - { label: "Title", name: "title", widget: "string" }
-              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Description", name: "description", widget: "text", required: false }
               - { label: "URL", name: "url", widget: "string", required: false }
               - { label: "File", name: "file", widget: "file", required: false }
   - name: "misc"
