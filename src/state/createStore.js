@@ -22,7 +22,7 @@ const reducer = (state, action) => {
 
 const initialState = {
   player: {
-    src: "https://kvrx.org/now_playing/stream",
+    src: "",
     status: "paused",
     volume: 0.8,
     muted: false,

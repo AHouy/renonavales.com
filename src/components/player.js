@@ -2,7 +2,13 @@ import * as React from "react";
 import { connect } from "react-redux";
 import { Col, Container, Row, ProgressBar } from "react-bootstrap";
 
-const Player = ({ player, setMuted, setPlayerInfo, setPlayerStatus, setVolume }) => {
+const Player = ({
+  player,
+  setMuted,
+  setPlayerInfo,
+  setPlayerStatus,
+  setVolume,
+}) => {
   const { muted, status, volume } = player;
   const handleVolumeClick = (e) => {
     const volumeController = document.getElementById("volume-controller");
@@ -25,8 +31,23 @@ const Player = ({ player, setMuted, setPlayerInfo, setPlayerStatus, setVolume })
 
     setMuted(false);
   };
-  
+
+  const fetchPlayerInfo = () => {
+    fetch("/api/player")
+      .then((resp) => resp.json())
+      .then((data) => {
+        console.log(data);
+        setPlayerInfo(data);
+      });
+  };
+
   React.useEffect(() => {
+    // const interval = setInterval(() => {
+    //   fetch("/api/player")
+    //     .then((resp) => resp.json())
+    //     .then((data) => setPlayerInfo(data));
+    // }, 1000);
+    // return () => clearInterval(interval);
   }, []);
 
   return (
@@ -46,6 +67,8 @@ const Player = ({ player, setMuted, setPlayerInfo, setPlayerStatus, setVolume })
             <p
               className="my-1"
               onClick={() => {
+                fetchPlayerInfo();
+
                 const playerRef = document.getElementById("player");
                 playerRef.src = player.src;
                 playerRef.volume = volume;
@@ -86,10 +109,13 @@ const Player = ({ player, setMuted, setPlayerInfo, setPlayerStatus, setVolume })
           </p>
         </Col>
       </Row>
-      <p className="my-1">{player.title}</p>
-      <p className="my-1 text-muted">
-        <span className="small">FROM </span>{player.album}
-      </p>
+      <p className="my-1 text-uppercase">{player.title}</p>
+      {player.album ? (
+        <p className="my-1 text-muted text-uppercase">
+          <span className="small">FROM </span>
+          {player.album}
+        </p>
+      ) : null}
     </div>
   );
 };
@@ -98,7 +124,7 @@ const mapStateToProps = ({ player }) => ({ player });
 
 const mapDispatchToProps = (dispatch) => ({
   setMuted: (muted) => dispatch({ type: "PLAYER_UPDATE_MUTE", payload: muted }),
-  setPlayerInfo: ({ info }) =>
+  setPlayerInfo: (info) =>
     dispatch({ type: "PLAYER_UPDATE_INFO", payload: info }),
   setPlayerStatus: ({ status }) =>
     dispatch({ type: "PLAYER_UPDATE_STATUS", payload: status }),

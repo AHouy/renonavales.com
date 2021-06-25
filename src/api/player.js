@@ -1,4 +1,7 @@
-const URL = "https://raw.githubusercontent.com/AHouy/renonavales.com/player/content/livestream.json?token=AEXQ6XUEO4OKXMWMZQS23WTA3YX2Y"
+import fetch from "node-fetch";
+
+const URL =
+  "https://raw.githubusercontent.com/AHouy/renonavales.com/player/content/livestream.json?token=AEXQ6XUEO4OKXMWMZQS23WTA3YX2Y";
 
 function getCurrentTime() {
   return new Date().getTime() / 1000;
@@ -13,9 +16,9 @@ export default async function handler(req, res) {
     album: "",
     src: "",
     startTime: 0,
-    endTime: 0
-  }
-  
+    endTime: 0,
+  };
+
   // Handle now playing doesn't exist or the song/video has ended.
   if (!nowPlaying || nowPlaying.endTime < now) {
     // Randomly fetch new song/video
@@ -26,11 +29,11 @@ export default async function handler(req, res) {
         return data.library[i].media;
       });
     now = getCurrentTime();
-    
+
     nowPlaying.type = nextPlaying.type;
     nowPlaying.title = nextPlaying.title;
     nowPlaying.album = nextPlaying.album;
-    nowPlaying.src = nextPlaying.src;
+    nowPlaying.src = nextPlaying.url || nextPlaying.file;
     nowPlaying.startTime = now;
     nowPlaying.endTime = nowPlaying.startTime + nextPlaying.length;
     // Update nowPlaying somewhere
@@ -38,7 +41,6 @@ export default async function handler(req, res) {
   }
 
   // Get how many seconds in to the song/video to start.
-  let data = {...nowPlaying};
-  data.currentTime = now - nowPlaying.startTime;
+  let data = { ...nowPlaying, currentTime: now - nowPlaying.startTime };
   res.status(200).json(data);
 }
