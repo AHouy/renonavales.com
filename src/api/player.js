@@ -22,8 +22,7 @@ const {
   Function: Fn,
 } = faunadb.query;
 
-const URL =
-  "https://raw.githubusercontent.com/AHouy/renonavales.com/player/content/livestream.json?token=AEXQ6XV2KRUSNMS6CBVAH6DA3ZVX6";
+const URL = "/livestream.json";
 
 function getCurrentTime() {
   return new Date().getTime() / 1000;
