@@ -1,8 +1,6 @@
 import * as React from "react";
 import { useStaticQuery, graphql } from "gatsby";
 
-// import { useSiteMetadata } from "../common/use-site-metadata";
-
 const Hero = () => {
   const { site } = useStaticQuery(
     graphql`
