@@ -32,22 +32,23 @@ collections:
         file: "content/about.md"
         fields: # The fields for each document, usually in front matter
           - { label: "Layout", name: "layout", widget: "hidden", default: "about" }
-          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Title", name: "title", widget: "string", default: "About" }
           - { label: "Body", name: "body", widget: "markdown" }
       - name: "contact"
         label: "Contact"
         file: "content/contact.md"
         fields: # The fields for each document, usually in front matter
           - { label: "Layout", name: "layout", widget: "hidden", default: "contact" }
-          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Title", name: "title", widget: "string", default: "Contact" }
           - { label: "Body", name: "body", widget: "markdown" }
       - name: "documents"
         label: "Documents"
         file: "content/documents.md"
         fields: # The fields for each document, usually in front matter
           - { label: "Layout", name: "layout", widget: "hidden", default: "documents" }
-          - label: "Document"
-            name: "document"
+          - { label: "Title", name: "title", widget: "string", default: "Documents" }
+          - label: "Documents"
+            name: "documents"
             widget: "list"
             fields:
               - { label: "Title", name: "title", widget: "string" }
@@ -59,6 +60,7 @@ collections:
         file: "content/music.md"
         fields: # The fields for each document, usually in front matter
           - { label: "Layout", name: "layout", widget: "hidden", default: "music" }
+          - { label: "Title", name: "title", widget: "string", default: "Music" }
           - label: "Albums"
             name: "albums"
             widget: "list"
@@ -75,6 +77,7 @@ collections:
         file: "content/videos.md"
         fields: # The fields for each document, usually in front matter
           - { label: "Layout", name: "layout", widget: "hidden", default: "video" }
+          - { label: "Title", name: "title", widget: "string", default: "Videos" }
           - label: "Videos"
             name: "videos"
             widget: "list"
