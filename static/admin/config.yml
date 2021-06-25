@@ -63,20 +63,49 @@ collections:
         label: "Contact"
         file: "content/contact.md"
         fields: # The fields for each document, usually in front matter
-          - { label: "Layout", name: "layout", widget: "hidden", default: "about" }
+          - { label: "Layout", name: "layout", widget: "hidden", default: "contact" }
           - { label: "Title", name: "title", widget: "string" }
           - { label: "Body", name: "body", widget: "markdown" }
       - name: "documents"
         label: "Documents"
         file: "content/documents.md"
         fields: # The fields for each document, usually in front matter
+          - { label: "Layout", name: "layout", widget: "hidden", default: "documents" }
           - label: "Document"
             name: "document"
             widget: "list"
             fields:
-              - { label: "Layout", name: "layout", widget: "hidden", default: "documents" }
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Description", name: "description", widget: "string", required: false }
+              - { label: "URL", name: "url", widget: "string", required: false }
+              - { label: "File", name: "file", widget: "file", required: false }
+      - name: "music"
+        label: "Music"
+        file: "content/music.md"
+        fields: # The fields for each document, usually in front matter
+          - { label: "Layout", name: "layout", widget: "hidden", default: "music" }
+          - label: "Album"
+            name: "album"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - label: "Embeds"
+                name: "embeds"
+                widget: "list"
+                hint: "Add the embed code to an album"
+                field: { label: "Embed Code", name: "embed", widget: "string" }
+      - name: "videos"
+        label: "Videos"
+        file: "content/videos"
+        fields: # The fields for each document, usually in front matter
+          - { label: "Layout", name: "layout", widget: "hidden", default: "video" }
+          - label: "Video"
+            name: "video"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
               - { label: "URL", name: "url", widget: "string", required: false }
               - { label: "File", name: "file", widget: "file", required: false }
   - name: "misc"
