@@ -59,6 +59,26 @@ collections:
           - { label: "Layout", name: "layout", widget: "hidden", default: "about" }
           - { label: "Title", name: "title", widget: "string" }
           - { label: "Body", name: "body", widget: "markdown" }
+      - name: "contact"
+        label: "Contact"
+        file: "content/contact.md"
+        fields: # The fields for each document, usually in front matter
+          - { label: "Layout", name: "layout", widget: "hidden", default: "about" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
+      - name: "documents"
+        label: "Documents"
+        file: "content/documents.md"
+        fields: # The fields for each document, usually in front matter
+          - label: "Document"
+            name: "document"
+            widget: "list"
+            fields:
+              - { label: "Layout", name: "layout", widget: "hidden", default: "documents" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "string", required: false }
+              - { label: "URL", name: "url", widget: "string", required: false }
+              - { label: "File", name: "file", widget: "file", required: false }
   - name: "misc"
     label: "Miscellaneous"
     files:
