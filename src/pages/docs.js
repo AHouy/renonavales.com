@@ -28,7 +28,7 @@ export default Docs;
 
 export const pageQuery = graphql`
   query {
-    allMarkdownRemark(filter: { fileAbsolutePath: { regex: "/(about.md)/" } }) {
+    allMarkdownRemark(filter: { fileAbsolutePath: { regex: "/(documents.md)/" } }) {
       nodes {
         id
         html
