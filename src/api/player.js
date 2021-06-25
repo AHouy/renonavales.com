@@ -10,7 +10,7 @@ function getCurrentTime() {
   return new Date().getTime() / 1000;
 }
 
-exports.handler = async function(req, res) {
+export default async function handler(req, res) {
   let data,
     doc,
     now = getCurrentTime(),
