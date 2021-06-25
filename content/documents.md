@@ -1,5 +1,5 @@
 ---
+layout: documents
 document:
-  - layout: documents
-    title: Test
+  - title: Test
 ---
