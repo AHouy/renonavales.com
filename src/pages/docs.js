@@ -12,7 +12,7 @@ const Docs = ({ data }) => {
       <SEO title={frontmatter.title} />
       {frontmatter.documents.map((document, i) => {
         const src = document.url || document.file;
-        <object data={src} width="100%" height="100vh">
+        return <object data={src} width="100%" height="100vh">
           <embed src={src} width="100%" height="100vh" />
           <p>
             This browser does not support PDFs. Please download the PDF to view
