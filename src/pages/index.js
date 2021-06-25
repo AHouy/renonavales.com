@@ -2,8 +2,9 @@ import * as React from "react";
 import { Link } from "gatsby";
 import { Col, Row } from "react-bootstrap";
 
-import { useSiteMetadata } from "../common/use-site-metadata";
 import Layout from "../components/layout";
+import SEO from "../components/seo";
+import Hero from "../components/hero";
 
 const Index = ({ location }) => {
   const [exclamationPoint, setExclamationPoint] = React.useState("\xa0");
@@ -36,21 +37,15 @@ const Index = ({ location }) => {
     };
   }, []);
 
-  const { title } = useSiteMetadata();
   return (
     <Layout location={location}>
+      <SEO title={"Landing Page"} />
       <Row className="h-100">
         <Col className="my-auto">
           <h1 className="glow" style={{ fontSize: "80px" }}>
             {exclamationPoint}
           </h1>
-          <h1 className="mb-5" style={{ fontSize: "80px" }}>
-            <span role="img" aria-label="alien">
-              👾
-            </span>
-          </h1>
-          <h1 className="w-100 glow">{title}</h1>
-          <p className="mb-5">Save the world!</p>
+          <Hero />
           <Link to="/home/" className="gamer-text">
             {startText}
           </Link>
