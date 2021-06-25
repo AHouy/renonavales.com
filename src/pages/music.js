@@ -9,7 +9,7 @@ const AlbumRow = ({ embeds }) => {
   const col = 12 / embeds.length;
 
   return (
-    <Row>
+    <Row className="mb-3">
       {embeds.map((embed) => {
         // if (url.includes("soundcloud"))
         //   return fetch(`https://soundcloud.com/oembed?format=json&url=${url}`)
