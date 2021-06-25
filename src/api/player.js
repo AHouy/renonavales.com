@@ -2,7 +2,7 @@ import fetch from "node-fetch";
 
 const faunadb = require("faunadb");
 const client = new faunadb.Client({
-  secret: "fnAEMhlExFACA2VwQLcpWo5gNVdiNzg4uAmCgOL_",
+  secret: process.env.GATSBY_FAUNADB_SECRET_KEY,
 });
 const q = faunadb.query;
 
