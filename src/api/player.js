@@ -10,7 +10,7 @@ function getCurrentTime() {
   return new Date().getTime() / 1000;
 }
 
-exports.handler = async function(req, res) {
+exports.handler = async function(event, context) {
   let data,
     doc,
     now = getCurrentTime(),
@@ -29,7 +29,7 @@ exports.handler = async function(req, res) {
   if (!nowPlaying || nowPlaying.endTime <= now + 5) {
     // Randomly fetch new song/video
     let nextPlaying = await fetch(
-      `${req.protocol}://${req.headers.host}/livestream.json`
+      `https://${event.headers.host}/livestream.json`
     )
       .then((resp) => resp.json())
       .then((data) => {
@@ -58,5 +58,8 @@ exports.handler = async function(req, res) {
 
   // Get how many seconds in to the song/video to start.
   data = { ...nowPlaying, currentTime: now - nowPlaying.startTime };
-  res.status(200).json(data);
+  return {
+    statusCode: 200,
+    body: JSON.stringify(data)
+  }
 }
