@@ -2,12 +2,14 @@ import * as React from "react";
 import { graphql } from "gatsby";
 
 import Layout from "../components/layout";
+import SEO from "../components/seo";
 
 const Videos = ({ data }) => {
   const videos = data.allMarkdownRemark.nodes;
 
   return (
     <Layout title={"Videos"}>
+      <SEO title={"Videos"} />
       {videos.map((video) => {
         return (
           <>

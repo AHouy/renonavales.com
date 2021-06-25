@@ -3,12 +3,14 @@ import { graphql } from "gatsby";
 
 import BlogPost from "../components/blogpost";
 import Layout from "../components/layout";
+import SEO from "../components/seo";
 
 const Blog = ({ data }) => {
   const posts = data.allMarkdownRemark.nodes;
 
   return (
     <Layout title={"Blog"}>
+      <SEO title={"Blog"} />
       {posts.map((post) => (
         <BlogPost key={post.id} {...post} />
       ))}
