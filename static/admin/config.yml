@@ -47,8 +47,8 @@ collections:
         fields: # The fields for each document, usually in front matter
           - { label: "Layout", name: "layout", widget: "hidden", default: "documents" }
           - { label: "Title", name: "title", widget: "string", default: "Documents" }
-          - label: "Docs"
-            name: "docs"
+          - label: "Documents"
+            name: "documents"
             widget: "list"
             fields:
               - { label: "Title", name: "title", widget: "string" }
