@@ -55,7 +55,11 @@ export const pageQuery = graphql`
       nodes {
         id
         frontmatter {
-          albums
+          albums {
+            title
+            description
+            embeds
+          }
         }
       }
     }
