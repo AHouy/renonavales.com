@@ -97,7 +97,7 @@ collections:
                 field: { label: "Embed Code", name: "embed", widget: "string" }
       - name: "videos"
         label: "Videos"
-        file: "content/videos"
+        file: "content/videos.md"
         fields: # The fields for each document, usually in front matter
           - { label: "Layout", name: "layout", widget: "hidden", default: "video" }
           - label: "Video"
