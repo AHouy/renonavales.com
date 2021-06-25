@@ -17,6 +17,7 @@
   "dependencies": {
     "@forevolve/bootstrap-dark": "^1.2.0-g6c89781692",
     "bootstrap": "^5.0.1",
+    "faunadb": "^4.3.0",
     "gatsby": "^3.6.2",
     "gatsby-plugin-image": "^1.7.0",
     "gatsby-plugin-manifest": "^3.7.0",

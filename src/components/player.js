@@ -9,6 +9,8 @@ const Player = ({
   setPlayerStatus,
   setVolume,
 }) => {
+  const [loaded, setLoaded] = React.useState(false);
+  const [playerRef, setPlayerRef] = React.useState(null);
   const { muted, status, volume } = player;
   const handleVolumeClick = (e) => {
     const volumeController = document.getElementById("volume-controller");
@@ -33,29 +35,35 @@ const Player = ({
   };
 
   const fetchPlayerInfo = () => {
-    fetch("/api/player")
+    return fetch("/api/player")
       .then((resp) => resp.json())
       .then((data) => {
-        console.log(data);
+        setLoaded(true);
         setPlayerInfo(data);
+        return data;
       });
   };
 
   React.useEffect(() => {
-    document
-      .getElementById("player")
-      .addEventListener("ended", fetchPlayerInfo);
-    const interval = setInterval(() => {
-      if (player.status === "paused")
-        fetch("/api/player")
-          .then((resp) => resp.json())
-          .then((data) => setPlayerInfo(data));
-    }, 1000);
-    return () => clearInterval(interval);
+    const playerRef = document.getElementById("player");
+    setPlayerRef(playerRef);
+    const onEnded = () =>
+      fetchPlayerInfo().then((data) => {
+        playerRef.src = data.src;
+        playerRef.play();
+      });
+    playerRef.addEventListener("ended", onEnded);
+
+    fetchPlayerInfo();
+    const interval = setInterval(() => fetchPlayerInfo(), 3000);
+    return () => {
+      playerRef.removeEventListener("ended", onEnded);
+      clearInterval(interval);
+    };
   }, []);
 
   return (
-    <div className="text-left">
+    <div className="text-left" style={loaded ? null : { display: "none" }}>
       <ProgressBar
         id="volume-controller"
         animated
@@ -73,13 +81,21 @@ const Player = ({
               onClick={() => {
                 fetchPlayerInfo();
 
-                const playerRef = document.getElementById("player");
                 playerRef.src = player.src;
                 playerRef.volume = volume;
-                playerRef.play();
-                setPlayerStatus({ status: "playing" });
-                // Hit play, turn mute off
-                setMuted(false);
+                let currentTime =
+                  player.currentTime ||
+                  new Date().getTime() / 1000 - player.startTime;
+                playerRef.currentTime = currentTime > 0 ? currentTime : 0;
+
+                let playPromise = playerRef.play();
+                setPlayerStatus({ status: "loading" });
+                if (playPromise !== undefined)
+                  playPromise.then((_) => {
+                    setPlayerStatus({ status: "playing" });
+                    // Hit play, turn mute off
+                    setMuted(false);
+                  });
               }}
             >
               PLAY
@@ -89,7 +105,6 @@ const Player = ({
             <p
               className="my-1"
               onClick={() => {
-                const playerRef = document.getElementById("player");
                 playerRef.src = "";
                 playerRef.pause();
                 setPlayerStatus({ status: "paused" });
@@ -104,7 +119,6 @@ const Player = ({
             className="my-1"
             onClick={() => {
               setMuted(!muted);
-              const playerRef = document.getElementById("player");
               if (!muted) playerRef.volume = 0;
               else playerRef.volume = volume;
             }}
@@ -117,7 +131,7 @@ const Player = ({
       {player.album ? (
         <p className="my-1 text-muted text-uppercase">
           <span className="small">FROM </span>
-          {player.album}
+          {player.album} {player.currentTime}
         </p>
       ) : null}
     </div>
