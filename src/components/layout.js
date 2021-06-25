@@ -2,7 +2,7 @@ import * as React from "react";
 import { Link } from "gatsby";
 import { Col, Container, Row } from "react-bootstrap";
 
-import { container, content, frame } from "./layout.module.css";
+import { container } from "./layout.module.css";
 import Marquee from "../components/marquee";
 import Socials from "../components/socials";
 import Player from "./player";
@@ -18,7 +18,7 @@ const Layout = ({ children, location, title }) => {
         displayBack = false;
         break;
     }
-  let containerClassName = content + " text-center";
+  let containerClassName = "text-center";
 
   return (
     <Container style={{ height: "100vh" }}>

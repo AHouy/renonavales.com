@@ -189,3 +189,39 @@ a {
   /* white-space: nowrap; */
   width: 30em;
 }
+
+#___loader {
+  display: flex;
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 2rem;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  border-radius: 2rem;
+  background-image: url("https://cdn.wallpapersafari.com/83/72/vi9s3k.gif");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+  background-color: hsla(0, 0%, 100%, 0.05);
+  border: 1px solid hsla(0, 0%, 100%, 0.075);
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  z-index: 100;
+}
+
+#___loader::-webkit-scrollbar {
+  display: none;
+}
+
+@media screen and (min-width: 576px) {
+  #___loader {
+    top: 2rem;
+    left: 2rem;
+    right: 2rem;
+    bottom: 2rem;
+    border-radius: 6rem;
+  }
+}
