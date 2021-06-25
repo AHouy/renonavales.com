@@ -32,7 +32,7 @@ module.exports = {
       resolve: "gatsby-source-filesystem",
       options: {
         name: "images",
-        path: "./images/uploads",
+        path: "./static/assets/",
       },
       __key: "images",
     },
@@ -40,7 +40,7 @@ module.exports = {
       resolve: "gatsby-source-filesystem",
       options: {
         name: "images",
-        path: "./content",
+        path: "./content/",
       },
       __key: "images",
     },

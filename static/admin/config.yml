@@ -3,9 +3,13 @@ backend:
   repo: AHouy/renonavales.com
   branch: main
 
+local_backend: true
+
 publish_mode: editorial_workflow
-media_folder: images/uploads
-# public_folder: assets
+media_folder: static/assets
+public_folder: /assets
+site_url: https://renonavales.com
+# logo_url: https://your-site.com/images/logo.svg
 
 collections:
   - name: "blog" # Used in routes, e.g., /admin/collections/blog
