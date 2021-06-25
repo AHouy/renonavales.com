@@ -29,7 +29,7 @@ export default async function handler(req, res) {
   if (!nowPlaying || nowPlaying.endTime <= now + 5) {
     // Randomly fetch new song/video
     let nextPlaying = await fetch(
-      `${req.protocol}://${req.get("host")}/livestream.json`
+      `${req.protocol}://${req.headers.host}/livestream.json`
     )
       .then((resp) => resp.json())
       .then((data) => {
