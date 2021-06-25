@@ -58,6 +58,24 @@ collections:
   - name: "misc"
     label: "Miscellaneous"
     files:
+      - name: "livestream"
+        label: "Livestream Library"
+        file: "static/livestream.json"
+        fields:
+          - label: "Library"
+            name: "library"
+            widget: "list"
+            fields:
+              - label: "Media"
+                name: "media"
+                widget: "object"
+                fields:
+                  - { label: "Type", name: "type", widget: "select", options: ["audio", "video"] }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Album", name: "album", widget: "string", required: false }
+                  - { label: "URL", name: "url", widget: "string", required: false }
+                  - { label: "File", name: "file", widget: "file", required: false }
+                  - { label: "Length", name: "length", widget: "number" }
       - name: "marquee"
         label: "Marquee"
         file: "content/marquee.md"

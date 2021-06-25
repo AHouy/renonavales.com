@@ -3,6 +3,9 @@ import { createStore as reduxCreateStore } from "redux";
 const reducer = (state, action) => {
   let newState;
   switch (action.type) {
+    case "PLAYER_UPDATE_INFO":
+      newState = { ...state.player, ...action.payload };
+      return { ...state, player: newState };
     case "PLAYER_UPDATE_STATUS":
       newState = { ...state.player, status: action.payload };
       return { ...state, player: newState };
@@ -19,7 +22,7 @@ const reducer = (state, action) => {
 
 const initialState = {
   player: {
-    src: "https://kvrx.org/now_playing/stream",
+    src: "",
     status: "paused",
     volume: 0.8,
     muted: false,
