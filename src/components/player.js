@@ -1,6 +1,6 @@
 import * as React from "react";
 import { connect } from "react-redux";
-import { Col, Container, Row, ProgressBar } from "react-bootstrap";
+import { Col, Row, ProgressBar } from "react-bootstrap";
 
 const Player = ({
   player,
@@ -42,12 +42,16 @@ const Player = ({
   };
 
   React.useEffect(() => {
-    // const interval = setInterval(() => {
-    //   fetch("/api/player")
-    //     .then((resp) => resp.json())
-    //     .then((data) => setPlayerInfo(data));
-    // }, 1000);
-    // return () => clearInterval(interval);
+    document
+      .getElementById("player")
+      .addEventListener("ended", fetchPlayerInfo);
+    const interval = setInterval(() => {
+      if (player.status === "paused")
+        fetch("/api/player")
+          .then((resp) => resp.json())
+          .then((data) => setPlayerInfo(data));
+    }, 1000);
+    return () => clearInterval(interval);
   }, []);
 
   return (
