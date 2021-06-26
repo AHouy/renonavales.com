@@ -2,14 +2,14 @@ import * as React from "react";
 import { graphql } from 'gatsby';
 
 import Layout from "../components/layout";
-import SEO from "../components/seo";
+import Seo from "../components/seo";
 
 const Contact = ({ data }) => {
   const { frontmatter, html } = data.allMarkdownRemark.nodes[0];
   
   return (
     <Layout title={frontmatter.title}>
-      <SEO title={frontmatter.title} />
+      <Seo title={frontmatter.title} />
       <div dangerouslySetInnerHTML={{ __html: html }} />
     </Layout>
   );

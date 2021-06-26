@@ -3,7 +3,7 @@ import { graphql } from "gatsby";
 import { Col, Row } from "react-bootstrap";
 
 import Layout from "../components/layout";
-import SEO from "../components/seo";
+import Seo from "../components/seo";
 
 const AlbumRow = ({ embeds }) => {
   const col = 12 / embeds.length;
@@ -39,7 +39,7 @@ const Music = ({ data }) => {
 
   return (
     <Layout title={"Music"}>
-      <SEO title={"Music"} />
+      <Seo title={"Music"} />
       {albums.map((album, i) => (
         <AlbumRow key={i} {...album} />
       ))}

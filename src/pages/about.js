@@ -2,7 +2,7 @@ import * as React from "react";
 import { graphql } from "gatsby";
 
 import Layout from "../components/layout";
-import SEO from "../components/seo";
+import Seo from "../components/seo";
 import Hero from "../components/hero";
 
 const About = ({ data }) => {
@@ -10,7 +10,7 @@ const About = ({ data }) => {
 
   return (
     <Layout title={frontmatter.title}>
-      <SEO title={frontmatter.title} />
+      <Seo title={frontmatter.title} />
       <Hero />
       <div dangerouslySetInnerHTML={{ __html: html }} />
     </Layout>
