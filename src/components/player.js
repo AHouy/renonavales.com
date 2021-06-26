@@ -17,7 +17,7 @@ const Player = ({
   const [playerRef, setPlayerRef] = React.useState(null)
   const { muted, status, volume } = player
 
-  const fetchPlayerInfo = () => {
+  const fetchPlayerInfo = React.useCallback(() => {
     return fetch("/api/player")
       .then(resp => resp.json())
       .then(data => {
@@ -25,7 +25,7 @@ const Player = ({
         setPlayerInfo(data)
         return data
       })
-  }
+  }, [setPlayerInfo])
 
   React.useEffect(() => {
     const playerRef = document.getElementById("player")
@@ -43,7 +43,7 @@ const Player = ({
       playerRef.removeEventListener("ended", onEnded)
       clearInterval(interval)
     }
-  }, [])
+  }, [fetchPlayerInfo])
 
   return (
     <div className="text-left" style={loaded ? null : { display: "none" }}>
