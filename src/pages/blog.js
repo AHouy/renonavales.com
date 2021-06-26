@@ -1,11 +1,11 @@
 import * as React from "react";
 import { graphql } from "gatsby";
 
-import BlogPost from "../components/blogpost";
+import BlogPost from "../components/blog-post";
 import Layout from "../components/layout";
 import Seo from "../components/seo";
 
-const Blog = ({ data }) => {
+const BlogIndexPage = ({ data }) => {
   const posts = data.allMarkdownRemark.nodes;
 
   return (
@@ -18,7 +18,7 @@ const Blog = ({ data }) => {
   );
 };
 
-export default Blog;
+export default BlogIndexPage;
 
 export const pageQuery = graphql`
   query {
