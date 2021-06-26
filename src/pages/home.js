@@ -11,7 +11,7 @@ import {
 } from "react-icons/fa";
 
 import Layout from "../components/layout";
-import SEO from "../components/seo";
+import Seo from "../components/seo";
 import Hero from "../components/hero";
 
 const navLinks = [
@@ -51,7 +51,7 @@ const Home = ({ location }) => {
   return (
     <>
       <Layout location={location}>
-        <SEO title={"Home"} />
+        <Seo title={"Home"} />
         <Hero />
         <Row className="align-items-center" style={{ minHeight: "25vh" }}>
           {navLinks.map((navLink) => (

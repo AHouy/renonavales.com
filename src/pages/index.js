@@ -3,7 +3,7 @@ import { Link } from "gatsby";
 import { Col, Row } from "react-bootstrap";
 
 import Layout from "../components/layout";
-import SEO from "../components/seo";
+import Seo from "../components/seo";
 import Hero from "../components/hero";
 
 const Index = ({ location }) => {
@@ -39,7 +39,7 @@ const Index = ({ location }) => {
 
   return (
     <Layout location={location}>
-      <SEO title={"Landing Page"} />
+      <Seo title={"Landing Page"} />
       <Row className="h-100">
         <Col className="my-auto">
           <h1 className="glow" style={{ fontSize: "80px" }}>
