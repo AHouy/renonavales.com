@@ -1,4 +1,4 @@
-import * as React from "react";
+import * as React from "react"
 import {
   FaBandcamp,
   FaInstagram,
@@ -6,7 +6,7 @@ import {
   FaSpotify,
   FaTwitter,
   FaYoutube,
-} from "react-icons/fa";
+} from "react-icons/fa"
 
 const socials = [
   {
@@ -33,13 +33,14 @@ const socials = [
     icon: <FaBandcamp />,
     url: "https://renowned.bandcamp.com/",
   },
-];
+]
 
 const Socials = () => {
   return (
     <p style={{ fontSize: "25px" }}>
-      {socials.map((social) => (
+      {socials.map((social, i) => (
         <a
+          key={i}
           href={social.url}
           target="_blank"
           rel="noreferrer"
@@ -50,7 +51,7 @@ const Socials = () => {
         </a>
       ))}
     </p>
-  );
-};
+  )
+}
 
-export default Socials;
+export default Socials
