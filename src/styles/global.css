@@ -52,6 +52,7 @@ a {
   text-shadow: 0 0 10px #ff006c, 0 0 20px #ff006c, 0 0 30px #ff006c,
     0 0 40px #ff417d, 0 0 70px #ff417d, 0 0 80px #ff417d, 0 0 100px #ff417d,
     0 0 150px #ff417d;
+  -webkit-transform: translate3d(0, 0, 0);
 }
 
 /* .glow:hover {
@@ -64,6 +65,7 @@ a {
     text-shadow: 0 0 5px #ff006c, 0 0 10px #ff006c, 0 0 15px #ff006c,
       0 0 20px #ff417d, 0 0 35px #ff417d, 0 0 40px #ff417d, 0 0 50px #ff417d,
       0 0 75px #ff417d;
+    -webkit-transform: translate3d(0, 0, 0);
   }
 }
 
@@ -72,6 +74,7 @@ a {
     text-shadow: 0 0 5px #ff006c, 0 0 10px #ff006c, 0 0 15px #ff006c,
       0 0 20px #ff417d, 0 0 35px #ff417d, 0 0 40px #ff417d, 0 0 50px #ff417d,
       0 0 75px #ff417d;
+    -webkit-transform: translate3d(0, 0, 0);
   }
 }
 
@@ -183,7 +186,8 @@ a {
   background-image: url("/assets/background.gif");
 }
 
-#___loader, #___gatsby {
+#___loader,
+#___gatsby {
   position: fixed;
   top: 1rem;
   left: 1rem;
@@ -199,12 +203,14 @@ a {
   z-index: 100;
 }
 
-#___loader::-webkit-scrollbar, #___gatsby::-webkit-scrollbar {
+#___loader::-webkit-scrollbar,
+#___gatsby::-webkit-scrollbar {
   display: none;
 }
 
 @media screen and (min-width: 576px) {
-  #___loader, #___gatsby {
+  #___loader,
+  #___gatsby {
     top: 2rem;
     left: 2rem;
     right: 2rem;
