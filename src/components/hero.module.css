@@ -1,0 +1,16 @@
+.hero {
+  position: relative;
+}
+
+.caret {
+  position: absolute;
+  z-index: -1;
+  top: -2rem;
+  left: 50%;
+  margin-left: -300px;
+  border-left: 300px solid transparent;
+  border-right: 300px solid transparent;
+  border-top: 480px solid rgba(18, 18, 18, 0.5);
+  height: 0;
+  width: 0;
+}
