@@ -47,18 +47,19 @@ a {
 }
 
 .glow {
-  -webkit-transform: translate3d(0,0,0);
+  /* -webkit-animation: glow 3s ease-in-out infinite alternate;
+  animation: glow 3s ease-in-out infinite alternate;
+  -webkit-transform: rotateZ(360deg);
+  transform: rotateZ(360deg); */
   text-shadow: 0 0 10px #ff006c, 0 0 20px #ff006c, 0 0 30px #ff006c,
     0 0 40px #ff417d, 0 0 70px #ff417d, 0 0 80px #ff417d, 0 0 100px #ff417d,
     0 0 150px #ff417d;
-  -webkit-animation: glow 3s ease-in-out infinite alternate;
-  animation: glow 3s ease-in-out infinite alternate;
 }
 
-.glow:hover {
+/* .glow:hover {
   -webkit-animation: glow 0.5s infinite alternate;
   animation: glow 0.5s infinite alternate;
-}
+} */
 
 @-webkit-keyframes glow {
   to {
@@ -75,22 +76,6 @@ a {
       0 0 75px #ff417d;
   }
 }
-
-/* .badge {
-    color: rgb(255, 255, 255);
-    background-color: rgb(8, 132, 19);
-    border: 1px solid rgb(8, 132, 19);
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    border-radius: 4px;
-    padding: 4px 6px;
-    display: inline-block;
-    position: relative;
-    top: -2px;
-    margin-left: 10px;
-    line-height: 1;
-} */
 
 .container {
   padding: 0;
@@ -206,8 +191,8 @@ a {
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center center;
-  background-color: hsla(0, 0%, 100%, 0.05);
-  border: 1px solid hsla(0, 0%, 100%, 0.075);
+  background-color: #222;
+  border: 1px solid #333;
   -ms-overflow-style: none;
   scrollbar-width: none;
   z-index: 100;
