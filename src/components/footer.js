@@ -12,6 +12,7 @@ const Footer = () => {
         <a
           href="https://www.instagram.com/steeze_nasty/"
           target="_blank"
+          rel="noreferrer"
           className="small text-muted"
         >
           Website by Alexander Houy

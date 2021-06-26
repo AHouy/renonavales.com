@@ -1,7 +1,7 @@
 import * as React from "react";
 import { graphql, useStaticQuery } from "gatsby";
 
-import { marquee, marquee2 } from "./marquee.module.css";
+import { marquee } from "./marquee.module.css";
 
 const Marquee = () => {
   const data = useStaticQuery(graphql`
