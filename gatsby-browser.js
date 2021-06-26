@@ -7,7 +7,7 @@ import "@forevolve/bootstrap-dark/dist/css/bootstrap-dark.min.css"
 import "./src/styles/global.css"
 
 const handleTransition = () => {
-  let content = document.getElementById("gatsby-focus-wrapper")
+  let content = document.getElementById("layout-wrapper")
   if (content) {
     content.classList.remove("animate_content")
   }
@@ -32,7 +32,7 @@ export const onRouteUpdate = () => {
     loader.style.display = "none"
   }, 1000)
 
-  let content = document.getElementById("gatsby-focus-wrapper")
+  let content = document.getElementById("layout-wrapper")
   if (content) {
     content.classList.add("animate_content")
   }
