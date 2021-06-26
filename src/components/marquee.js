@@ -19,15 +19,13 @@ const Marquee = () => {
     }
   `);
 
-  const text = data ? data.allMarkdownRemark.nodes[0].frontmatter.text : "";
-
-  return (
-    <>
+  if (data.allMarkdownRemark.nodes[0].frontmatter.text)
+    return (
       <p className={marquee}>
-        <span>{text}</span>
+        <span>{data.allMarkdownRemark.nodes[0].frontmatter.text}</span>
       </p>
-    </>
-  );
+    );
+  else return null;
 };
 
 export default Marquee;

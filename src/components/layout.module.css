@@ -13,8 +13,8 @@
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center center;
-  background-color: hsla(0, 0%, 100%, 0.05);
-  border: 1px solid hsla(0, 0%, 100%, 0.075);
+  background-color: #222;
+  border: 1px solid #333;
   -ms-overflow-style: none;
   scrollbar-width: none;
   z-index: 100;
