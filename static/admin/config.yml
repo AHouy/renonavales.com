@@ -24,31 +24,6 @@ collections:
       # - {label: "Featured Image", name: "thumbnail", widget: "image"}
       # - {label: "Rating (scale of 1-5)", name: "rating", widget: "number"}
       - { label: "Body", name: "body", widget: "markdown" }
-  - name: "music"
-    label: "Music"
-    folder: "content/music"
-    create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}" # Filename template, e.g., YYYY-MM-DD-title.md
-    fields: # The fields for each document, usually in front matter
-      - { label: "Layout", name: "layout", widget: "hidden", default: "music" }
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Description", name: "description", widget: "text" }
-      - label: "Embeds"
-        name: "embeds"
-        widget: "list"
-        hint: "Add the embed code to an album"
-        field: { label: "Embed Code", name: "embed", widget: "string" }
-  - name: "videos"
-    label: "Videos"
-    folder: "content/videos"
-    create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}" # Filename template, e.g., YYYY-MM-DD-title.md
-    fields: # The fields for each document, usually in front matter
-      - { label: "Layout", name: "layout", widget: "hidden", default: "video" }
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Description", name: "description", widget: "text" }
-      - { label: "URL", name: "url", widget: "string", required: false }
-      - { label: "File", name: "file", widget: "file", required: false }
   - name: "pages"
     label: "Pages"
     files:
@@ -57,8 +32,60 @@ collections:
         file: "content/about.md"
         fields: # The fields for each document, usually in front matter
           - { label: "Layout", name: "layout", widget: "hidden", default: "about" }
-          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Title", name: "title", widget: "string", default: "About" }
           - { label: "Body", name: "body", widget: "markdown" }
+      - name: "contact"
+        label: "Contact"
+        file: "content/contact.md"
+        fields: # The fields for each document, usually in front matter
+          - { label: "Layout", name: "layout", widget: "hidden", default: "contact" }
+          - { label: "Title", name: "title", widget: "string", default: "Contact" }
+          - { label: "Body", name: "body", widget: "markdown" }
+      - name: "documents"
+        label: "Documents"
+        file: "content/documents.md"
+        fields: # The fields for each document, usually in front matter
+          - { label: "Layout", name: "layout", widget: "hidden", default: "documents" }
+          - { label: "Title", name: "title", widget: "string", default: "Documents" }
+          - label: "Documents"
+            name: "documents"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "string", required: false }
+              - { label: "URL", name: "url", widget: "string", required: false }
+              - { label: "File", name: "file", widget: "file", required: false }
+      - name: "music"
+        label: "Music"
+        file: "content/music.md"
+        fields: # The fields for each document, usually in front matter
+          - { label: "Layout", name: "layout", widget: "hidden", default: "music" }
+          - { label: "Title", name: "title", widget: "string", default: "Music" }
+          - label: "Albums"
+            name: "albums"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text", required: false }
+              - label: "Embeds"
+                name: "embeds"
+                widget: "list"
+                hint: "Add the embed code to an album"
+                field: { label: "Embed Code", name: "embed", widget: "string" }
+      - name: "videos"
+        label: "Videos"
+        file: "content/videos.md"
+        fields: # The fields for each document, usually in front matter
+          - { label: "Layout", name: "layout", widget: "hidden", default: "video" }
+          - { label: "Title", name: "title", widget: "string", default: "Videos" }
+          - label: "Videos"
+            name: "videos"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text", required: false }
+              - { label: "URL", name: "url", widget: "string", required: false }
+              - { label: "File", name: "file", widget: "file", required: false }
   - name: "misc"
     label: "Miscellaneous"
     files:
@@ -70,16 +97,12 @@ collections:
             name: "library"
             widget: "list"
             fields:
-              - label: "Media"
-                name: "media"
-                widget: "object"
-                fields:
-                  - { label: "Type", name: "type", widget: "select", options: ["audio", "video"] }
-                  - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Album", name: "album", widget: "string", required: false }
-                  - { label: "URL", name: "url", widget: "string", required: false }
-                  - { label: "File", name: "file", widget: "file", required: false }
-                  - { label: "Length", name: "length", widget: "number" }
+              - { label: "Type", name: "type", widget: "select", options: ["audio", "video"] }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Album", name: "album", widget: "string", required: false }
+              - { label: "URL", name: "url", widget: "string", required: false }
+              - { label: "File", name: "file", widget: "file", required: false }
+              - { label: "Length", name: "length", widget: "number" }
       - name: "marquee"
         label: "Marquee"
         file: "content/marquee.md"
