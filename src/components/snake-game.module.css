@@ -1,0 +1,30 @@
+.grid {
+  max-width: 500px;
+  min-height: 500px;
+  margin: auto;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.griditem {
+  outline: 1px solid grey;
+  width: 50px;
+  height: 50px;
+}
+
+.food {
+  background-color: red;
+}
+
+.snakehead {
+  background-color: black;
+}
+
+.snaketail {
+  background-color: grey;
+}
+
+.restarttext {
+  cursor: pointer;
+}
