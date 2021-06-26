@@ -1,0 +1,9 @@
+.playerbutton {
+    color: inherit;
+    padding: 0;
+    margin: 0;
+}
+
+.playerbutton p {
+    margin-bottom: 0;
+}

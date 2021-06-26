@@ -1,4 +1,5 @@
 import * as React from "react"
+import { Button } from "react-bootstrap"
 
 import {
   food,
@@ -297,22 +298,17 @@ class SnakeGame extends React.Component {
       )
     })
 
-    if (this.state.die) {
+    if (this.state.die || this.state.win) {
       gridContent = (
         <div className="text-center my-auto w-100">
-          <h1 className="mb-3">Game Over</h1>
-          <h4 className={restarttext} onClick={this.resetGameState}>
-            Restart?
-          </h4>
-        </div>
-      )
-    } else if (this.state.win) {
-      gridContent = (
-        <div className="text-center my-auto w-100">
-          <h1 className="mb-3">You win!</h1>
-          <h4 className={restarttext} onClick={this.resetGameState}>
-            Restart?
-          </h4>
+          <h1 className="mb-3">{this.state.die ? "Game Over" : "You win!"}</h1>
+          <Button
+            variant="link"
+            onClick={this.resetGameState}
+            onKeyPress={e => (e.key === 13 ? this.resetGameState() : null)}
+          >
+            <h4 className={restarttext}>Restart?</h4>
+          </Button>
         </div>
       )
     }

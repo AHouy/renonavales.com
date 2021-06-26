@@ -1,17 +1,17 @@
-import * as React from "react";
-import { graphql } from "gatsby";
+import * as React from "react"
+import { graphql } from "gatsby"
 
-import Layout from "../components/layout";
-import Seo from "../components/seo";
+import Layout from "../components/layout"
+import Seo from "../components/seo"
 
 const Videos = ({ data }) => {
-  const videos = data.allMarkdownRemark.nodes[0].frontmatter.videos;
+  const videos = data.allMarkdownRemark.nodes[0].frontmatter.videos
 
   return (
     <Layout title={"Videos"}>
       <Seo title={"Videos"} />
-      {videos.map((video) => {
-        let embedBody;
+      {videos.map(video => {
+        let embedBody
         if (video.url) {
           if (video.url.includes("youtu"))
             embedBody = (
@@ -23,13 +23,13 @@ const Videos = ({ data }) => {
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowfullscreen
               />
-            );
+            )
         } else if (video.file)
-          embedBody = <video
-            className="embed-responsive-item"
-            src={video.file}
-            controls
-          />;
+          embedBody = (
+            <video className="embed-responsive-item" src={video.file} controls>
+              <track kind="captions" />
+            </video>
+          )
         return (
           <>
             <div className="embed-responsive embed-responsive-16by9 mb-1">
@@ -38,17 +38,19 @@ const Videos = ({ data }) => {
             <h3>{video.title}</h3>
             <p>{video.description}</p>
           </>
-        );
+        )
       })}
     </Layout>
-  );
-};
+  )
+}
 
-export default Videos;
+export default Videos
 
 export const pageQuery = graphql`
   query {
-    allMarkdownRemark(filter: { fileAbsolutePath: { regex: "/(videos.md)/" } }) {
+    allMarkdownRemark(
+      filter: { fileAbsolutePath: { regex: "/(videos.md)/" } }
+    ) {
       nodes {
         id
         frontmatter {
@@ -62,4 +64,4 @@ export const pageQuery = graphql`
       }
     }
   }
-`;
+`
