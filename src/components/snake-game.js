@@ -1,5 +1,4 @@
 import * as React from "react"
-import { Col, Row } from "react-bootstrap"
 
 import {
   food,
@@ -249,8 +248,6 @@ class SnakeGame extends React.Component {
   }
 
   componentDidMount() {
-    if (navigator.userAgent.toLowerCase().match(/mobile/i)) return
-
     document.body.addEventListener("keydown", this.handleKeyPress)
 
     this.setState(state => {
@@ -278,15 +275,11 @@ class SnakeGame extends React.Component {
   }
 
   componentWillUnmount() {
-    if (navigator.userAgent.toLowerCase().match(/mobile/i)) return
-
     document.body.removeEventListener("keydown", this.handleKeyPress)
     clearInterval(window.fnInterval)
   }
 
   render() {
-    if (navigator.userAgent.toLowerCase().match(/mobile/i)) return null
-
     let gridContent = this.state.grid.map(grid => {
       return (
         <div
