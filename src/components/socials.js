@@ -42,6 +42,7 @@ const Socials = () => {
         <a
           href={social.url}
           target="_blank"
+          rel="noreferrer"
           className="mx-2"
           style={{ color: "white" }}
         >

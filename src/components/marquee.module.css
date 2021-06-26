@@ -21,10 +21,6 @@
   }
 }
 
-.marquee2 span {
-  animation-delay: 15s;
-}
-
 @keyframes marquee {
   0% {
     transform: translate(0, 0);
