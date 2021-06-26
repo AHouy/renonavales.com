@@ -18,7 +18,7 @@ const Layout = ({ children, location, title }) => {
     }
 
   return (
-    <div className={`${container} d-flex flex-column`}>
+    <div id="layout-container" className={`${container} d-flex flex-column`}>
       {displayPlayer ? (
         <div>
           <Container>

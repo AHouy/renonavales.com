@@ -2,7 +2,7 @@
   margin: 0 auto;
   white-space: nowrap;
   overflow: hidden;
-  position: absolute;
+  position: fixed;
   width: 100%;
   left: 0px;
   right: 0px;
