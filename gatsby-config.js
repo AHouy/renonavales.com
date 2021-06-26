@@ -49,12 +49,12 @@ module.exports = {
       __key: "images",
     },
     "gatsby-transformer-remark",
-    {
-      resolve: "gatsby-plugin-transition-link",
-      // options: {
-      //   layout: require.resolve(`./src/components/layout.js`),
-      // },
-    },
+    // {
+    //   resolve: "gatsby-plugin-transition-link",
+    //   // options: {
+    //   //   layout: require.resolve(`./src/components/layout.js`),
+    //   // },
+    // },
     {
       resolve: `gatsby-plugin-react-redux`,
       options: {

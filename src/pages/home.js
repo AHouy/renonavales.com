@@ -54,8 +54,8 @@ const Home = ({ location }) => {
         <Seo title={"Home"} />
         <Hero />
         <Row className="align-items-center" style={{ minHeight: "25vh" }}>
-          {navLinks.map((navLink) => (
-            <Col xs={6} md={4} className="mb-3">
+          {navLinks.map((navLink, i) => (
+            <Col key={i} xs={6} md={4} className="mb-3">
               <Link to={navLink.url} className="hvr-bob">
                 {navLink.icon}
                 <br />

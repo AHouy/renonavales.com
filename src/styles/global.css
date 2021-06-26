@@ -39,13 +39,11 @@ a {
   color: #00ff38;
 }
 
-#___gatsby,
 #gatsby-focus-wrapper,
 .tl-edges,
 .tl-wrapper {
-  min-height: 100vh;
+  height: 100%;
 }
-
 .glow {
   /* -webkit-animation: glow 3s ease-in-out infinite alternate;
   animation: glow 3s ease-in-out infinite alternate;
@@ -176,25 +174,24 @@ a {
   color: white;
   font-size: 30px;
   margin: 10px 0 0 10px;
-  /* white-space: nowrap; */
   width: 30em;
 }
 
 #___loader {
   display: flex;
+  flex-direction: row;
+  background-image: url("/assets/background.gif");
+}
+
+#___loader, #___gatsby {
   position: fixed;
   top: 1rem;
   left: 1rem;
   right: 1rem;
   bottom: 1rem;
-  padding: 2rem;
   overflow-y: scroll;
   overflow-x: hidden;
   border-radius: 2rem;
-  background-image: url("/assets/background.gif");
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center center;
   background-color: #222;
   border: 1px solid #333;
   -ms-overflow-style: none;
@@ -202,16 +199,107 @@ a {
   z-index: 100;
 }
 
-#___loader::-webkit-scrollbar {
+#___loader::-webkit-scrollbar, #___gatsby::-webkit-scrollbar {
   display: none;
 }
 
 @media screen and (min-width: 576px) {
-  #___loader {
+  #___loader, #___gatsby {
     top: 2rem;
     left: 2rem;
     right: 2rem;
     bottom: 2rem;
     border-radius: 6rem;
+  }
+}
+
+.animate_content {
+  animation: animate 1.5s ease;
+}
+
+@media (prefers-reduced-motion) {
+  .animate_content {
+    animation-name: none;
+  }
+}
+
+@-moz-keyframes animate {
+  10% {
+    transform: scale(1, 0.002);
+  }
+  35% {
+    transform: scale(0.2, 0.002);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.2, 0.002);
+    opacity: 0;
+  }
+  85% {
+    transform: scale(1, 0.002);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+@-webkit-keyframes animate {
+  10% {
+    transform: scale(1, 0.002);
+  }
+  35% {
+    transform: scale(0.2, 0.002);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.2, 0.002);
+    opacity: 0;
+  }
+  85% {
+    transform: scale(1, 0.002);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+@-o-keyframes animate {
+  10% {
+    transform: scale(1, 0.002);
+  }
+  35% {
+    transform: scale(0.2, 0.002);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.2, 0.002);
+    opacity: 0;
+  }
+  85% {
+    transform: scale(1, 0.002);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+@keyframes animate {
+  10% {
+    transform: scale(1, 0.002);
+  }
+  35% {
+    transform: scale(0.2, 0.002);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.2, 0.002);
+    opacity: 0;
+  }
+  85% {
+    transform: scale(1, 0.002);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1, 1);
   }
 }

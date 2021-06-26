@@ -10,7 +10,7 @@ const Videos = ({ data }) => {
   return (
     <Layout title={"Videos"}>
       <Seo title={"Videos"} />
-      {videos.map(video => {
+      {videos.map((video, i) => {
         let embedBody
         if (video.url) {
           if (video.url.includes("youtu"))
@@ -19,25 +19,29 @@ const Videos = ({ data }) => {
                 className="embed-responsive-item"
                 src={video.url}
                 title="YouTube video player"
-                frameborder="0"
+                // frameborder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
+                allowFullScreen
               />
             )
         } else if (video.file)
           embedBody = (
-            <video className="embed-responsive-item" src={video.file} controls>
+            <video
+              className="embed-responsive-item"
+              src={video.file}
+              controls
+            >
               <track kind="captions" />
             </video>
           )
         return (
-          <>
+          <div key={i}>
             <div className="embed-responsive embed-responsive-16by9 mb-1">
               {embedBody}
             </div>
             <h3>{video.title}</h3>
             <p>{video.description}</p>
-          </>
+          </div>
         )
       })}
     </Layout>

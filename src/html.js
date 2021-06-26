@@ -1,5 +1,5 @@
-import React from "react";
-import PropTypes from "prop-types";
+import React from "react"
+import PropTypes from "prop-types"
 
 export default function HTML(props) {
   return (
@@ -15,19 +15,19 @@ export default function HTML(props) {
       </head>
       <body {...props.bodyAttributes}>
         {props.preBodyComponents}
-        <div key={`loader`} id="___loader" className="flex-column">
-          <h3 className="my-auto">Loading...</h3>
-        </div>
         <div
           key={`body`}
           id="___gatsby"
           dangerouslySetInnerHTML={{ __html: props.body }}
         />
+        <div key={`loader`} id="___loader" className="flex-column">
+          <h3 className="my-auto">Loading...</h3>
+        </div>
         <audio id="player" />
         {props.postBodyComponents}
       </body>
     </html>
-  );
+  )
 }
 
 HTML.propTypes = {
@@ -37,4 +37,4 @@ HTML.propTypes = {
   preBodyComponents: PropTypes.array,
   body: PropTypes.string,
   postBodyComponents: PropTypes.array,
-};
+}
