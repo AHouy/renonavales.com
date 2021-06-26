@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Badge, Col, Row } from "react-bootstrap";
 
-import { year } from "./blogpost.module.css";
+import { year } from "./blog-post.module.css";
 
 const DATE_SHORT_MONTHS = [
   "JAN",
