@@ -39,7 +39,12 @@ const Socials = () => {
   return (
     <p style={{ fontSize: "25px" }}>
       {socials.map((social) => (
-        <a href={social.url} className="mx-2" style={{ color: "white" }}>
+        <a
+          href={social.url}
+          target="_blank"
+          className="mx-2"
+          style={{ color: "white" }}
+        >
           {social.icon}
         </a>
       ))}
