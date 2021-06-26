@@ -168,6 +168,10 @@ a {
   animation-direction: normal, alternate;
 }
 
+.hvr-bob:hover .nav-a {
+  color: white;
+}
+
 .gamer-text {
   color: white;
   font-size: 30px;
