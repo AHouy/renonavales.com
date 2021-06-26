@@ -24,7 +24,7 @@ const initialState = {
   player: {
     src: "",
     status: "paused",
-    volume: 0.8,
+    volume: 0.3,
     muted: false,
   },
 };
