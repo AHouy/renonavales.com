@@ -2,7 +2,7 @@ import fetch from "node-fetch";
 
 const faunadb = require("faunadb");
 const client = new faunadb.Client({
-  secret: "fnAEMhlExFACA2VwQLcpWo5gNVdiNzg4uAmCgOL_",
+  secret: process.env.GATSBY_FAUNADB_SECRET_KEY,
 });
 const q = faunadb.query;
 
@@ -29,12 +29,12 @@ export default async function handler(req, res) {
   if (!nowPlaying || nowPlaying.endTime <= now + 5) {
     // Randomly fetch new song/video
     let nextPlaying = await fetch(
-      `${req.protocol}://${req.get("host")}/livestream.json`
+      `https://${req.headers.host}/livestream.json`
     )
       .then((resp) => resp.json())
       .then((data) => {
         const i = Math.floor(Math.random() * data.library.length);
-        return data.library[i].media;
+        return data.library[i];
       });
     now = getCurrentTime();
 
@@ -59,4 +59,8 @@ export default async function handler(req, res) {
   // Get how many seconds in to the song/video to start.
   data = { ...nowPlaying, currentTime: now - nowPlaying.startTime };
   res.status(200).json(data);
+  return {
+    statusCode: 200,
+    body: JSON.stringify(data)
+  };
 }

@@ -1,18 +1,32 @@
 import * as React from "react";
+import { graphql } from 'gatsby';
 
 import Layout from "../components/layout";
 import SEO from "../components/seo";
 
-const Contact = () => {
+const Contact = ({ data }) => {
+  const { frontmatter, html } = data.allMarkdownRemark.nodes[0];
+  
   return (
-    <Layout title={"Contact"}>
-      <SEO title={"Contact"} />
-      <p>ME</p>
-      <p>
-        <a href="mailto:reno.navales@gmail.com">reno.navales@gmail.com</a>
-      </p>
+    <Layout title={frontmatter.title}>
+      <SEO title={frontmatter.title} />
+      <div dangerouslySetInnerHTML={{ __html: html }} />
     </Layout>
   );
 };
 
 export default Contact;
+
+export const pageQuery = graphql`
+  query {
+    allMarkdownRemark(filter: { fileAbsolutePath: { regex: "/(contact.md)/" } }) {
+      nodes {
+        id
+        html
+        frontmatter {
+          title
+        }
+      }
+    }
+  }
+`;
