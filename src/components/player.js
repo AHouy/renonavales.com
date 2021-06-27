@@ -46,7 +46,7 @@ const Player = ({
   }, [fetchPlayerInfo])
 
   return (
-    <div className="text-left" style={loaded ? null : { display: "none" }}>
+    <div className="text-left" style={loaded ? null : { display: "none", zIndex: 1 }}>
       <PlayerVolume
         muted={muted}
         playerRef={playerRef}
