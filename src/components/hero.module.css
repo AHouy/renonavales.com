@@ -4,7 +4,6 @@
 
 .caret {
   position: absolute;
-  z-index: -1;
   top: -2rem;
   left: 50%;
   margin-left: -300px;

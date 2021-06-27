@@ -21,9 +21,16 @@ const Hero = () => {
   return (
     <div className={hero}>
       <div className={caret} />
-      <Image fluid className="mb-4" src={"/assets/renowned-planets.png"} alt="Logo" />
-      <h1 className="glow">{title}</h1>
-      <p className="mb-5">No effort, no return.</p>
+      <div className="position-relative">
+        <Image
+          fluid
+          className="mb-4"
+          src={"/assets/renowned-planets.png"}
+          alt="Logo"
+        />
+        <h1 className="glow">{title}</h1>
+        <p className="mb-5">No effort, no return.</p>
+      </div>
     </div>
   )
 }
