@@ -9,7 +9,7 @@ module.exports = {
     description:
       "I am an ambitious, competitive and highly motivated individual who does not settle for average. I pride myself on being efficient, creative and an avid thinker outside the box.",
     url: "https://renonavales.com",
-    image: "",
+    image: "/assets/renowned-planets.png",
     twitterUsername: "@renosregions",
   },
   plugins: [
@@ -49,12 +49,6 @@ module.exports = {
       __key: "images",
     },
     "gatsby-transformer-remark",
-    // {
-    //   resolve: "gatsby-plugin-transition-link",
-    //   // options: {
-    //   //   layout: require.resolve(`./src/components/layout.js`),
-    //   // },
-    // },
     {
       resolve: `gatsby-plugin-react-redux`,
       options: {

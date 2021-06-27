@@ -1,7 +1,8 @@
-import * as React from "react";
-import { useStaticQuery, graphql } from "gatsby";
+import * as React from "react"
+import { useStaticQuery, graphql } from "gatsby"
+import { Image } from "react-bootstrap"
 
-import { caret, hero } from "./hero.module.css";
+import { caret, hero } from "./hero.module.css"
 
 const Hero = () => {
   const { site } = useStaticQuery(
@@ -14,21 +15,17 @@ const Hero = () => {
         }
       }
     `
-  );
-  const { title } = site.siteMetadata;
+  )
+  const { title } = site.siteMetadata
 
   return (
     <div className={hero}>
       <div className={caret} />
-      <h1 className="mb-4" style={{ fontSize: "75px" }}>
-        <span role="img" aria-label="alien">
-          👾
-        </span>
-      </h1>
+      <Image fluid className="mb-4" src={"/assets/renowned-planets.png"} alt="Logo" />
       <h1 className="glow">{title}</h1>
       <p className="mb-5">No effort, no return.</p>
     </div>
-  );
-};
+  )
+}
 
-export default Hero;
+export default Hero
