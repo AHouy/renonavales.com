@@ -1,9 +1,9 @@
 import React from "react"
 import { Container } from "react-bootstrap"
 
-import Footer from "./src/components/footer.js"
-import Marquee from "./src/components/marquee.js"
-import Player from "./src/components/player.js"
+import Footer from "../footer.js"
+import Marquee from "../marquee.js"
+import Player from "../player.js"
 
 const useWrapPageElement = ({ element, props }) => {
   // props provide same data to Layout as Page element will get
