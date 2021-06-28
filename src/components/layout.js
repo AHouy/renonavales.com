@@ -20,10 +20,10 @@ const Layout = ({ children, location, title }) => {
           </Link>
         </nav>
       ) : null}
-      <main role="main" className="my-auto">
+      <section id="content" className="my-auto">
         <h1 className="position-relative-zindex">{title}</h1>
         {children}
-      </main>
+      </section>
       {displayBack ? (
         <nav>
           <Link to="/home/" className="position-relative-zindex nav-a">
