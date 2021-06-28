@@ -8,6 +8,7 @@ import Footer from "../components/footer"
 import Player from "./player"
 
 const Layout = ({ children, location, title }) => {
+  const ref = React.useRef()
   let displayBack = true,
     displayPlayer = true
   if (location)
@@ -18,8 +19,12 @@ const Layout = ({ children, location, title }) => {
       displayBack = false
     }
 
+  React.useEffect(() => {
+    ref.current.classList.add("animate_content")
+  }, [ref])
+
   return (
-    <div id="layout-wrapper">
+    <div id="layout-wrapper" ref={ref}>
       <div className={`${container} d-flex flex-column`}>
         {displayPlayer ? (
           <div className="position-relative-zindex">
