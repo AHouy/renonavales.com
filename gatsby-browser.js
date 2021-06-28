@@ -1,5 +1,8 @@
 import React from "react"
+import { Col, Container, Row } from "react-bootstrap"
 
+import Footer from "./src/components/footer.js"
+import Player from "./src/components/player.js"
 import Marquee from "./src/components/marquee.js"
 
 // import "bootstrap/dist/css/bootstrap.min.css";
@@ -43,7 +46,13 @@ export const wrapPageElement = ({ element, props }) => {
   // including location, data, etc - you don't need to pass it
   return (
     <>
-      <div id="wrapper">{element}</div>
+      <div id="wrapper">
+        <div id="container">
+          <Player />
+          {element}
+          <Footer />
+        </div>
+      </div>
       <Marquee />
     </>
   )
