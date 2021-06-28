@@ -1,36 +1,19 @@
 import * as React from "react"
 import PropTypes from "prop-types"
 import { Link } from "gatsby"
-import { Col, Container, Row } from "react-bootstrap"
-
-import { container } from "./layout.module.css"
-import Footer from "../components/footer"
-import Player from "./player"
+import { Container } from "react-bootstrap"
 
 const Layout = ({ children, location, title }) => {
-  let displayBack = true,
-    displayPlayer = true
-  if (location)
-    if (location.pathname === "/") {
-      displayPlayer = false
-      displayBack = false
-    } else if (location.pathname === "/home/") {
-      displayBack = false
-    }
+  let displayBack = true
+  if (
+    location &&
+    (location.pathname === "/home/" || location.pathname === "/")
+  ) {
+    displayBack = false
+  }
 
   return (
-    <div className={`${container} d-flex flex-column`}>
-      {displayPlayer ? (
-        <div className="position-relative-zindex">
-          <Container>
-            <Row>
-              <Col xs={12} md={5}>
-                <Player />
-              </Col>
-            </Row>
-          </Container>
-        </div>
-      ) : null}
+    <div className="d-flex flex-column" style={{ flexGrow: 1 }}>
       {displayBack ? (
         <nav>
           <Link to="/home/" className="position-relative-zindex nav-a">
@@ -51,7 +34,6 @@ const Layout = ({ children, location, title }) => {
           </Link>
         </nav>
       ) : null}
-      <Footer />
     </div>
   )
 }

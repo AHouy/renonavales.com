@@ -394,3 +394,30 @@ a {
     animation-name: none;
   }
 }
+
+#container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 2rem;
+  padding-bottom: 0;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  border-radius: 2rem;
+  background-image: url("/assets/background.gif");
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  z-index: 100;
+  justify-content: space-between;
+  align-content: space-between;
+}
+
+#container::-webkit-scrollbar {
+  display: none;
+}
+
+@media screen and (min-width: 576px) {
+  #container {
+    border-radius: 6rem;
+  }
+}

@@ -1,6 +1,6 @@
 import * as React from "react"
 import { connect } from "react-redux"
-import { Button, Col, Row } from "react-bootstrap"
+import { Button, Col, Container, Row } from "react-bootstrap"
 
 import PlayerVolume from "./playervolume.js"
 
@@ -46,79 +46,89 @@ const Player = ({
   }, [fetchPlayerInfo])
 
   return (
-    <div className="text-left" style={loaded ? null : { display: "none", zIndex: 1 }}>
-      <PlayerVolume
-        muted={muted}
-        playerRef={playerRef}
-        volume={volume}
-        setMuted={setMuted}
-        setVolume={setVolume}
-      />
+    <Container className="position-relative-zindex">
       <Row>
-        <Col>
-          {status === "paused" && (
-            <Button
-              variant="link"
-              className={`${playerbutton} my-1`}
-              onClick={() => {
-                fetchPlayerInfo()
-
-                playerRef.src = player.src
-                playerRef.volume = volume
-                let currentTime =
-                  player.currentTime ||
-                  new Date().getTime() / 1000 - player.startTime
-                playerRef.currentTime = currentTime > 0 ? currentTime : 0
-
-                let playPromise = playerRef.play()
-                setPlayerStatus({ status: "loading" })
-                if (playPromise !== undefined)
-                  playPromise.then(_ => {
-                    setPlayerStatus({ status: "playing" })
-                    // Hit play, turn mute off
-                    setMuted(false)
-                  })
-              }}
-            >
-              <p>PLAY</p>
-            </Button>
-          )}
-          {status === "playing" && (
-            <Button
-              variant="link"
-              className={`${playerbutton} my-1`}
-              onClick={() => {
-                playerRef.src = ""
-                playerRef.pause()
-                setPlayerStatus({ status: "paused" })
-              }}
-            >
-              <p>PAUSE</p>
-            </Button>
-          )}
-        </Col>
-        <Col className="text-right">
-          <Button
-            variant="link"
-            className={`${playerbutton} my-1`}
-            onClick={() => {
-              setMuted(!muted)
-              if (!muted) playerRef.volume = 0
-              else playerRef.volume = volume
-            }}
+        <Col xs={12} md={5}>
+          <div
+            className="text-left"
+            style={loaded ? null : { display: "none" }}
           >
-            <p>{muted ? "UNMUTE" : "MUTE"}</p>
-          </Button>
+            <PlayerVolume
+              muted={muted}
+              playerRef={playerRef}
+              volume={volume}
+              setMuted={setMuted}
+              setVolume={setVolume}
+            />
+            <Row>
+              <Col>
+                {status === "paused" && (
+                  <Button
+                    variant="link"
+                    className={`${playerbutton} my-1`}
+                    onClick={() => {
+                      fetchPlayerInfo()
+
+                      playerRef.src = player.src
+                      playerRef.volume = volume
+                      let currentTime =
+                        player.currentTime ||
+                        new Date().getTime() / 1000 - player.startTime
+                      playerRef.currentTime = currentTime > 0 ? currentTime : 0
+
+                      let playPromise = playerRef.play()
+                      setPlayerStatus({ status: "loading" })
+                      if (playPromise !== undefined)
+                        playPromise.then(_ => {
+                          setPlayerStatus({ status: "playing" })
+                          // Hit play, turn mute off
+                          setMuted(false)
+                        })
+                    }}
+                  >
+                    <p>PLAY</p>
+                  </Button>
+                )}
+                {status === "playing" && (
+                  <Button
+                    variant="link"
+                    className={`${playerbutton} my-1`}
+                    onClick={() => {
+                      playerRef.src = ""
+                      playerRef.pause()
+                      setPlayerStatus({ status: "paused" })
+                    }}
+                  >
+                    <p>PAUSE</p>
+                  </Button>
+                )}
+              </Col>
+              <Col className="text-right">
+                <Button
+                  variant="link"
+                  className={`${playerbutton} my-1`}
+                  onClick={() => {
+                    setMuted(!muted)
+                    if (!muted) playerRef.volume = 0
+                    else playerRef.volume = volume
+                  }}
+                >
+                  <p>{muted ? "UNMUTE" : "MUTE"}</p>
+                </Button>
+              </Col>
+            </Row>
+            <p className="my-1 text-uppercase">{player.title}</p>
+            {player.album ? (
+              <p className="my-1 text-muted text-uppercase">
+                <span className="small">FROM </span>
+                {player.album}
+              </p>
+            ) : null}
+          </div>
         </Col>
+        <Col md={2} style={{zIndex: -1}} />
       </Row>
-      <p className="my-1 text-uppercase">{player.title}</p>
-      {player.album ? (
-        <p className="my-1 text-muted text-uppercase">
-          <span className="small">FROM </span>
-          {player.album}
-        </p>
-      ) : null}
-    </div>
+    </Container>
   )
 }
 
