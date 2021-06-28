@@ -1,6 +1,6 @@
-import * as React from "react";
-import { Link } from "gatsby";
-import { Col, Row } from "react-bootstrap";
+import * as React from "react"
+import { Link } from "gatsby"
+import { Col, Row } from "react-bootstrap"
 import {
   FaFileAlt,
   FaMailBulk,
@@ -8,11 +8,11 @@ import {
   FaPenFancy,
   FaUserTie,
   FaVideo,
-} from "react-icons/fa";
+} from "react-icons/fa"
 
-import Layout from "../components/layout";
-import Seo from "../components/seo";
-import Hero from "../components/hero";
+import Layout from "../components/layout"
+import Seo from "../components/seo"
+import Hero from "../components/hero"
 
 const navLinks = [
   {
@@ -45,7 +45,7 @@ const navLinks = [
     icon: <FaMailBulk className="nav-icon" />,
     url: "/contact/",
   },
-];
+]
 
 const Home = ({ location }) => {
   return (
@@ -53,7 +53,11 @@ const Home = ({ location }) => {
       <Layout location={location}>
         <Seo title={"Home"} />
         <Hero />
-        <Row className="align-items-center" style={{ minHeight: "25vh" }}>
+        <Row
+          className="align-items-center"
+          style={{ minHeight: "25vh" }}
+          as="nav"
+        >
           {navLinks.map((navLink, i) => (
             <Col key={i} xs={6} md={4} className="mb-3">
               <Link to={navLink.url} className="hvr-bob">
@@ -66,7 +70,7 @@ const Home = ({ location }) => {
         </Row>
       </Layout>
     </>
-  );
-};
+  )
+}
 
-export default Home;
+export default Home
