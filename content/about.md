@@ -1,5 +1,9 @@
 ---
 layout: about
-title: "About"
+title: About
 ---
-Experienced Disk Jockey with a demonstrated history of working in the broadcast media industry. Skilled in Customer Service, Data Entry, DJing, Leadership, Branding, Fundraising and Marketing. Strong arts and design professional who's going to The University of Texas at Austin.
+A dedicated individual whos sole mission in life is uplift those around him and spread positivity - this website is dedicated to my late father and lovely mother! 
+
+
+
+S/O https://www.instagram.com/steeze_nasty/ he won the Webby of 2021 for creating this website.
