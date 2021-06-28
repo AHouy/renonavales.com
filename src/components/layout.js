@@ -33,19 +33,6 @@ const Layout = ({ children, location, title }) => {
                 <Col xs={12} md={5}>
                   <Player />
                 </Col>
-                <Col xs={12} md={2} style={{ zIndex: -1 }} />
-                <Col xs={12} md={5}>
-                  {/* <span style={{ float: "right", zIndex: 1 }}>
-                    <iframe
-                      className="embed-responsive-item"
-                      src="https://www.youtube.com/embed/9KFC6uyBqzM"
-                      title="YouTube video player"
-                      frameborder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowfullscreen
-                    />
-                  </span> */}
-                </Col>
               </Row>
             </Container>
           </div>
