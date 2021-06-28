@@ -1,8 +1,8 @@
 import * as React from "react"
 import { connect } from "react-redux"
-import { Button, Col, Container, Row } from "react-bootstrap"
+import { Button, Col, Row } from "react-bootstrap"
 
-import PlayerVolume from "./playervolume.js"
+import PlayerVolume from "./player-volume.js"
 
 import { playerbutton } from "./player.module.css"
 
@@ -14,7 +14,7 @@ const Player = ({
   setVolume,
 }) => {
   const [loaded, setLoaded] = React.useState(player.title ? true : false)
-  const [playerRef, setPlayerRef] = React.useState(null)
+  const playerRef = React.useRef()
   const { muted, status, volume } = player
 
   const fetchPlayerInfo = React.useCallback(() => {
@@ -28,25 +28,25 @@ const Player = ({
   }, [setPlayerInfo])
 
   React.useEffect(() => {
-    const playerRef = document.getElementById("player")
-    setPlayerRef(playerRef)
+    const ref = playerRef.current
+
     const onEnded = () =>
       fetchPlayerInfo().then(data => {
-        playerRef.src = data.src
-        playerRef.play()
+        ref.src = data.src
+        ref.play()
       })
-    playerRef.addEventListener("ended", onEnded)
+    ref.addEventListener("ended", onEnded)
 
     fetchPlayerInfo()
     const interval = setInterval(() => fetchPlayerInfo(), 3000)
     return () => {
-      playerRef.removeEventListener("ended", onEnded)
+      ref.removeEventListener("ended", onEnded)
       clearInterval(interval)
     }
   }, [fetchPlayerInfo])
 
   return (
-    <Container className="position-relative-zindex">
+    <header className="position-relative-zindex">
       <Row>
         <Col xs={12} md={5}>
           <div
@@ -69,14 +69,15 @@ const Player = ({
                     onClick={() => {
                       fetchPlayerInfo()
 
-                      playerRef.src = player.src
-                      playerRef.volume = volume
+                      playerRef.current.src = player.src
+                      playerRef.current.volume = volume
                       let currentTime =
                         player.currentTime ||
                         new Date().getTime() / 1000 - player.startTime
-                      playerRef.currentTime = currentTime > 0 ? currentTime : 0
+                      playerRef.current.currentTime =
+                        currentTime > 0 ? currentTime : 0
 
-                      let playPromise = playerRef.play()
+                      let playPromise = playerRef.current.play()
                       setPlayerStatus({ status: "loading" })
                       if (playPromise !== undefined)
                         playPromise.then(_ => {
@@ -94,8 +95,8 @@ const Player = ({
                     variant="link"
                     className={`${playerbutton} my-1`}
                     onClick={() => {
-                      playerRef.src = ""
-                      playerRef.pause()
+                      playerRef.current.src = ""
+                      playerRef.current.pause()
                       setPlayerStatus({ status: "paused" })
                     }}
                   >
@@ -109,8 +110,8 @@ const Player = ({
                   className={`${playerbutton} my-1`}
                   onClick={() => {
                     setMuted(!muted)
-                    if (!muted) playerRef.volume = 0
-                    else playerRef.volume = volume
+                    if (!muted) playerRef.current.volume = 0
+                    else playerRef.current.volume = volume
                   }}
                 >
                   <p>{muted ? "UNMUTE" : "MUTE"}</p>
@@ -126,9 +127,18 @@ const Player = ({
             ) : null}
           </div>
         </Col>
-        <Col md={2} style={{zIndex: -1}} />
+        <Col xs={12} md={{ span: 5, offset: 2 }}>
+          <video
+            ref={playerRef}
+            controls={player.type === "video"}
+            width="100%"
+            height={player.type === "video" ? "auto" : "0"}
+          >
+            <track kind="captions" />
+          </video>
+        </Col>
       </Row>
-    </Container>
+    </header>
   )
 }
 

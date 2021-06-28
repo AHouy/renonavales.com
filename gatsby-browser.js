@@ -1,5 +1,5 @@
 import React from "react"
-import { Col, Container, Row } from "react-bootstrap"
+import { Container } from "react-bootstrap"
 
 import Footer from "./src/components/footer.js"
 import Player from "./src/components/player.js"
@@ -48,9 +48,11 @@ export const wrapPageElement = ({ element, props }) => {
     <>
       <div id="wrapper">
         <div id="container">
+          <Container className="d-flex flex-column" style={{flexGrow: 1}}>
           <Player />
-          {element}
+            {element}
           <Footer />
+            </Container>
         </div>
       </div>
       <Marquee />
