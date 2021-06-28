@@ -1,9 +1,4 @@
-import React from "react"
-import { Container } from "react-bootstrap"
-
-import Footer from "./src/components/footer.js"
-import Player from "./src/components/player.js"
-import Marquee from "./src/components/marquee.js"
+import useWrapPageElement from "./src/components/common/use-wrap-page-element.js"
 
 // import "bootstrap/dist/css/bootstrap.min.css";
 import "@forevolve/bootstrap-dark/dist/css/bootstrap-dark.min.css"
@@ -41,21 +36,4 @@ export const onRouteUpdate = () => {
   }
 }
 
-export const wrapPageElement = ({ element, props }) => {
-  // props provide same data to Layout as Page element will get
-  // including location, data, etc - you don't need to pass it
-  return (
-    <>
-      <div id="wrapper">
-        <div id="container">
-          <Container className="d-flex flex-column" style={{ flexGrow: 1 }}>
-            <Player />
-            {element}
-            <Footer />
-          </Container>
-        </div>
-      </div>
-      <Marquee />
-    </>
-  )
-}
+export const wrapPageElement = useWrapPageElement
