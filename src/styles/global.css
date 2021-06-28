@@ -390,7 +390,7 @@ a {
   .animate_content {
     animation-name: none;
   }
-  .body {
+  body {
     animation-name: none;
   }
 }
