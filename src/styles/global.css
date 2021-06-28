@@ -42,12 +42,8 @@ a {
 }
 
 #gatsby-focus-wrapper,
-#layout-wrapper {
+#wrapper {
   height: 100%;
-}
-
-#layout-wrapper {
-  background-image: url("/assets/background.gif");
 }
 
 .glow {
