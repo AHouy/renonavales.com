@@ -1,7 +1,7 @@
-import * as React from "react";
-import { Badge, Col, Row } from "react-bootstrap";
+import * as React from "react"
+import { Badge, Col, Row } from "react-bootstrap"
 
-import { year } from "./blog-post.module.css";
+import { year } from "./blog-post.module.css"
 
 const DATE_SHORT_MONTHS = [
   "JAN",
@@ -16,29 +16,29 @@ const DATE_SHORT_MONTHS = [
   "OCT",
   "NOV",
   "DEC",
-];
+]
 
 const NewBadge = () => (
-  <span className="small ml-2" style={{ verticalAlign: "top" }}>
+  <span className="small ml-2 align-top">
     <Badge variant="success">NEW!</Badge>
   </span>
-);
+)
 
 const BlogPost = ({ frontmatter, html }) => {
-  let date = new Date(frontmatter.date);
+  let date = new Date(frontmatter.date)
   var lastWeek = Date.parse(
     new Date(date.getFullYear(), date.getMonth(), date.getDate() - 7)
-  );
+  )
 
   return (
-    <Row>
-      <Col md={3}>
+    <Row as="article">
+      <Col md={3} as="section">
         <p>
           {`${DATE_SHORT_MONTHS[date.getMonth()]} ${date.getDate()}`}
           <span className={`${year} text-muted`}>{date.getFullYear()}</span>
         </p>
       </Col>
-      <Col className="text-left">
+      <Col className="text-left" as="section">
         <h2>
           {frontmatter.title}
           {date > lastWeek ? <NewBadge /> : null}
@@ -47,7 +47,7 @@ const BlogPost = ({ frontmatter, html }) => {
         <section className="small" dangerouslySetInnerHTML={{ __html: html }} />
       </Col>
     </Row>
-  );
-};
+  )
+}
 
-export default BlogPost;
+export default BlogPost

@@ -8,7 +8,6 @@ import Footer from "../components/footer"
 import Player from "./player"
 
 const Layout = ({ children, location, title }) => {
-  const ref = React.useRef()
   let displayBack = true,
     displayPlayer = true
   if (location)
@@ -19,46 +18,40 @@ const Layout = ({ children, location, title }) => {
       displayBack = false
     }
 
-  React.useEffect(() => {
-    ref.current.classList.add("animate_content")
-  }, [ref])
-
   return (
-    <div id="layout-wrapper" ref={ref}>
-      <div className={`${container} d-flex flex-column`}>
-        {displayPlayer ? (
-          <div className="position-relative-zindex">
-            <Container>
-              <Row>
-                <Col xs={12} md={5}>
-                  <Player />
-                </Col>
-              </Row>
-            </Container>
-          </div>
-        ) : null}
-        {displayBack ? (
-          <div>
-            <Link to="/home/" className="position-relative-zindex nav-a">
-              BACK
-            </Link>
-          </div>
-        ) : null}
-        <main role="main" className="my-auto">
+    <div className={`${container} d-flex flex-column`}>
+      {displayPlayer ? (
+        <div className="position-relative-zindex">
           <Container>
-            <h1 className="position-relative-zindex">{title}</h1>
-            {children}
+            <Row>
+              <Col xs={12} md={5}>
+                <Player />
+              </Col>
+            </Row>
           </Container>
-        </main>
-        {displayBack ? (
-          <div>
-            <Link to="/home/" className="position-relative-zindex nav-a">
-              BACK
-            </Link>
-          </div>
-        ) : null}
-        <Footer />
-      </div>
+        </div>
+      ) : null}
+      {displayBack ? (
+        <nav>
+          <Link to="/home/" className="position-relative-zindex nav-a">
+            BACK
+          </Link>
+        </nav>
+      ) : null}
+      <main role="main" className="my-auto">
+        <Container>
+          <h1 className="position-relative-zindex">{title}</h1>
+          {children}
+        </Container>
+      </main>
+      {displayBack ? (
+        <nav>
+          <Link to="/home/" className="position-relative-zindex nav-a">
+            BACK
+          </Link>
+        </nav>
+      ) : null}
+      <Footer />
     </div>
   )
 }

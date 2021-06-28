@@ -4,6 +4,7 @@
   overflow-y: scroll;
   overflow-x: hidden;
   border-radius: 2rem;
+  background-image: url("/assets/background.gif");
   -ms-overflow-style: none;
   scrollbar-width: none;
   z-index: 100;
