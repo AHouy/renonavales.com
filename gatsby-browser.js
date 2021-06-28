@@ -48,11 +48,11 @@ export const wrapPageElement = ({ element, props }) => {
     <>
       <div id="wrapper">
         <div id="container">
-          <Container className="d-flex flex-column" style={{flexGrow: 1}}>
-          <Player />
+          <Container className="d-flex flex-column" style={{ flexGrow: 1 }}>
+            <Player />
             {element}
-          <Footer />
-            </Container>
+            <Footer />
+          </Container>
         </div>
       </div>
       <Marquee />
