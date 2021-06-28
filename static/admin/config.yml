@@ -53,7 +53,6 @@ collections:
             fields:
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Description", name: "description", widget: "string", required: false }
-              - { label: "URL", name: "url", widget: "string", required: false }
               - { label: "File", name: "file", widget: "file", required: false }
       - name: "music"
         label: "Music"
@@ -100,7 +99,6 @@ collections:
               - { label: "Type", name: "type", widget: "select", options: ["audio", "video"] }
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Album", name: "album", widget: "string", required: false }
-              - { label: "URL", name: "url", widget: "string", required: false }
               - { label: "File", name: "file", widget: "file", required: false }
               - { label: "Length", name: "length", widget: "number" }
       - name: "marquee"
