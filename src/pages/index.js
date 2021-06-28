@@ -42,11 +42,11 @@ const Index = ({ location }) => {
       <Seo title={"Landing Page"} />
       <Row className="h-100">
         <Col className="my-auto">
-          <h1 className="glow position-relative" style={{ fontSize: "80px", zIndex: 1 }}>
+          <h1 className="glow position-relative-zindex" style={{ fontSize: "80px" }}>
             {exclamationPoint}
           </h1>
           <Hero />
-          <Link to="/home/" className="gamer-text position-relative">
+          <Link to="/home/" className="gamer-text position-relative-zindex">
             {startText}
           </Link>
         </Col>

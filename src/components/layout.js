@@ -22,7 +22,7 @@ const Layout = ({ children, location, title }) => {
     <div id="layout-wrapper">
       <div className={`${container} d-flex flex-column`}>
         {displayPlayer ? (
-          <div>
+          <div className="position-relative-zindex">
             <Container>
               <Row>
                 <Col xs={12} md={5}>
@@ -47,20 +47,20 @@ const Layout = ({ children, location, title }) => {
         ) : null}
         {displayBack ? (
           <div>
-            <Link to="/home/" className="nav-a">
+            <Link to="/home/" className="position-relative-zindex nav-a">
               BACK
             </Link>
           </div>
         ) : null}
         <main role="main" className="my-auto">
           <Container>
-            <h1>{title}</h1>
+            <h1 className="position-relative-zindex">{title}</h1>
             {children}
           </Container>
         </main>
         {displayBack ? (
           <div>
-            <Link to="/home/" className="nav-a">
+            <Link to="/home/" className="position-relative-zindex nav-a">
               BACK
             </Link>
           </div>
