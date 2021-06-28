@@ -43,7 +43,7 @@ export default async function handler(req, res) {
     nowPlaying.type = nextPlaying.type;
     nowPlaying.title = nextPlaying.title;
     nowPlaying.album = nextPlaying.album;
-    nowPlaying.src = nextPlaying.url || nextPlaying.file;
+    nowPlaying.src = nextPlaying.file;
     nowPlaying.startTime = now;
     nowPlaying.endTime = nowPlaying.startTime + nextPlaying.length;
 

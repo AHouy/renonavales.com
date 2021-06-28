@@ -14,7 +14,7 @@ const Docs = ({ data }) => {
         <iframe
           key={i}
           title={document.title}
-          src={document.url || document.file}
+          src={document.file}
           style={{ width: "100%", height: "75vh" }}
         />
       ))}
@@ -36,7 +36,6 @@ export const pageQuery = graphql`
           documents {
             title
             description
-            url
             file
           }
         }
