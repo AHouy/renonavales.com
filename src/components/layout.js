@@ -1,7 +1,6 @@
 import * as React from "react"
 import PropTypes from "prop-types"
 import { Link } from "gatsby"
-import { Container } from "react-bootstrap"
 
 const Layout = ({ children, location, title }) => {
   let displayBack = true
@@ -22,10 +21,8 @@ const Layout = ({ children, location, title }) => {
         </nav>
       ) : null}
       <main role="main" className="my-auto">
-        <Container>
-          <h1 className="position-relative-zindex">{title}</h1>
-          {children}
-        </Container>
+        <h1 className="position-relative-zindex">{title}</h1>
+        {children}
       </main>
       {displayBack ? (
         <nav>
