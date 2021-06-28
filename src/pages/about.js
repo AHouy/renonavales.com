@@ -12,7 +12,7 @@ const About = ({ data }) => {
     <Layout title={frontmatter.title}>
       <Seo title={frontmatter.title} />
       <Hero />
-      <div dangerouslySetInnerHTML={{ __html: html }} />
+      <div className="position-relative-zindex" dangerouslySetInnerHTML={{ __html: html }} />
     </Layout>
   );
 };

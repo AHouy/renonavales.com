@@ -10,7 +10,7 @@ const NotFoundPage = () => {
   return (
     <Layout>
       <Hero />
-      <h3>Page Not Found.</h3>
+      <h3 className="position-relative-zindex">Page Not Found.</h3>
       {isBrowser && !navigator.userAgent.toLowerCase().match(/mobile/i) ? (
         <SnakeGame />
       ) : null}
