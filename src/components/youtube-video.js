@@ -1,6 +1,15 @@
 import React from "react"
+import { connect } from "react-redux"
 
-const YouTubeVideo = ({ id, url, setYouTubeRef }) => {
+const YouTubeVideo = ({
+  id,
+  muted,
+  url,
+  volume,
+  setMuted,
+  setPlayerStatus,
+  setYouTubeRef,
+}) => {
   const [player, setPlayer] = React.useState(null)
   if (!id && url) {
     let regExp = /.*(?:youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=)([^#\&\?]*).*/
@@ -15,7 +24,17 @@ const YouTubeVideo = ({ id, url, setYouTubeRef }) => {
         height: "auto",
         width: "100%",
         videoId: id,
-        events: {},
+        events: {
+          onReady: e => {
+            e.target.setVolume(volume * 100)
+          },
+          onStateChange: e => {
+            if (e.data === 1) {
+              setMuted(false)
+              setPlayerStatus({ status: "paused" })
+            }
+          },
+        },
       })
       if (setYouTubeRef) setYouTubeRef(ref)
       setPlayer(ref)
@@ -43,7 +62,23 @@ const YouTubeVideo = ({ id, url, setYouTubeRef }) => {
     }
   }, [loadVideo])
 
+  React.useEffect(() => {
+    if (player && player.setVolume)
+      if (muted) player.setVolume(0)
+      else player.setVolume(volume * 100)
+  }, [muted, player, volume])
+
   return <div id={`youtube-player-${id}`} className="embed-responsive-item" />
 }
 
-export default YouTubeVideo
+const mapStateToProps = ({ player }) => ({ ...player })
+
+const mapDispatchToProps = dispatch => ({
+  setMuted: muted => dispatch({ type: "PLAYER_UPDATE_MUTE", payload: muted }),
+  setPlayerStatus: ({ status }) =>
+    dispatch({ type: "PLAYER_UPDATE_STATUS", payload: status }),
+  setVolume: volume =>
+    dispatch({ type: "PLAYER_UPDATE_VOLUME", payload: volume }),
+})
+
+export default connect(mapStateToProps, mapDispatchToProps)(YouTubeVideo)
