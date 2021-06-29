@@ -1,6 +1,6 @@
 import React from "react"
 
-const YouTubeVideo = ({ id, url, setYouTubeRef, onReady, onStateChange }) => {
+const YouTubeVideo = ({ id, url, setYouTubeRef }) => {
   const [player, setPlayer] = React.useState(null)
   if (!id && url) {
     let regExp = /.*(?:youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=)([^#\&\?]*).*/
@@ -15,10 +15,7 @@ const YouTubeVideo = ({ id, url, setYouTubeRef, onReady, onStateChange }) => {
         height: "auto",
         width: "100%",
         videoId: id,
-        events: {
-          onReady,
-          onStateChange,
-        },
+        events: {},
       })
       if (setYouTubeRef) setYouTubeRef(ref)
       setPlayer(ref)
