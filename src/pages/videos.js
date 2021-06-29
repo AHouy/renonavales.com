@@ -3,6 +3,7 @@ import { graphql } from "gatsby"
 
 import Layout from "../components/layout"
 import Seo from "../components/seo"
+import YouTubeVideo from "../components/youtube-video"
 
 const Videos = ({ data }) => {
   const videos = data.allMarkdownRemark.nodes[0].frontmatter.videos
@@ -14,23 +15,10 @@ const Videos = ({ data }) => {
         let embedBody
         if (video.url) {
           if (video.url.includes("youtu"))
-            embedBody = (
-              <iframe
-                className="embed-responsive-item"
-                src={video.url}
-                title="YouTube video player"
-                // frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            )
+            embedBody = <YouTubeVideo url={video.url} />
         } else if (video.file)
           embedBody = (
-            <video
-              className="embed-responsive-item"
-              src={video.file}
-              controls
-            >
+            <video className="embed-responsive-item" src={video.file} controls>
               <track kind="captions" />
             </video>
           )
