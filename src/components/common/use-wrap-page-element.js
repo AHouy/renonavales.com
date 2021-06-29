@@ -12,7 +12,7 @@ const useWrapPageElement = ({ element, props }) => {
     <>
       <main id="wrapper">
         <div id="container">
-          <Container className="d-flex flex-column" style={{ flexGrow: 1 }}>
+          <Container>
             <Player />
             {element}
             <Footer />
