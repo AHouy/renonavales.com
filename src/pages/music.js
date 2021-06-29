@@ -11,16 +11,6 @@ const AlbumRow = ({ embeds }) => {
   return (
     <Row className="mb-3">
       {embeds.map((embed, i) => {
-        // if (url.includes("soundcloud"))
-        //   return fetch(`https://soundcloud.com/oembed?format=json&url=${url}`)
-        //     .then((resp) => resp.json())
-        //     .then((data) => (
-        //       <Col
-        //         xs={12}
-        //         md={col}
-        //         dangerouslySetInnerHTML={{ __html: data.html }}
-        //       ></Col>
-        //     ));
         return (
           <Col
             key={i}
