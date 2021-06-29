@@ -75,6 +75,37 @@ collections:
                 widget: "string"
                 required: false
               - { label: "File", name: "file", widget: "file", required: false }
+      - name: "fashion"
+        label: "Fashion"
+        file: "content/fashion.md"
+        fields: # The fields for each document, usually in front matter
+          - label: "Layout"
+            name: "layout"
+            widget: "hidden"
+            default: "fashion"
+          - label: "Title"
+            name: "title"
+            widget: "string"
+            default: "Fashion"
+          - { label: "Body", name: "body", widget: "markdown" }
+          - label: "Collections"
+            name: "collections"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - label: "Body"
+                name: "body"
+                widget: "markdown"
+                required: false
+              - label: "Images"
+                name: "images"
+                widget: "list"
+                field: { label: "Image", name: "image", widget: "image" }
+            # OR
+              - label: "Images"
+                name: "images
+                widget: "image"
+                allow_multiple: true
       - name: "music"
         label: "Music"
         file: "content/music.md"
