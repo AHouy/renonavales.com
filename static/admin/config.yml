@@ -118,20 +118,22 @@ collections:
             name: "title"
             widget: "string"
             default: "Music"
-          - label: "Albums"
-            name: "albums"
+          - { label: "Body", name: "body", widget: "markdown" }
+          - label: "Artists"
+            name: "artists"
             widget: "list"
             fields:
               - { label: "Title", name: "title", widget: "string" }
+              - label: "Featured Image"
+                name: "image"
+                widget: "image"
               - label: "Description"
                 name: "description"
-                widget: "text"
+                widget: "markdown"
                 required: false
-              - label: "Embeds"
-                name: "embeds"
-                widget: "list"
-                hint: "Add the embed code to an album"
-                field: { label: "Embed Code", name: "embed", widget: "string" }
+              - label: "Embed Code"
+                name: "embed"
+                widget: "string"
       - name: "videos"
         label: "Videos"
         file: "content/videos.md"
