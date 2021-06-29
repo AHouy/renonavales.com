@@ -430,3 +430,7 @@ a {
   flex-direction: column;
   flex-grow: 1;
 }
+
+.embed-responsive-8_5by11 {
+  padding-top: 100%;
+}
