@@ -1,6 +1,6 @@
 import React from "react"
 
-const YouTubeVideo = ({ id, url }) => {
+const YouTubeVideo = ({ id, url, setYouTubeRef, onReady, onStateChange }) => {
   const [player, setPlayer] = React.useState(null)
   if (!id && url) {
     let regExp = /.*(?:youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=)([^#\&\?]*).*/
@@ -10,13 +10,20 @@ const YouTubeVideo = ({ id, url }) => {
 
   const loadVideo = React.useCallback(() => {
     // the Player object is created uniquely based on the id in props
-    setPlayer(
-      new window.YT.Player(`youtube-player-${id}`, {
+    if (id) {
+      const ref = new window.YT.Player(`youtube-player-${id}`, {
+        height: "auto",
+        width: "100%",
         videoId: id,
-        events: {},
+        events: {
+          onReady,
+          onStateChange,
+        },
       })
-    )
-  }, [id])
+      if (setYouTubeRef) setYouTubeRef(ref)
+      setPlayer(ref)
+    }
+  }, [id, setYouTubeRef])
 
   React.useEffect(() => {
     // On mount, check to see if the API script is already loaded
@@ -33,6 +40,9 @@ const YouTubeVideo = ({ id, url }) => {
     } else {
       // If script is already there, load the video directly
       loadVideo()
+    }
+    return () => {
+      if (player) player.destroy()
     }
   }, [loadVideo])
 
