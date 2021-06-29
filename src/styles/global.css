@@ -7,8 +7,6 @@ body {
   background-color: #111;
   overflow: hidden;
   text-align: center;
-  transform: translate3d(0, 0, 0);
-  animation: textShadow 1.6s infinite;
   overflow-wrap: break-word;
 }
 
@@ -175,6 +173,7 @@ a {
   display: flex;
   flex-direction: row;
   background-image: url("/assets/background.gif");
+  transform: translate3d(0, 0, 0);
 }
 
 #___loader,
@@ -192,6 +191,7 @@ a {
   -ms-overflow-style: none;
   scrollbar-width: none;
   z-index: 100;
+  animation: textShadow 1.6s infinite;
 }
 
 #___loader::-webkit-scrollbar,
@@ -391,7 +391,8 @@ a {
   .animate_content {
     animation-name: none;
   }
-  body {
+  #___loader,
+  #___gatsby {
     animation-name: none;
   }
 }
@@ -406,6 +407,7 @@ a {
   overflow-x: hidden;
   border-radius: 2rem;
   background-image: url("/assets/background.gif");
+  transform: translate3d(0, 0, 0);
   -ms-overflow-style: none;
   scrollbar-width: none;
   z-index: 100;
