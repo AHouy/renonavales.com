@@ -40,19 +40,6 @@ collections:
             widget: "string"
             default: "About"
           - { label: "Body", name: "body", widget: "markdown" }
-      - name: "contact"
-        label: "Contact"
-        file: "content/contact.md"
-        fields: # The fields for each document, usually in front matter
-          - label: "Layout"
-            name: "layout"
-            widget: "hidden"
-            default: "contact"
-          - label: "Title"
-            name: "title"
-            widget: "string"
-            default: "Contact"
-          - { label: "Body", name: "body", widget: "markdown" }
       - name: "documents"
         label: "Documents"
         file: "content/documents.md"
