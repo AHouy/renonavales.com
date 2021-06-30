@@ -62,6 +62,25 @@ collections:
                 widget: "string"
                 required: false
               - { label: "File", name: "file", widget: "file", required: false }
+          - label: "Categories"
+            name: "categories"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - label: "Description"
+                name: "description"
+                widget: "string"
+                required: false
+              - label: "Documents"
+                name: "documents"
+                widget: "list"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - label: "Description"
+                    name: "description"
+                    widget: "string"
+                    required: false
+                  - { label: "File", name: "file", widget: "file", required: false }
       - name: "fashion"
         label: "Fashion"
         file: "content/fashion.md"

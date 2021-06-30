@@ -436,3 +436,7 @@ a {
 .embed-responsive-8_5by11 {
   padding-top: 100%;
 }
+
+.nav-link.active {
+  text-decoration: underline;
+}
