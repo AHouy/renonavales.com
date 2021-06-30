@@ -120,22 +120,29 @@ collections:
           - label: "Layout"
             name: "layout"
             widget: "hidden"
-            default: "video"
+            default: "videos"
           - label: "Title"
             name: "title"
             widget: "string"
             default: "Videos"
-          - label: "Videos"
-            name: "videos"
+          - label: "Categories"
+            name: "categories"
             widget: "list"
             fields:
-              - { label: "Title", name: "title", widget: "string" }
-              - label: "Description"
-                name: "description"
-                widget: "text"
-                required: false
-              - { label: "URL", name: "url", widget: "string", required: false }
-              - { label: "File", name: "file", widget: "file", required: false }
+              - label: "Title"
+                name: "title"
+                widget: "string"
+              - label: "Videos"
+                name: "videos"
+                widget: "list"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - label: "Description"
+                    name: "description"
+                    widget: "text"
+                    required: false
+                  - { label: "URL", name: "url", widget: "string", required: false }
+                  - { label: "File", name: "file", widget: "file", required: false }
   - name: "misc"
     label: "Miscellaneous"
     files:
