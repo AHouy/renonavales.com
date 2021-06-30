@@ -19,6 +19,28 @@ const Videos = ({ data }) => {
   const [activeKey, setActiveKey] = React.useState(currentCategory)
   const [currentPage, setCurrentPage] = React.useState(page)
   const { categories, title } = data.allMarkdownRemark.nodes[0].frontmatter
+  let nav = <Nav
+  className="mb-3"
+  fill
+  activeKey={currentPage}
+  onSelect={selectedKey => setCurrentPage(parseInt(selectedKey))}
+>
+  <Nav.Item>
+    <Nav.Link eventKey={currentPage - 1} disabled={currentPage === 1}>
+      BACK
+    </Nav.Link>
+  </Nav.Item>
+  <Nav.Item>
+    <Nav.Link
+      eventKey={currentPage + 1}
+      disabled={
+        Math.floor(categories[activeKey].videos.length / 10) < currentPage
+      }
+    >
+      NEXT
+    </Nav.Link>
+  </Nav.Item>
+</Nav>
   
   return (
     <Layout title={title}>
@@ -36,6 +58,7 @@ const Videos = ({ data }) => {
         ))}
       </Nav>
       <h3>{categories[activeKey].title}</h3>
+      {nav}
       {categories[activeKey].videos
         .slice(10 * (currentPage - 1), 10 * currentPage)
         .map((video, i) => {
@@ -54,7 +77,7 @@ const Videos = ({ data }) => {
               </video>
             )
           return (
-            <div key={i}>
+            <div key={`${video.title}-${i}`}>
               <div className="embed-responsive embed-responsive-16by9 mb-1">
                 {embedBody}
               </div>
@@ -63,28 +86,7 @@ const Videos = ({ data }) => {
             </div>
           )
         })}
-      <Nav
-        className="mb-3"
-        fill
-        activeKey={currentPage}
-        onSelect={selectedKey => setCurrentPage(parseInt(selectedKey))}
-      >
-        <Nav.Item>
-          <Nav.Link eventKey={currentPage - 1} disabled={currentPage === 1}>
-            BACK
-          </Nav.Link>
-        </Nav.Item>
-        <Nav.Item>
-          <Nav.Link
-            eventKey={currentPage + 1}
-            disabled={
-              Math.floor(categories[activeKey].videos.length / 10) < currentPage
-            }
-          >
-            NEXT
-          </Nav.Link>
-        </Nav.Item>
-      </Nav>
+      {nav}
     </Layout>
   )
 }
