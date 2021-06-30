@@ -74,7 +74,7 @@ collections:
             name: "title"
             widget: "string"
             default: "Fashion"
-          - { label: "Body", name: "body", widget: "markdown" }
+          - { label: "Body", name: "body", widget: "markdown", required: false }
           - label: "Collections"
             name: "collections"
             widget: "list"
@@ -88,11 +88,6 @@ collections:
                 name: "images"
                 widget: "list"
                 field: { label: "Image", name: "image", widget: "image" }
-            # OR
-              - label: "Images"
-                name: "images
-                widget: "image"
-                allow_multiple: true
       - name: "music"
         label: "Music"
         file: "content/music.md"
@@ -114,13 +109,10 @@ collections:
               - label: "Featured Image"
                 name: "image"
                 widget: "image"
-              - label: "Description"
-                name: "description"
+              - label: "Body"
+                name: "body"
                 widget: "markdown"
                 required: false
-              - label: "Embed Code"
-                name: "embed"
-                widget: "string"
       - name: "videos"
         label: "Videos"
         file: "content/videos.md"
