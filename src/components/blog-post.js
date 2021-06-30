@@ -25,10 +25,12 @@ const NewBadge = () => (
 )
 
 const BlogPost = ({ frontmatter, html }) => {
-  let date = new Date(frontmatter.date)
-  var lastWeek = Date.parse(
-    new Date(date.getFullYear(), date.getMonth(), date.getDate() - 7)
-  )
+  const date = new Date(frontmatter.date),
+    today = new Date(),
+    // Get the date from today, a week ago
+    lastWeek = Date.parse(
+      new Date(today.getFullYear(), today.getMonth(), today.getDate() - 7)
+    )
 
   return (
     <Row as="article">
@@ -41,7 +43,7 @@ const BlogPost = ({ frontmatter, html }) => {
       <Col className="text-left" as="section">
         <h2>
           {frontmatter.title}
-          {date > lastWeek ? <NewBadge /> : null}
+          {date.getTime() > lastWeek ? <NewBadge /> : null}
         </h2>
         <div className="border-bottom w-25 mb-3"></div>
         <section className="small" dangerouslySetInnerHTML={{ __html: html }} />
