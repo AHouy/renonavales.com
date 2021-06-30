@@ -1,6 +1,6 @@
 require("dotenv").config({
   path: `.env.${process.env.NODE_ENV}`,
-});
+})
 
 module.exports = {
   siteMetadata: {
@@ -72,5 +72,6 @@ module.exports = {
       },
     },
     "gatsby-plugin-netlify-cms",
+    "gatsby-plugin-sass",
   ],
-};
+}
