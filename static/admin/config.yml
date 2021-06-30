@@ -40,19 +40,6 @@ collections:
             widget: "string"
             default: "About"
           - { label: "Body", name: "body", widget: "markdown" }
-      - name: "contact"
-        label: "Contact"
-        file: "content/contact.md"
-        fields: # The fields for each document, usually in front matter
-          - label: "Layout"
-            name: "layout"
-            widget: "hidden"
-            default: "contact"
-          - label: "Title"
-            name: "title"
-            widget: "string"
-            default: "Contact"
-          - { label: "Body", name: "body", widget: "markdown" }
       - name: "documents"
         label: "Documents"
         file: "content/documents.md"
@@ -75,6 +62,32 @@ collections:
                 widget: "string"
                 required: false
               - { label: "File", name: "file", widget: "file", required: false }
+      - name: "fashion"
+        label: "Fashion"
+        file: "content/fashion.md"
+        fields: # The fields for each document, usually in front matter
+          - label: "Layout"
+            name: "layout"
+            widget: "hidden"
+            default: "fashion"
+          - label: "Title"
+            name: "title"
+            widget: "string"
+            default: "Fashion"
+          - { label: "Body", name: "body", widget: "markdown", required: false }
+          - label: "Collections"
+            name: "collections"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - label: "Body"
+                name: "body"
+                widget: "markdown"
+                required: false
+              - label: "Images"
+                name: "images"
+                widget: "list"
+                field: { label: "Image", name: "image", widget: "image" }
       - name: "music"
         label: "Music"
         file: "content/music.md"
@@ -87,20 +100,19 @@ collections:
             name: "title"
             widget: "string"
             default: "Music"
-          - label: "Albums"
-            name: "albums"
+          - { label: "Body", name: "body", widget: "markdown" }
+          - label: "Artists"
+            name: "artists"
             widget: "list"
             fields:
               - { label: "Title", name: "title", widget: "string" }
-              - label: "Description"
-                name: "description"
-                widget: "text"
+              - label: "Featured Image"
+                name: "image"
+                widget: "image"
+              - label: "Body"
+                name: "body"
+                widget: "markdown"
                 required: false
-              - label: "Embeds"
-                name: "embeds"
-                widget: "list"
-                hint: "Add the embed code to an album"
-                field: { label: "Embed Code", name: "embed", widget: "string" }
       - name: "videos"
         label: "Videos"
         file: "content/videos.md"
@@ -108,22 +120,29 @@ collections:
           - label: "Layout"
             name: "layout"
             widget: "hidden"
-            default: "video"
+            default: "videos"
           - label: "Title"
             name: "title"
             widget: "string"
             default: "Videos"
-          - label: "Videos"
-            name: "videos"
+          - label: "Categories"
+            name: "categories"
             widget: "list"
             fields:
-              - { label: "Title", name: "title", widget: "string" }
-              - label: "Description"
-                name: "description"
-                widget: "text"
-                required: false
-              - { label: "URL", name: "url", widget: "string", required: false }
-              - { label: "File", name: "file", widget: "file", required: false }
+              - label: "Title"
+                name: "title"
+                widget: "string"
+              - label: "Videos"
+                name: "videos"
+                widget: "list"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - label: "Description"
+                    name: "description"
+                    widget: "text"
+                    required: false
+                  - { label: "URL", name: "url", widget: "string", required: false }
+                  - { label: "File", name: "file", widget: "file", required: false }
   - name: "misc"
     label: "Miscellaneous"
     files:
