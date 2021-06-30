@@ -3,9 +3,9 @@ import { Link } from "gatsby"
 import { Col, Row } from "react-bootstrap"
 import {
   FaFileAlt,
-  FaMailBulk,
   FaMusic,
   FaPenFancy,
+  FaSuitcase,
   FaUserTie,
   FaVideo,
 } from "react-icons/fa"
@@ -26,6 +26,11 @@ const navLinks = [
     url: "/videos/",
   },
   {
+    title: "Fashion",
+    icon: <FaSuitcase className="nav-icon" />,
+    url: "/fashion/",
+  },
+  {
     title: "Blog",
     icon: <FaPenFancy className="nav-icon" />,
     url: "/blog/",
@@ -39,11 +44,6 @@ const navLinks = [
     title: "About",
     icon: <FaUserTie className="nav-icon" />,
     url: "/about/",
-  },
-  {
-    title: "Contact",
-    icon: <FaMailBulk className="nav-icon" />,
-    url: "/contact/",
   },
 ]
 
