@@ -19,6 +19,7 @@ const Videos = ({ data }) => {
   const [activeKey, setActiveKey] = React.useState(currentCategory)
   const [currentPage, setCurrentPage] = React.useState(page)
   const { categories, title } = data.allMarkdownRemark.nodes[0].frontmatter
+  const pageSize = 5
   let nav = (
     <Nav
       className="mb-3"
@@ -35,7 +36,8 @@ const Videos = ({ data }) => {
         <Nav.Link
           eventKey={currentPage + 1}
           disabled={
-            Math.floor(categories[activeKey].videos.length / 10) < currentPage
+            Math.floor(categories[activeKey].videos.length / pageSize) <
+            currentPage
           }
         >
           NEXT
@@ -51,7 +53,10 @@ const Videos = ({ data }) => {
         className="mb-3"
         fill
         activeKey={activeKey}
-        onSelect={selectedKey => setActiveKey(selectedKey)}
+        onSelect={selectedKey => {
+          setActiveKey(selectedKey)
+          setCurrentPage(1)
+        }}
       >
         {categories.map((category, i) => (
           <Nav.Item key={i}>
@@ -61,33 +66,37 @@ const Videos = ({ data }) => {
       </Nav>
       <h3>{categories[activeKey].title}</h3>
       {nav}
-      {categories[activeKey].videos
-        .slice(10 * (currentPage - 1), 10 * currentPage)
-        .map((video, i) => {
-          let embedBody
-          if (video.url) {
-            if (video.url.includes("youtu"))
-              embedBody = <YouTubeVideo url={video.url} />
-          } else if (video.file)
-            embedBody = (
-              <video
-                className="embed-responsive-item"
-                src={video.file}
-                controls
-              >
-                <track kind="captions" />
-              </video>
-            )
-          return (
-            <div key={`${video.title}-${i}`}>
-              <div className="embed-responsive embed-responsive-16by9 mb-1">
-                {embedBody}
+      {categories[activeKey].videos && categories[activeKey].videos.length > 1 ? (
+        categories[activeKey].videos
+          .slice(pageSize * (currentPage - 1), pageSize * currentPage)
+          .map((video, i) => {
+            let embedBody
+            if (video.url) {
+              if (video.url.includes("youtu"))
+                embedBody = <YouTubeVideo url={video.url} />
+            } else if (video.file)
+              embedBody = (
+                <video
+                  className="embed-responsive-item"
+                  src={video.file}
+                  controls
+                >
+                  <track kind="captions" />
+                </video>
+              )
+            return (
+              <div key={`${video.title}-${i}`}>
+                <div className="embed-responsive embed-responsive-16by9 mb-1">
+                  {embedBody}
+                </div>
+                <h4>{video.title}</h4>
+                <p>{video.description}</p>
               </div>
-              <h4>{video.title}</h4>
-              <p>{video.description}</p>
-            </div>
-          )
-        })}
+            )
+          })
+      ) : (
+        <p>No videos yet!</p>
+      )}
       {nav}
     </Layout>
   )

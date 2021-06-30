@@ -1,6 +1,10 @@
 ---
 title: Videos
 categories:
+  - title: Pre-Texas
+    videos: []
+  - title: Texas
+    videos: []
   - title: KVRX Final Show
     videos:
       - url: https://youtu.be/Kh3diH8m-ew
