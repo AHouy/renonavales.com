@@ -172,7 +172,7 @@ a {
 #___loader {
   display: flex;
   flex-direction: row;
-  background-image: url("/assets/background.gif");
+  background-image: url("../images/background.gif");
   transform: translate3d(0, 0, 0);
 }
 
@@ -387,16 +387,6 @@ a {
   }
 }
 
-@media (prefers-reduced-motion) {
-  .animate_content {
-    animation-name: none;
-  }
-  #___loader,
-  #___gatsby {
-    animation-name: none;
-  }
-}
-
 #container {
   display: flex;
   flex-direction: column;
@@ -406,7 +396,7 @@ a {
   overflow-y: scroll;
   overflow-x: hidden;
   border-radius: 2rem;
-  background-image: url("/assets/background.gif");
+  background-image: url("../images/background.gif");
   transform: translate3d(0, 0, 0);
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -439,4 +429,18 @@ a {
 
 .nav-link.active {
   text-decoration: underline;
+}
+
+@media (prefers-reduced-motion) {
+  .animate_content {
+    animation-name: none;
+  }
+  #___loader,
+  #___gatsby {
+    animation-name: none;
+  }
+  #___loader,
+  #___gatsby {
+    background-image: url("../images/background.png");
+  }
 }
