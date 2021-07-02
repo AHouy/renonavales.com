@@ -78,7 +78,7 @@ class Player extends React.Component {
   render() {
     const { player, setMuted, setPlayerStatus, setVolume } = this.props
     const { muted, status, volume } = player
-    let playerRef = this.ref
+    const playerRef = this.ref
 
     return (
       <header className="position-relative-zindex">
@@ -90,7 +90,7 @@ class Player extends React.Component {
             >
               <PlayerVolume
                 muted={muted}
-                playerRef={playerRef}
+                playerRef={playerRef.current}
                 volume={volume}
                 setMuted={setMuted}
                 setVolume={setVolume}
