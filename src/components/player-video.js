@@ -46,7 +46,7 @@ class PlayerVideo extends React.Component {
       <div
         className={
           "embed-responsive embed-responsive-16by9 mb-1 fade" +
-          (this.props.video.id ? " show" : "")
+          (this.props.video.id ? " show" : " d-none")
         }
       >
         {this.props.video.id && (
