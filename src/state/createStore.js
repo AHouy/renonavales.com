@@ -1,24 +1,26 @@
-import { createStore as reduxCreateStore } from "redux";
+import { createStore as reduxCreateStore } from "redux"
 
 const reducer = (state, action) => {
-  let newState;
+  let newState
   switch (action.type) {
     case "PLAYER_UPDATE_INFO":
-      newState = { ...state.player, ...action.payload };
-      return { ...state, player: newState };
+      newState = { ...state.player, ...action.payload }
+      return { ...state, player: newState }
     case "PLAYER_UPDATE_STATUS":
-      newState = { ...state.player, status: action.payload };
-      return { ...state, player: newState };
+      newState = { ...state.player, status: action.payload }
+      return { ...state, player: newState }
     case "PLAYER_UPDATE_VOLUME":
-      newState = { ...state.player, volume: action.payload };
-      return { ...state, player: newState };
+      newState = { ...state.player, volume: action.payload }
+      return { ...state, player: newState }
     case "PLAYER_UPDATE_MUTE":
-      newState = { ...state.player, muted: action.payload };
-      return { ...state, player: newState };
+      newState = { ...state.player, muted: action.payload }
+      return { ...state, player: newState }
+    case "VIDEO_UPDATE_ID":
+      return { ...state, video: { ...action.payload } }
     default:
-      return state;
+      return state
   }
-};
+}
 
 const initialState = {
   player: {
@@ -27,7 +29,8 @@ const initialState = {
     volume: 0.3,
     muted: false,
   },
-};
+  video: { id: "", timestamp: 0 },
+}
 
-const createStore = () => reduxCreateStore(reducer, initialState);
-export default createStore;
+const createStore = () => reduxCreateStore(reducer, initialState)
+export default createStore
