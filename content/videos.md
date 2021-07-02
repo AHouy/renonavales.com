@@ -1,4 +1,6 @@
 ---
+layout: videos
+templateKey: videos-page
 title: Videos
 categories:
   - title: Pre-Texas

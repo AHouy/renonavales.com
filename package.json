@@ -12,7 +12,8 @@
     "start": "gatsby develop",
     "build": "gatsby build",
     "serve": "gatsby serve",
-    "clean": "gatsby clean"
+    "clean": "gatsby clean",
+    "backend": "npx netlify-cms-proxy-server"
   },
   "dependencies": {
     "@forevolve/bootstrap-dark": "^1.2.0-g6c89781692",

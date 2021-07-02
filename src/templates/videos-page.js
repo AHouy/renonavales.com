@@ -5,21 +5,31 @@ import { Nav } from "react-bootstrap"
 import Layout from "../components/layout"
 import Seo from "../components/seo"
 import YouTubeVideo from "../components/youtube-video"
-import useLocation from "../components/common/use-location"
+import VideosNav from "../components/videos-nav"
 
-const Videos = ({ data }) => {
-  const location = useLocation()
-  let page = 1,
-    currentCategory = 0
+export const VideosPageTemplate = ({
+  categories,
+  location,
+  pageContext,
+  title,
+}) => {
+  // Get the current category
+  let currentIndex = 0
+  for (let i = 0; i < categories.length; i++)
+    if (categories[i].fields.slug === pageContext.slug) {
+      currentIndex = i
+      break
+    }
+  const [activeKey, setActiveKey] = React.useState(currentIndex)
+
+  // Get the current page
+  let page = 1
   if (location.query) {
     if (location.query.page) page = parseInt(location.query.page)
-    if (location.query.category) currentCategory = location.query.category
   }
-
-  const [activeKey, setActiveKey] = React.useState(currentCategory)
   const [currentPage, setCurrentPage] = React.useState(page)
-  const { categories, title } = data.allMarkdownRemark.nodes[0].frontmatter
   const pageSize = 5
+
   let nav = (
     <Nav
       className="mb-3"
@@ -36,7 +46,7 @@ const Videos = ({ data }) => {
         <Nav.Link
           eventKey={currentPage + 1}
           disabled={
-            Math.floor(categories[activeKey].videos.length / pageSize) <
+            Math.floor(categories[activeKey].frontmatter.videos.length / pageSize) <
             currentPage
           }
         >
@@ -47,27 +57,25 @@ const Videos = ({ data }) => {
   )
 
   return (
-    <Layout title={title}>
-      <Seo title={title} />
-      <Nav
-        className="mb-3"
-        fill
+    <>
+      <Seo
+        title={
+          pageContext.slug === "/videos/"
+            ? title
+            : categories[activeKey].frontmatter.title + " | Videos"
+        }
+      />
+      <VideosNav
         activeKey={activeKey}
-        onSelect={selectedKey => {
-          setActiveKey(selectedKey)
-          setCurrentPage(1)
-        }}
-      >
-        {categories.map((category, i) => (
-          <Nav.Item key={i}>
-            <Nav.Link eventKey={i}>{category.title}</Nav.Link>
-          </Nav.Item>
-        ))}
-      </Nav>
-      <h3>{categories[activeKey].title}</h3>
+        categories={categories}
+        setActiveKey={setActiveKey}
+        setCurrentPage={setCurrentPage}
+      />
+      <h3>{categories[activeKey].frontmatter.title}</h3>
       {nav}
-      {categories[activeKey].videos && categories[activeKey].videos.length > 1 ? (
-        categories[activeKey].videos
+      {categories[activeKey].frontmatter.videos &&
+      categories[activeKey].frontmatter.videos.length > 1 ? (
+        categories[activeKey].frontmatter.videos
           .slice(pageSize * (currentPage - 1), pageSize * currentPage)
           .map((video, i) => {
             let embedBody
@@ -98,29 +106,58 @@ const Videos = ({ data }) => {
         <p>No videos yet!</p>
       )}
       {nav}
+    </>
+  )
+}
+
+const VideosPage = ({ data, location, pageContext }) => {
+  const { frontmatter } = data.markdownRemark
+
+  return (
+    <Layout title={"Videos"}>
+      <VideosPageTemplate
+        categories={data.allMarkdownRemark.nodes}
+        location={location}
+        pageContext={pageContext}
+        {...frontmatter}
+      />
     </Layout>
   )
 }
 
-export default Videos
+export default VideosPage
 
 export const pageQuery = graphql`
-  query {
+  query Videos {
+    markdownRemark(
+      fileAbsolutePath: { regex: "/(videos)/" }
+      fields: { slug: { eq: "/videos/" } }
+    ) {
+      id
+      html
+      frontmatter {
+        title
+      }
+    }
     allMarkdownRemark(
-      filter: { fileAbsolutePath: { regex: "/(videos.md)/" } }
+      filter: {
+        fileAbsolutePath: { regex: "/(videos)/" }
+        fields: { slug: { ne: "/videos/" } }
+      }
     ) {
       nodes {
         id
         frontmatter {
           title
-          categories {
+          videos {
             title
-            videos {
-              title
-              description
-              url
-            }
+            description
+            url
+            file
           }
+        }
+        fields {
+          slug
         }
       }
     }
