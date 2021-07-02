@@ -8,14 +8,14 @@ module.exports = {
     titleTemplate: "%s | Reno Navales",
     description:
       "I am an ambitious, competitive and highly motivated individual who does not settle for average. I pride myself on being efficient, creative and an avid thinker outside the box.",
-    url: "https://renonavales.com",
+    siteUrl: "https://renonavales.com",
     image: "/assets/renowned-planets.png",
     twitterUsername: "@renosregions",
   },
   plugins: [
     "gatsby-plugin-image",
     "gatsby-plugin-react-helmet",
-    // "gatsby-plugin-sitemap",
+    "gatsby-plugin-sitemap",
     {
       resolve: "gatsby-plugin-manifest",
       options: {
