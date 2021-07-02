@@ -2,6 +2,7 @@ import * as React from "react"
 import { connect } from "react-redux"
 import { Button, Col, Row } from "react-bootstrap"
 
+import PlayerVideo from "./player-video.js"
 import PlayerVolume from "./player-volume.js"
 
 import { playerbutton } from "./player.module.css"
@@ -150,14 +151,16 @@ class Player extends React.Component {
               ) : null}
             </div>
           </Col>
-          <Col xs={12} md={{ span: 5, offset: 2 }} id="player-video"></Col>
+          <Col xs={12} md={{ span: 4, offset: 3 }} id="player-video">
+            <PlayerVideo />
+          </Col>
         </Row>
       </header>
     )
   }
 }
 
-const mapStateToProps = ({ player }) => ({ player })
+const mapStateToProps = ({ player, video }) => ({ player, video })
 
 const mapDispatchToProps = dispatch => ({
   setMuted: muted => dispatch({ type: "PLAYER_UPDATE_MUTE", payload: muted }),
@@ -165,6 +168,7 @@ const mapDispatchToProps = dispatch => ({
     dispatch({ type: "PLAYER_UPDATE_INFO", payload: info }),
   setPlayerStatus: ({ status }) =>
     dispatch({ type: "PLAYER_UPDATE_STATUS", payload: status }),
+  setVideo: payload => dispatch({ type: "VIDEO_UPDATE_ID", payload: payload }),
   setVolume: volume =>
     dispatch({ type: "PLAYER_UPDATE_VOLUME", payload: volume }),
 })
