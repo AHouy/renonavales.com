@@ -10,7 +10,11 @@ const MusicCarousel = ({ artists, index, setIndex }) => {
     theta = (2 * Math.PI) / numImages
 
   const handleSelect = newIndex => {
-    figureRef.current.style.transform = `rotateY(${newIndex * -theta}rad)`
+    window.history.replaceState(
+      null,
+      `${artists[newIndex].frontmatter.title} | Music | Reno Navales`,
+      artists[newIndex].fields.slug
+    )
     setIndex(newIndex)
   }
 
@@ -28,13 +32,15 @@ const MusicCarousel = ({ artists, index, setIndex }) => {
 
   return (
     <div className={carousel} ref={carouselRef}>
-      <figure ref={figureRef}>
+      <figure
+        ref={figureRef}
+        style={{ transform: `rotateY(${index * -theta}rad)` }}
+      >
         {artists.map((artist, i) => (
           <img
             key={i}
-            className="d-block w-100"
-            src={artist.image}
-            alt={artist.title}
+            src={artist.frontmatter.image}
+            alt={artist.frontmatter.title}
           />
         ))}
       </figure>

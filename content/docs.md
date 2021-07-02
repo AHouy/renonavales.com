@@ -1,5 +1,6 @@
 ---
 layout: documents
+templateKey: documents-page
 title: Documents
 documents:
   - title: Resume
