@@ -150,6 +150,7 @@ class Player extends React.Component {
               ) : null}
             </div>
           </Col>
+          <Col xs={12} md={{ span: 5, offset: 2 }} id="player-video"></Col>
         </Row>
       </header>
     )
