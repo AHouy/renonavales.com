@@ -16,14 +16,11 @@ const FashionPage = ({ data }) => {
           <h2>{collection.title}</h2>
           <div dangerouslySetInnerHTML={{ __html: collection.body }} />
           <CardColumns>
-            {collection.images.map((image, j) => {
-              console.log(image)
-              return (
-                <Card key={`${collection.title}-${j}`}>
-                  <Card.Img variant="top" src={image} />
-                </Card>
-              )
-            })}
+            {collection.images.map((image, j) => (
+              <Card key={`${collection.title}-${j}`}>
+                <Card.Img variant="top" src={image} loading="lazy" />
+              </Card>
+            ))}
           </CardColumns>
         </section>
       ))}

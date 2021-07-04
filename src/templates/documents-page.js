@@ -60,6 +60,7 @@ export const DocumentsPageTemplate = ({
               title={document.title}
               src={document.file}
               className="embed-responsive-item"
+              loading="lazy"
             />
           </div>
           <h4>{document.title}</h4>
