@@ -29,6 +29,10 @@ export const VideosPageTemplate = ({
   }
   const [currentPage, setCurrentPage] = React.useState(page)
   const pageSize = 5
+  const disableBack = currentPage <= 1
+  const disableNext =
+    Math.floor(categories[activeKey].frontmatter.videos.length / pageSize) <
+    currentPage
 
   let nav = (
     <Nav
@@ -38,19 +42,13 @@ export const VideosPageTemplate = ({
       onSelect={selectedKey => setCurrentPage(parseInt(selectedKey))}
     >
       <Nav.Item>
-        <Nav.Link eventKey={currentPage - 1} disabled={currentPage === 1}>
-          BACK
+        <Nav.Link eventKey={currentPage - 1} disabled={disableBack}>
+          {disableBack ? "" : "BACK"}
         </Nav.Link>
       </Nav.Item>
       <Nav.Item>
-        <Nav.Link
-          eventKey={currentPage + 1}
-          disabled={
-            Math.floor(categories[activeKey].frontmatter.videos.length / pageSize) <
-            currentPage
-          }
-        >
-          NEXT
+        <Nav.Link eventKey={currentPage + 1} disabled={disableNext}>
+          {disableNext ? "" : "Next"}
         </Nav.Link>
       </Nav.Item>
     </Nav>
@@ -87,6 +85,7 @@ export const VideosPageTemplate = ({
                 <video
                   className="embed-responsive-item"
                   src={video.file}
+                  loading="lazy"
                   controls
                 >
                   <track kind="captions" />

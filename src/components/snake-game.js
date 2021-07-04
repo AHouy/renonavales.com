@@ -314,7 +314,8 @@ class SnakeGame extends React.Component {
     }
     return (
       <>
-        <h1>Your score: {this.state.score}</h1>
+        <h2>Your score: {this.state.score}</h2>
+        <p>Use arrow keys to play.</p>
         <div className={grid}>{gridContent}</div>
       </>
     )
