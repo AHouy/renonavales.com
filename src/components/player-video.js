@@ -10,13 +10,11 @@ class PlayerVideo extends React.Component {
   }
 
   onPlayerReady(e) {
-    console.log(e.target)
     e.target.seekTo(this.props.video.timestamp)
     e.target.playVideo()
   }
 
   onPlayerStateChange(e) {
-    console.log(e.target)
     if (e.data === 0) {
       this.player = null
       this.props.setVideo({})
