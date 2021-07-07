@@ -4,10 +4,17 @@ import { Button } from "react-bootstrap"
 import { carousel } from "./music-carousel.module.scss"
 
 const MusicCarousel = ({ artists, index, setIndex }) => {
-  const carouselRef = React.useRef(null),
-    figureRef = React.useRef(null),
-    numImages = artists.length,
-    theta = (2 * Math.PI) / numImages
+  const theta = (2 * Math.PI) / artists.length
+  const [imageRefs, setImageRefs] = React.useState([])
+  const [maxHeight, setMaxHeight] = React.useState(300)
+  
+  React.useEffect(() => {
+    // add or remove refs
+    setImageRefs(imageRefs => (
+      Array(artists.length).fill().map((_, i) => imageRefs[i] || createRef())
+    ))
+    setMaxHeight(Math.max(...Array.from(imageRefs, x => x.current.clientHeight)));
+  }, [artists.length])
 
   const handleSelect = newIndex => {
     window.history.replaceState(
@@ -31,14 +38,14 @@ const MusicCarousel = ({ artists, index, setIndex }) => {
   }
 
   return (
-    <div className={carousel} ref={carouselRef}>
+    <div className={carousel}>
       <figure
-        ref={figureRef}
-        style={{ transform: `rotateY(${index * -theta}rad)` }}
+        style={{ transform: `rotateY(${index * -theta}rad)`, minHeight: `${maxHeight}px` }}
       >
         {artists.map((artist, i) => (
           <img
             key={i}
+            ref={imageRefs[i]}
             src={artist.frontmatter.image}
             alt={artist.frontmatter.title}
           />
