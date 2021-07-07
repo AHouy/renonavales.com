@@ -11,7 +11,7 @@ const MusicCarousel = ({ artists, index, setIndex }) => {
   React.useEffect(() => {
     // add or remove refs
     setImageRefs(imageRefs => (
-      Array(artists.length).fill().map((_, i) => imageRefs[i] || createRef())
+      Array(artists.length).fill().map((_, i) => imageRefs[i] || React.createRef())
     ))
     setMaxHeight(Math.max(...Array.from(imageRefs, x => x.current.clientHeight)));
   }, [artists.length])
