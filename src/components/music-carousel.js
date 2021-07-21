@@ -5,6 +5,7 @@ import { carousel } from "./music-carousel.module.scss"
 
 const MusicCarousel = ({ artists, index, setIndex }) => {
   const theta = (2 * Math.PI) / artists.length
+  const [currentIndex, setCurrentIndex] = React.useState(index)
   const [imageRefs, setImageRefs] = React.useState([])
   const [maxHeight, setMaxHeight] = React.useState(300)
   
@@ -17,6 +18,8 @@ const MusicCarousel = ({ artists, index, setIndex }) => {
   }, [artists.length])
 
   const handleSelect = newIndex => {
+    if (newIndex >= artists.length) newIndex = 0
+    else if (newIndex < 0) newIndex = artists.length - 1
     window.history.replaceState(
       null,
       `${artists[newIndex].frontmatter.title} | Music | Reno Navales`,
@@ -26,21 +29,19 @@ const MusicCarousel = ({ artists, index, setIndex }) => {
   }
 
   const handleNext = () => {
-    let newIndex = index + 1
-    if (newIndex >= artists.length) newIndex = 0
-    handleSelect(newIndex)
+    setCurrentIndex(currentIndex + 1)
+    handleSelect(index + 1)
   }
 
   const handlePrev = () => {
-    let newIndex = index - 1
-    if (newIndex < 0) newIndex = artists.length - 1
-    handleSelect(newIndex)
+    setCurrentIndex(currentIndex - 1)
+    handleSelect(index - 1)
   }
 
   return (
     <div className={carousel}>
       <figure
-        style={{ transform: `rotateY(${index * -theta}rad)`, minHeight: `${maxHeight}px` }}
+        style={{ transform: `rotateY(${currentIndex * -theta}rad)`, minHeight: `${maxHeight}px` }}
       >
         {artists.map((artist, i) => (
           <img
