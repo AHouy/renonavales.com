@@ -427,6 +427,11 @@ a {
   padding-top: 100%;
 }
 
+.nav-fill .nav-item, .nav-fill>.nav-link {
+  flex: 1;
+  text-align: center;
+}
+
 .nav-link.active {
   text-decoration: underline;
 }
