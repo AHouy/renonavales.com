@@ -43,7 +43,7 @@ export const VideosPageTemplate = ({
     >
       <Nav.Item>
         <Nav.Link eventKey={currentPage - 1} disabled={disableBack}>
-          {disableBack ? "" : "BACK"}
+          {disableBack ? "" : "Back"}
         </Nav.Link>
       </Nav.Item>
       <Nav.Item>
