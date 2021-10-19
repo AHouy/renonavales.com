@@ -1,7 +1,7 @@
 ---
 templateKey: music-page
 title: Krisskross
-image: /assets/b2b-cover-1-.png
+image: /assets/img_0475.jpg
 ---
 
 test
