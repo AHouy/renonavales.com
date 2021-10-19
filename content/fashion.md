@@ -1,5 +1,5 @@
 ---
-title: Fashion
+title: Magazine
 collections:
   - title: Liv and Let Live
     images:
