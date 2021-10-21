@@ -4,12 +4,21 @@
 
 .caret {
   position: absolute;
-  top: -2rem;
   left: 50%;
-  margin-left: -300px;
-  border-left: 300px solid transparent;
-  border-right: 300px solid transparent;
-  border-top: 480px solid rgba(18, 18, 18, 0.5);
+  margin-left: -188px;
+  border-left: 188px solid transparent;
+  border-right: 188px solid transparent;
+  border-top: 300px solid rgba(128, 128, 128, 0.5);
   height: 0;
   width: 0;
+}
+
+@media (min-width:768px) {
+  .caret {
+    top: -2rem;
+    margin-left: -300px;
+    border-left: 300px solid transparent;
+    border-right: 300px solid transparent;
+    border-top: 480px solid rgba(128, 128, 128, 0.5);
+  }
 }
