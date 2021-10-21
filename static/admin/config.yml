@@ -102,18 +102,18 @@ collections:
                 widget: "string"
                 required: false
               - { label: "File", name: "file", widget: "file", required: false }
-      - name: "fashion"
-        label: "Fashion"
-        file: "content/fashion.md"
+      - name: "magazine"
+        label: "Magazine"
+        file: "content/magazine.md"
         fields: # The fields for each document, usually in front matter
           - label: "Layout"
             name: "layout"
             widget: "hidden"
-            default: "fashion"
+            default: "magazine"
           - label: "Title"
             name: "title"
             widget: "string"
-            default: "Fashion"
+            default: "Magazine"
           - { label: "Body", name: "body", widget: "markdown", required: false }
           - label: "Collections"
             name: "collections"

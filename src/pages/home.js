@@ -2,10 +2,9 @@ import * as React from "react"
 import { Link } from "gatsby"
 import { Col, Row } from "react-bootstrap"
 import {
-  FaFileAlt,
   FaMusic,
+  FaNewspaper,
   FaPenFancy,
-  FaSuitcase,
   FaUserTie,
   FaVideo,
 } from "react-icons/fa"
@@ -26,9 +25,9 @@ const navLinks = [
     url: "/videos/",
   },
   {
-    title: "Fashion",
-    icon: <FaSuitcase className="nav-icon" />,
-    url: "/fashion/",
+    title: "Zine",
+    icon: <FaNewspaper className="nav-icon" />,
+    url: "/magazine/",
   },
   {
     title: "Blog",
@@ -54,7 +53,7 @@ const Home = ({ location }) => {
           as="nav"
         >
           {navLinks.map((navLink, i) => (
-            <Col key={i} xs={6} md={4} className="mb-3">
+            <Col key={i} xs={i === 4 ? 12 : 6} md={i < 3 ? 4 : 6} className="mb-3">
               <Link to={navLink.url} className="hvr-bob">
                 {navLink.icon}
                 <br />
