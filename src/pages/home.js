@@ -36,11 +36,6 @@ const navLinks = [
     url: "/blog/",
   },
   {
-    title: "Docs",
-    icon: <FaFileAlt className="nav-icon" />,
-    url: "/docs/",
-  },
-  {
     title: "About",
     icon: <FaUserTie className="nav-icon" />,
     url: "/about/",
