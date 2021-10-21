@@ -35,6 +35,22 @@ const AboutPage = ({ data }) => {
         title={frontmatter.title}
         content={html}
       />
+      {frontmatter.documents.map((document, i) => (
+        <>
+          <div
+            key={i}
+            className="mb-3 embed-responsive embed-responsive-8_5by11"
+          >
+            <iframe
+              title={document.title}
+              src={document.file}
+              className="embed-responsive-item"
+              loading="lazy"
+            />
+          </div>
+          <h4>{document.title}</h4>
+        </>
+      ))}
     </Layout>
   )
 }
@@ -51,6 +67,11 @@ export const pageQuery = graphql`
       html
       frontmatter {
         title
+        documents {
+          title
+          description
+          file
+        }
       }
     }
   }
