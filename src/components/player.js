@@ -88,6 +88,13 @@ class Player extends React.Component {
               className="text-start"
               style={this.state.loaded ? null : { display: "none" }}
             >
+              <p className="mb-1 text-uppercase">{player.title}</p>
+              {player.album ? (
+                <p className="mb-1 small text-muted text-uppercase">
+                  <span className="small">FROM </span>
+                  {player.album}
+                </p>
+              ) : null}
               <PlayerVolume
                 muted={muted}
                 playerRef={playerRef.current}
@@ -95,13 +102,6 @@ class Player extends React.Component {
                 setMuted={setMuted}
                 setVolume={setVolume}
               />
-              <p className="mb-1 text-uppercase">{player.title}</p>
-              {player.album ? (
-                <p className="mb-1 text-muted text-uppercase">
-                  <span className="small">FROM </span>
-                  {player.album}
-                </p>
-              ) : null}
               <Row>
                 <Col>
                   {status === "paused" && (

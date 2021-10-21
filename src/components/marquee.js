@@ -37,10 +37,8 @@ const Marquee = () => {
     }
 
     timerComponents.push(
-      <span key={interval}>
+      <span className="mx-1" key={interval}>
         {timeLeft[interval]} {interval}
-        /* Handle post fence problem */
-        {i !== timerComponents.length - 1 && <span className="mx-1 text-muted">&#8211;</span>}
       </span>
     )
   })
