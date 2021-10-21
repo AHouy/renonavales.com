@@ -1,7 +1,6 @@
 import useWrapPageElement from "./src/components/common/use-wrap-page-element.js"
 
-// import "bootstrap/dist/css/bootstrap.min.css";
-import "@forevolve/bootstrap-dark/dist/css/bootstrap-dark.min.css"
+import "bootswatch/dist/darkly/bootstrap.min.css"
 import "./src/styles/global.css"
 
 const handleTransition = () => {

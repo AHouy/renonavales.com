@@ -7,7 +7,7 @@ const Footer = () => {
     <footer className="footer text-center mt-3">
       <Socials />
       <p className="small text-muted">
-        <span className="border-bottom p-1">© 2021 Reno Navales</span>
+        <span className="border-bottom p-1">© 2021 Renowned</span>
         <br />
         <a
           href="https://www.instagram.com/steeze_nasty/"

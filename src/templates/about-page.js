@@ -39,12 +39,12 @@ const AboutPage = ({ data }) => {
         <>
           <div
             key={i}
-            className="mb-3 embed-responsive embed-responsive-8_5by11"
+            className="mb-3 ratio"
+            style={{"--bs-aspect-ratio": "50%"}}
           >
             <iframe
               title={document.title}
               src={document.file}
-              className="embed-responsive-item"
               loading="lazy"
             />
           </div>

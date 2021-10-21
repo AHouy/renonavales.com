@@ -82,20 +82,13 @@ export const VideosPageTemplate = ({
                 embedBody = <YouTubeVideo url={video.url} />
             } else if (video.file)
               embedBody = (
-                <video
-                  className="embed-responsive-item"
-                  src={video.file}
-                  loading="lazy"
-                  controls
-                >
+                <video src={video.file} loading="lazy" controls>
                   <track kind="captions" />
                 </video>
               )
             return (
               <div key={`${video.title}-${i}`}>
-                <div className="embed-responsive embed-responsive-16by9 mb-1">
-                  {embedBody}
-                </div>
+                <div className="ratio ratio-16x9 mb-1">{embedBody}</div>
                 <h4>{video.title}</h4>
                 <p>{video.description}</p>
               </div>

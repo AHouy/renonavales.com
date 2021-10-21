@@ -85,7 +85,7 @@ class Player extends React.Component {
         <Row>
           <Col xs={12} md={5}>
             <div
-              className="text-left"
+              className="text-start"
               style={this.state.loaded ? null : { display: "none" }}
             >
               <PlayerVolume
@@ -125,7 +125,7 @@ class Player extends React.Component {
                     </Button>
                   )}
                 </Col>
-                <Col className="text-right">
+                <Col className="text-end">
                   <Button
                     variant="link"
                     className={`${playerbutton} my-1`}

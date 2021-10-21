@@ -31,7 +31,7 @@ const MusicCarousel = ({ artists, index, setIndex }) => {
     else if (newIndex < 0) newIndex = artists.length - 1
     window.history.replaceState(
       null,
-      `${artists[newIndex].frontmatter.title} | Music | Reno Navales`,
+      `${artists[newIndex].frontmatter.title} | Music | Renowned`,
       artists[newIndex].fields.slug
     )
     setIndex(newIndex)
@@ -65,10 +65,10 @@ const MusicCarousel = ({ artists, index, setIndex }) => {
         ))}
       </figure>
       <nav>
-        <Button variant="outline-light" onClick={handlePrev}>
+        <Button onClick={handlePrev}>
           PREV
         </Button>
-        <Button variant="outline-light" onClick={handleNext}>
+        <Button onClick={handleNext}>
           NEXT
         </Button>
       </nav>
