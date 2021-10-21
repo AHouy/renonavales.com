@@ -5,7 +5,7 @@ import { Card, CardColumns } from "react-bootstrap"
 import Layout from "../components/layout"
 import Seo from "../components/seo"
 
-const FashionPage = ({ data }) => {
+const MagazinePage = ({ data }) => {
   const { collections, title } = data.allMarkdownRemark.nodes[0].frontmatter
 
   return (
@@ -28,12 +28,12 @@ const FashionPage = ({ data }) => {
   )
 }
 
-export default FashionPage
+export default MagazinePage
 
 export const pageQuery = graphql`
   query {
     allMarkdownRemark(
-      filter: { fileAbsolutePath: { regex: "/(fashion.md)/" } }
+      filter: { fileAbsolutePath: { regex: "/(magazine.md)/" } }
     ) {
       nodes {
         id
