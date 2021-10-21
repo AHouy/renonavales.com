@@ -31,7 +31,7 @@ const Marquee = () => {
 
   const timerComponents = []
 
-  Object.keys(timeLeft).forEach(interval => {
+  Object.keys(timeLeft).forEach((interval, i) => {
     if (!timeLeft[interval]) {
       return
     }
@@ -39,7 +39,8 @@ const Marquee = () => {
     timerComponents.push(
       <span key={interval}>
         {timeLeft[interval]} {interval}
-        <span className="mx-1 text-muted">&#8211;</span>
+        /* Handle post fence problem */
+        {i !== timerComponents.length - 1 && <span className="mx-1 text-muted">&#8211;</span>}
       </span>
     )
   })
