@@ -43,14 +43,13 @@ class PlayerVideo extends React.Component {
     return (
       <div
         className={
-          "embed-responsive embed-responsive-16by9 mb-1 fade" +
+          "ratio ratio-16x9 mb-1 fade" +
           (this.props.video.id ? " show" : " d-none")
         }
       >
         {this.props.video.id && (
           <iframe
             id={`youtube-${this.props.video.id}`}
-            className="embed-responsive-item"
             src={`https://www.youtube.com/embed/${this.props.video.id}?enablejsapi=1`}
             title="YouTube video player"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

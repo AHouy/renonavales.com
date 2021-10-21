@@ -40,7 +40,7 @@ const BlogPost = ({ frontmatter, html }) => {
           <span className={`${year} text-muted`}>{date.getFullYear()}</span>
         </p>
       </Col>
-      <Col className="text-left" as="section">
+      <Col className="text-start" as="section">
         <h2>
           {frontmatter.title}
           {date.getTime() > lastWeek ? <NewBadge /> : null}

@@ -38,6 +38,11 @@ body::-webkit-scrollbar {
 
 a {
   color: #00ff38;
+  text-decoration: none;
+}
+
+.btn-link {
+  text-decoration: none;
 }
 
 #gatsby-focus-wrapper,

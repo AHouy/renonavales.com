@@ -50,7 +50,6 @@ class YouTubeVideo extends React.Component {
     return (
       <iframe
         id={`youtube-${this.id}`}
-        className="embed-responsive-item"
         src={`https://www.youtube.com/embed/${this.id}?enablejsapi=1`}
         title="YouTube video player"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

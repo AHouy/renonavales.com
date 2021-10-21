@@ -15,13 +15,15 @@ const MagazinePage = ({ data }) => {
         <section key={i}>
           <h2>{collection.title}</h2>
           <div dangerouslySetInnerHTML={{ __html: collection.body }} />
-          <CardColumns>
+          <div className="g-4 row row-cols-1 row-cols-md-3">
             {collection.images.map((image, j) => (
-              <Card key={`${collection.title}-${j}`}>
-                <Card.Img variant="top" src={image} loading="lazy" />
-              </Card>
+              <div className="col" key={`${collection.title}-${j}`}>
+                <Card>
+                  <Card.Img variant="top" src={image} loading="lazy" />
+                </Card>
+              </div>
             ))}
-          </CardColumns>
+          </div>
         </section>
       ))}
     </Layout>
