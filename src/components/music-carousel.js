@@ -8,14 +8,23 @@ const MusicCarousel = ({ artists, index, setIndex }) => {
   const [currentIndex, setCurrentIndex] = React.useState(index)
   const [imageRefs, setImageRefs] = React.useState([])
   const [maxHeight, setMaxHeight] = React.useState(300)
-  
+
   React.useEffect(() => {
     // add or remove refs
-    setImageRefs(imageRefs => (
-      Array(artists.length).fill().map((_, i) => imageRefs[i] || React.createRef())
-    ))
-    setMaxHeight(Math.max(...Array.from(imageRefs, x => x.current.clientHeight)));
+    setImageRefs(imageRefs =>
+      Array(artists.length)
+        .fill()
+        .map((_, i) => imageRefs[i] || React.createRef())
+    )
+    setMaxHeight(
+      Math.max(...Array.from(imageRefs, x => x.current.clientHeight))
+    )
   }, [artists.length])
+
+  React.useEffect(() => {
+    if (imageRefs[currentIndex])
+      setMaxHeight(imageRefs[currentIndex].current.clientHeight)
+  }, [imageRefs, currentIndex])
 
   const handleSelect = newIndex => {
     if (newIndex >= artists.length) newIndex = 0
@@ -41,7 +50,10 @@ const MusicCarousel = ({ artists, index, setIndex }) => {
   return (
     <div className={carousel}>
       <figure
-        style={{ transform: `rotateY(${currentIndex * -theta}rad)`, minHeight: `${maxHeight}px` }}
+        style={{
+          transform: `rotateY(${currentIndex * -theta}rad)`,
+          minHeight: `${maxHeight}px`,
+        }}
       >
         {artists.map((artist, i) => (
           <img
