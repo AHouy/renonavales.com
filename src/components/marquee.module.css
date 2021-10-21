@@ -17,8 +17,9 @@
 }
 
 .marquee span:not(:last-child):after {
-  content: "–";
   color: #888!important;
+  content: "–";
+  margin: 0 .25rem;
 }
 
 @media screen and (max-width: 699px) {

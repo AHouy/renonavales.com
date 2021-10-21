@@ -90,7 +90,7 @@ class Player extends React.Component {
             >
               <p className="mb-1 text-uppercase">{player.title}</p>
               {player.album ? (
-                <p className="mb-1 small text-muted text-uppercase">
+                <p className="mb-1 text-muted text-uppercase">
                   <span className="small">FROM </span>
                   {player.album}
                 </p>

@@ -37,7 +37,7 @@ const Marquee = () => {
     }
 
     timerComponents.push(
-      <span className="mx-1" key={interval}>
+      <span key={interval}>
         {timeLeft[interval]} {interval}
       </span>
     )
