@@ -95,6 +95,13 @@ class Player extends React.Component {
                 setMuted={setMuted}
                 setVolume={setVolume}
               />
+              <p className="mb-1 text-uppercase">{player.title}</p>
+              {player.album ? (
+                <p className="mb-1 text-muted text-uppercase">
+                  <span className="small">FROM </span>
+                  {player.album}
+                </p>
+              ) : null}
               <Row>
                 <Col>
                   {status === "paused" && (
@@ -103,7 +110,7 @@ class Player extends React.Component {
                       className={`${playerbutton} my-1`}
                       onClick={() => setPlayerStatus({ status: "loading" })}
                     >
-                      <p>PLAY</p>
+                      PLAY
                     </Button>
                   )}
                   {status === "loading" && (
@@ -112,7 +119,7 @@ class Player extends React.Component {
                       className={`${playerbutton} my-1`}
                       disabled
                     >
-                      <p>LOADING</p>
+                      LOADING
                     </Button>
                   )}
                   {status === "playing" && (
@@ -121,7 +128,7 @@ class Player extends React.Component {
                       className={`${playerbutton} my-1`}
                       onClick={() => setPlayerStatus({ status: "paused" })}
                     >
-                      <p>PAUSE</p>
+                      PAUSE
                     </Button>
                   )}
                 </Col>
@@ -135,20 +142,13 @@ class Player extends React.Component {
                       else playerRef.current.volume = volume
                     }}
                   >
-                    <p>{muted ? "UNMUTE" : "MUTE"}</p>
+                    {muted ? "UNMUTE" : "MUTE"}
                   </Button>
                 </Col>
                 <audio ref={playerRef}>
                   <track kind="captions" />
                 </audio>
               </Row>
-              <p className="my-1 text-uppercase">{player.title}</p>
-              {player.album ? (
-                <p className="my-1 text-muted text-uppercase">
-                  <span className="small">FROM </span>
-                  {player.album}
-                </p>
-              ) : null}
             </div>
           </Col>
           <Col xs={12} md={{ span: 4, offset: 3 }} id="player-video">
