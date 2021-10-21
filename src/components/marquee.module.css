@@ -16,6 +16,11 @@
   /* animation: marquee 30s linear infinite; */
 }
 
+.marquee span:not(:last-child):after {
+  content: "–";
+  color: #888!important;
+}
+
 @media screen and (max-width: 699px) {
   .marquee span {
     font-size: 0.5rem;
