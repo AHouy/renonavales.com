@@ -1,46 +1,61 @@
 import * as React from "react"
 import { connect } from "react-redux"
-import { Button, Col, Row } from "react-bootstrap"
+import { Button, Col, ProgressBar, Row } from "react-bootstrap"
 
 import PlayerVideo from "./player-video.js"
-import PlayerVolume from "./player-volume.js"
+import songData from "../../static/livestream.json"
 
 import { playerbutton } from "./player.module.css"
 
 class Player extends React.Component {
   state = {
     loaded: false,
+    currentTime: 0,
+    length: 0,
   }
 
   constructor(props) {
     super(props)
     this.ref = React.createRef()
+
+    this.onEnded = this.onEnded.bind(this)
   }
 
-  fetchPlayerInfo() {
-    fetch("/api/player")
-      .then(resp => resp.json())
-      .then(data => {
-        this.setState({ loaded: true })
-        this.props.setPlayerInfo(data)
-        return data
-      })
+  getRandomSong() {
+    const { library } = songData
+    // Keep track of old song
+    const { file: oldFile } = this.props.player
+
+    let song
+    // 3 tries to get a random song
+    for (let i = 0; i < 3; i++) {
+      song = library[Math.floor(Math.random() * library.length)]
+      // No need to continue looking
+      if (song.file !== oldFile) break
+    }
+
+    // Update song
+    this.props.setPlayerInfo(song)
+    return song
   }
 
-  onEnded() {
-    const ref = this.ref.current
-    this.fetchPlayerInfo().then(data => {
-      ref.src = data.src
-      ref.play()
-    })
+  onEnded(e) {
+    const ref = e.target
+    const data = this.getRandomSong()
+    ref.src = data.src
+    ref.play()
   }
-
+  
   componentDidMount() {
     const ref = this.ref.current
-    ref.addEventListener("ended", this.onEnded)
 
-    this.fetchPlayerInfo()
-    this.interval = setInterval(() => this.fetchPlayerInfo(), 3000)
+    this.getRandomSong()
+    this.interval = setInterval(() => {
+      this.setState({
+        currentTime: ref?.currentTime || 0,
+        length: ref?.duration || 0,
+      })
+    }, 1000)
   }
 
   componentWillUnmount() {
@@ -51,18 +66,13 @@ class Player extends React.Component {
   componentDidUpdate(prevProps) {
     const { player, setMuted, setPlayerStatus } = this.props
     const { status, volume } = player
-    const playerRef = this.ref
+    const playerRef = this.ref.current
 
     if (status === "loading" && prevProps.player.status === "paused") {
-      this.fetchPlayerInfo()
+      playerRef.src = player.src
+      playerRef.volume = volume
 
-      playerRef.current.src = player.src
-      playerRef.current.volume = volume
-      let currentTime =
-        player.currentTime || new Date().getTime() / 1000 - player.startTime
-      playerRef.current.currentTime = currentTime > 0 ? currentTime : 0
-
-      let playPromise = playerRef.current.play()
+      let playPromise = playerRef.play()
       if (playPromise !== undefined)
         playPromise.then(_ => {
           setPlayerStatus({ status: "playing" })
@@ -70,8 +80,7 @@ class Player extends React.Component {
           setMuted(false)
         })
     } else if (status === "paused" && prevProps.status !== "paused") {
-      playerRef.current.src = ""
-      playerRef.current.pause()
+      playerRef.pause()
     }
   }
 
@@ -80,28 +89,49 @@ class Player extends React.Component {
     const { muted, status, volume } = player
     const playerRef = this.ref
 
+    // Elapsed Time
+    const { currentTime, length } = this.state
+    const currentTimeMinutes = Math.floor(currentTime / 60)
+    const currentTimeSeconds = Math.floor(currentTime - currentTimeMinutes * 60)
+    const timeLeft = length - currentTime
+    const timeLeftMinutes = Math.floor(timeLeft / 60)
+    const timeLeftSeconds = Math.floor(timeLeft - timeLeftMinutes * 60)
+
     return (
       <header className="position-relative-zindex">
         <Row>
           <Col xs={12} md={5}>
-            <div
-              className="text-start"
-              style={this.state.loaded ? null : { display: "none" }}
-            >
-              <p className="mb-1 text-uppercase">{player.title}</p>
-              {player.album ? (
-                <p className="mb-1 text-muted text-uppercase">
-                  <span className="small">FROM </span>
-                  {player.album}
-                </p>
-              ) : null}
-              <PlayerVolume
-                muted={muted}
-                playerRef={playerRef.current}
-                volume={volume}
-                setMuted={setMuted}
-                setVolume={setVolume}
+            <div className="text-start">
+              {/* Song Information */}
+              <div className="mb-2">
+                <p className="mb-0 text-uppercase">{player.title}</p>
+                {player.album ? (
+                  <small className="text-muted text-uppercase">
+                    {player.album}
+                  </small>
+                ) : null}
+              </div>
+              {/* Elapsed Time */}
+              <div className="row text-muted" style={{ fontSize: "10px" }}>
+                <div className="col">
+                  {currentTimeMinutes}:
+                  {currentTimeSeconds < 10
+                    ? "0" + currentTimeSeconds
+                    : currentTimeSeconds}
+                </div>
+                <div className="col text-end">
+                  -{timeLeftMinutes}:
+                  {timeLeftSeconds < 10
+                    ? "0" + timeLeftSeconds
+                    : timeLeftSeconds}
+                </div>
+              </div>
+              <ProgressBar
+                animated
+                variant="danger"
+                now={(currentTime / length) * 100}
               />
+              {/* Controls */}
               <Row>
                 <Col>
                   {status === "paused" && (
@@ -145,7 +175,12 @@ class Player extends React.Component {
                     {muted ? "UNMUTE" : "MUTE"}
                   </Button>
                 </Col>
-                <audio ref={playerRef}>
+                <audio
+                  ref={playerRef}
+                  src={player.src}
+                  preload="true"
+                  onEnded={this.onEnded}
+                >
                   <track kind="captions" />
                 </audio>
               </Row>

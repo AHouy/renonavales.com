@@ -36,6 +36,14 @@ module.exports = {
       resolve: "gatsby-source-filesystem",
       options: {
         name: "images",
+        path: "./static/",
+      },
+      __key: "images",
+    },
+    {
+      resolve: "gatsby-source-filesystem",
+      options: {
+        name: "images",
         path: "./static/assets/",
       },
       __key: "images",

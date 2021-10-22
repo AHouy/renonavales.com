@@ -4,6 +4,7 @@ const reducer = (state, action) => {
   let newState
   switch (action.type) {
     case "PLAYER_UPDATE_INFO":
+      if (!action.payload.src) action.payload.src = action.payload.file
       newState = { ...state.player, ...action.payload }
       return { ...state, player: newState }
     case "PLAYER_UPDATE_STATUS":

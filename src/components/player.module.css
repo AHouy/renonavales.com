@@ -4,6 +4,6 @@
   margin: 0 !important;
 }
 
-.playerbutton p {
-  margin-bottom: 0 !important;
+.playerbutton :global {
+  animation: textShadow 1.6s infinite;
 }
