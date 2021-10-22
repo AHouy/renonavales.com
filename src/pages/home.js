@@ -25,7 +25,7 @@ const navLinks = [
     url: "/videos/",
   },
   {
-    title: "Zine",
+    title: "Magazine",
     icon: <FaNewspaper className="nav-icon" />,
     url: "/magazine/",
   },

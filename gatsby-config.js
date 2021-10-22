@@ -4,7 +4,7 @@ require("dotenv").config({
 
 module.exports = {
   siteMetadata: {
-    title: "The Raffle",
+    title: "The Raffle - Nov 4th",
     titleTemplate: "%s | Renowned",
     description:
       "I am an ambitious, competitive and highly motivated individual who does not settle for average. I pride myself on being efficient, creative and an avid thinker outside the box.",
