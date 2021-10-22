@@ -19,7 +19,7 @@ const DATE_SHORT_MONTHS = [
 ]
 
 const NewBadge = () => (
-  <span className="small ml-2 align-top">
+  <span className="small ms-2 align-top">
     <Badge variant="success">NEW!</Badge>
   </span>
 )
