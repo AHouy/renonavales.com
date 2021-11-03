@@ -14,7 +14,11 @@ const buildPages = (edges, createPage) => {
 
   // create pages with the filtered edges
   pages.map(page => {
-    console.log(`Creating page ${JSON.stringify(page.node.frontmatter)} at ${page.node.fields.slug}`)
+    console.log(
+      `Creating page ${JSON.stringify(page.node.frontmatter)} at ${
+        page.node.fields.slug
+      }`
+    )
 
     createPage({
       path: page.node.fields.slug,
@@ -73,6 +77,25 @@ exports.onCreateNode = ({ node, actions, getNode }) => {
       name: `slug`,
       node,
       value,
+    })
+  }
+}
+
+exports.onCreateWebpackConfig = ({ stage, loaders, actions }) => {
+  if (stage === "build-html" || stage === "develop-html") {
+    actions.setWebpackConfig({
+      module: {
+        rules: [
+          {
+            test: /react-pdf/, // check /pdfjs-dist/ too
+            use: loaders.null(),
+          },
+          {
+            test: /pdfjs-dist/, // check /pdfjs-dist/ too
+            use: loaders.null(),
+          },
+        ],
+      },
     })
   }
 }

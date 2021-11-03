@@ -114,20 +114,13 @@ collections:
             name: "title"
             widget: "string"
             default: "Magazine"
-          - { label: "Body", name: "body", widget: "markdown", required: false }
           - label: "Collections"
             name: "collections"
             widget: "list"
             fields:
               - { label: "Title", name: "title", widget: "string" }
-              - label: "Body"
-                name: "body"
-                widget: "markdown"
-                required: false
-              - label: "Images"
-                name: "images"
-                widget: "list"
-                field: { label: "Image", name: "image", widget: "image" }
+              - { label: "Cover Image", name: "cover_image", widget: "image" }
+              - { label: "File", name: "file", widget: "file" }
       - name: "music"
         label: "Music"
         file: "content/music.md"
