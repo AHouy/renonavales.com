@@ -2,7 +2,6 @@
 title: Magazine
 collections:
   - title: Renowned - The Raffle
-    images:
-      - ""
-    body: ""
+    cover_image: ""
+    file: ""
 ---
