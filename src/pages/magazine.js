@@ -56,9 +56,15 @@ function Magazine({ collection }) {
     )
 
   React.useEffect(() => {
-    if (leftPress) handlePrevPage()
-    else if (rightPress) handleNextPage()
-  }, [leftPress, rightPress, handlePrevPage, handleNextPage])
+    if (leftPress)
+      setPageNumber((pageNumber) =>
+        pageNumber !== 0 ? pageNumber - 1 : 0
+      )
+    else if (rightPress)
+      setPageNumber((pageNumber) =>
+        pageNumber !== numPages ? pageNumber + 1 : numPages
+      )
+  }, [leftPress, rightPress])
 
   return (
     <>
