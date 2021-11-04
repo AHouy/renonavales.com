@@ -1,6 +1,13 @@
 {
   "library": [
     {
+      "file": "https://drive.google.com/file/d/1ETY8sw16n3R7SaIqFPGglveBSz7EYr5h/view?usp=sharing",
+      "type": "audio",
+      "title": "Reno Can't Cry",
+      "album": "Crying Tears A Mixtape For Selfish People",
+      "length": 310
+    },
+    {
       "type": "audio",
       "title": "unreleased song ",
       "album": "vault 2021",
@@ -8,18 +15,25 @@
       "length": 317
     },
     {
+      "file": "https://drive.google.com/file/d/1gjjWmyY0dc7-YZ6W2kPagB2hZZw8nxen/view?usp=sharing",
       "type": "audio",
-      "title": "Adult Diversion",
-      "length": 208,
-      "album": "Alvvays",
-      "file": "https://drive.google.com/uc?id=12kKoZyZCia9S5aH_JyxgkylEZBvFgGoy"
+      "title": "Bike Nut",
+      "album": "Vault",
+      "length": 69
     },
     {
+      "file": "https://drive.google.com/file/d/1rszquJDy0bIjdHialbuLxw8WySdECnrW/view?usp=sharing",
       "type": "audio",
-      "title": "Archie, Marry Me",
-      "length": 197,
-      "album": "Alvvays",
-      "file": "https://drive.google.com/uc?id=12YRUB8_c5ojKRxmFQb_QdkrZrqV2g7od"
+      "title": "Sheets",
+      "album": "Cold Beds",
+      "length": 122
+    },
+    {
+      "file": "https://drive.google.com/file/d/1pxsIEdU2MvszKN8FOR8nTAK53SNV1pXX/view?usp=sharing",
+      "type": "audio",
+      "title": "Back2Back",
+      "album": "Akross The Nation  ",
+      "length": 340
     }
   ]
 }
