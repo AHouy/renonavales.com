@@ -29,7 +29,7 @@ const IndexPage = ({ location }) => {
     }, 1000)
     const startTextTimer = setTimeout(() => {
       setStartText("")
-      typeSentence("PRESS START.")
+      typeSentence("PRESS START")
     }, 1500)
     return () => {
       clearTimeout(exclamationPointTimer)

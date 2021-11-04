@@ -1,5 +1,5 @@
 import * as React from "react"
-import { useStaticQuery, graphql } from "gatsby"
+import { useStaticQuery, graphql, Link } from "gatsby"
 import { Image } from "react-bootstrap"
 
 import { caret, hero } from "./hero.module.css"
@@ -28,7 +28,9 @@ const Hero = () => {
           src={"/assets/renowned-planets.png"}
           alt="Logo"
         />
-        <h1 className="glow">{title}</h1>
+        <h1 className="glow">
+          <Link to="/magazine/">{title}</Link>
+        </h1>
         <p className="mb-5">No effort, no return.</p>
       </div>
     </div>
