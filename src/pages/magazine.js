@@ -6,10 +6,41 @@ import { Document, Page } from "react-pdf/dist/esm/entry.webpack"
 import Layout from "../components/layout"
 import Seo from "../components/seo"
 
+// Hook
+function useKeyPress(targetKey) {
+  // State for keeping track of whether key is pressed
+  const [keyPressed, setKeyPressed] = React.useState < boolean > false
+  // If pressed key is our target key then set to true
+  function downHandler({ key }) {
+    if (key === targetKey) {
+      setKeyPressed(true)
+    }
+  }
+  // If released key is our target key then set to false
+  const upHandler = ({ key }) => {
+    if (key === targetKey) {
+      setKeyPressed(false)
+    }
+  }
+  // Add event listeners
+  React.useEffect(() => {
+    window.addEventListener("keydown", downHandler)
+    window.addEventListener("keyup", upHandler)
+    // Remove event listeners on cleanup
+    return () => {
+      window.removeEventListener("keydown", downHandler)
+      window.removeEventListener("keyup", upHandler)
+    }
+  }, []) // Empty array ensures that effect is only run on mount and unmount
+  return keyPressed
+}
+
 function Magazine({ collection }) {
   const [show, setShow] = React.useState(false)
   const [numPages, setNumPages] = React.useState(null)
   const [pageNumber, setPageNumber] = React.useState(1)
+  const leftPress = useKeyPress("arrowLeft")
+  const rightPress = useKeyPress("arrowRight")
 
   function onDocumentLoadSuccess({ numPages }) {
     setNumPages(numPages)
@@ -17,8 +48,17 @@ function Magazine({ collection }) {
 
   const handleClose = () => setShow(false)
   const handleShow = () => setShow(true)
-  const handlePrevPage = () => setPageNumber(pageNumber => pageNumber - 1)
-  const handleNextPage = () => setPageNumber(pageNumber => pageNumber + 1)
+  const handlePrevPage = () =>
+    setPageNumber((pageNumber) => (pageNumber !== 0 ? pageNumber - 1 : 0))
+  const handleNextPage = () =>
+    setPageNumber((pageNumber) =>
+      pageNumber !== numPages ? pageNumber + 1 : numPages
+    )
+
+  React.useEffect(() => {
+    if (leftPress) handlePrevPage()
+    else if (rightPress) handleNextPage()
+  }, [leftPress, rightPress, handlePrevPage, handleNextPage])
 
   return (
     <>
@@ -44,7 +84,7 @@ function Magazine({ collection }) {
             file={collection.file}
             onLoadSuccess={onDocumentLoadSuccess}
           >
-            <Page pageNumber={pageNumber} onMouseOver={() => {}} />
+            <Page pageNumber={pageNumber} />
             <div class="page-controls">
               <button
                 disabled={pageNumber === 1}
