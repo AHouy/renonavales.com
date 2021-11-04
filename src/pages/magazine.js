@@ -37,6 +37,9 @@ function Magazine({ collection }) {
           <Modal.Title>{collection.title}</Modal.Title>
         </Modal.Header>
         <Modal.Body className="p-0" style={{ backgroundColor: "transparent" }}>
+          <a href={collection.file} download>
+            Download
+          </a>
           <Document
             file={collection.file}
             onLoadSuccess={onDocumentLoadSuccess}
@@ -62,6 +65,9 @@ function Magazine({ collection }) {
               </button>
             </div>
           </Document>
+          <a href={collection.file} download>
+            Download
+          </a>
         </Modal.Body>
       </Modal>
     </>
