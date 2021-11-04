@@ -39,8 +39,8 @@ function Magazine({ collection }) {
   const [show, setShow] = React.useState(false)
   const [numPages, setNumPages] = React.useState(null)
   const [pageNumber, setPageNumber] = React.useState(1)
-  const leftPress = useKeyPress("arrowLeft")
-  const rightPress = useKeyPress("arrowRight")
+  const leftPress = useKeyPress("ArrowLeft")
+  const rightPress = useKeyPress("ArrowRight")
 
   function onDocumentLoadSuccess({ numPages }) {
     setNumPages(numPages)
