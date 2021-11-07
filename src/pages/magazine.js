@@ -49,29 +49,27 @@ function Magazine({ collection }) {
   const handleClose = () => setShow(false)
   const handleShow = () => setShow(true)
   const handlePrevPage = () =>
-    setPageNumber((pageNumber) => (pageNumber !== 0 ? pageNumber - 1 : 0))
+    setPageNumber(pageNumber => (pageNumber !== 0 ? pageNumber - 1 : 0))
   const handleNextPage = () =>
-    setPageNumber((pageNumber) =>
+    setPageNumber(pageNumber =>
       pageNumber !== numPages ? pageNumber + 1 : numPages
     )
 
   React.useEffect(() => {
     if (leftPress)
-      setPageNumber((pageNumber) =>
-        pageNumber !== 0 ? pageNumber - 1 : 0
-      )
+      setPageNumber(pageNumber => (pageNumber !== 0 ? pageNumber - 1 : 0))
     else if (rightPress)
-      setPageNumber((pageNumber) =>
+      setPageNumber(pageNumber =>
         pageNumber !== numPages ? pageNumber + 1 : numPages
       )
   }, [leftPress, rightPress])
 
-  return (
-    <>
+  return collection.documents.map(({ title, cover_image, file }, i) => (
+    <div key={i}>
       <section>
-        <h2>{collection.title}</h2>
+        <h2>{title}</h2>
         <img
-          src={collection.cover_image}
+          src={cover_image}
           className="img-fluid"
           onClick={handleShow}
           style={{ cursor: "pointer" }}
@@ -80,16 +78,13 @@ function Magazine({ collection }) {
 
       <Modal show={show} onHide={handleClose} fullscreen="md-down" size="lg">
         <Modal.Header closeButton>
-          <Modal.Title>{collection.title}</Modal.Title>
+          <Modal.Title>{title}</Modal.Title>
         </Modal.Header>
         <Modal.Body className="p-0" style={{ backgroundColor: "transparent" }}>
-          <a href={collection.file} download>
+          <a href={file} download>
             Download
           </a>
-          <Document
-            file={collection.file}
-            onLoadSuccess={onDocumentLoadSuccess}
-          >
+          <Document file={file} onLoadSuccess={onDocumentLoadSuccess}>
             <Page pageNumber={pageNumber} />
             <div class="page-controls">
               <button
@@ -111,13 +106,13 @@ function Magazine({ collection }) {
               </button>
             </div>
           </Document>
-          <a href={collection.file} download>
+          <a href={file} download>
             Download
           </a>
         </Modal.Body>
       </Modal>
-    </>
-  )
+    </div>
+  ))
 }
 
 const MagazinePage = ({ data }) => {
@@ -146,9 +141,11 @@ export const pageQuery = graphql`
         frontmatter {
           title
           collections {
-            title
-            cover_image
-            file
+            documents {
+              title
+              cover_image
+              file
+            }
           }
         }
       }

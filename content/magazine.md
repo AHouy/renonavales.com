@@ -1,7 +1,8 @@
 ---
 title: Magazine
 collections:
-  - title: Renowned - The Raffle
-    cover_image: /assets/0001.jpg
-    file: https://drive.google.com/file/d/1rahVoqyRS8Bg7MjhkQD2pGdY5m4n_OfC/view?usp=sharing
+  - documents:
+    - title: Renowned - The Raffle
+      cover_image: /assets/0001.jpg
+      file: "/assets/intro to 29 compressed-merged (1).pdf"
 ---
