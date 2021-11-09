@@ -37,7 +37,6 @@ function useKeyPress(targetKey) {
 }
 
 function Magazine({ collection }) {
-  const [isClient, setIsClient] = React.useState(false)
   const [numPages, setNumPages] = React.useState(null)
   const [pageNumber, setPageNumber] = React.useState(1)
   const leftPress = useKeyPress("ArrowLeft")
@@ -62,12 +61,6 @@ function Magazine({ collection }) {
         pageNumber !== numPages ? pageNumber + 1 : numPages
       )
   }, [leftPress, rightPress])
-
-  React.useEffect(() => {
-    setIsClient(true)
-  }, [])
-
-  if (isClient) return null
 
   const pageControls = (
     <div className={`my-3 ${styles.controls}`}>
@@ -107,14 +100,20 @@ function Magazine({ collection }) {
 }
 
 const MagazinePage = ({ data }) => {
+  const [isClient, setIsClient] = React.useState(false)
   const { collections, title } = data.allMarkdownRemark.nodes[0].frontmatter
+
+  React.useEffect(() => {
+    setIsClient(true)
+  }, [])
 
   return (
     <Layout title={title}>
       <Seo title={title} />
-      {collections.map((collection, i) => (
-        <Magazine key={i} collection={collection} />
-      ))}
+      {collections.map(
+        (collection, i) =>
+          isClient && <Magazine key={i} collection={collection} />
+      )}
     </Layout>
   )
 }
