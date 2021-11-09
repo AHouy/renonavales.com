@@ -1,8 +1,19 @@
 ---
 title: Magazine
 collections:
-  - documents:
-    - title: Renowned - The Raffle
-      cover_image: /assets/0001.jpg
-      file: "/assets/Renowned - The Raffle.pdf"
+  - title: Renowned - The Raffle
+    file: "/assets/Renowned - The Raffle.pdf"
+    documents:
+      - title: ""
+        file: "/assets/Renowned - The Raffle/Intro to 29.pdf"
+      - title: ""
+        file: "/assets/Renowned - The Raffle/30-51-compressed.pdf"
+      - title: ""
+        file: "/assets/Renowned - The Raffle/52-79-compressed.pdf"
+      - title: ""
+        file: "/assets/Renowned - The Raffle/80-99-compressed.pdf"
+      - title: ""
+        file: "/assets/Renowned - The Raffle/100-105 (izy edit compress).pdf"
+      - title: ""
+        file: "/assets/Renowned - The Raffle/106-end-compressed.pdf"
 ---

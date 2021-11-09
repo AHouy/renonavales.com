@@ -118,12 +118,13 @@ collections:
             name: "collections"
             widget: "list"
             fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "File", name: "file", widget: "file" }
               - label: "Documents"
                 name: "documents"
                 widget: "list"
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Cover Image", name: "cover_image", widget: "image" }
                   - { label: "File", name: "file", widget: "file" }
       - name: "music"
         label: "Music"

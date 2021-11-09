@@ -36,7 +36,7 @@ function useKeyPress(targetKey) {
   return keyPressed
 }
 
-function Magazine({ collection }) {
+function Magazine({ title, file }) {
   const [numPages, setNumPages] = React.useState(null)
   const [pageNumber, setPageNumber] = React.useState(1)
   const leftPress = useKeyPress("ArrowLeft")
@@ -84,19 +84,17 @@ function Magazine({ collection }) {
     </div>
   )
 
-  return collection.documents.map(({ title, file }, i) => (
-    <section className="position-relative mb-3" key={i}>
-      <h2>{title}</h2>
-      <a href={file} download>
-        Download
-      </a>
+  return (
+    <>
+      <h3>{title}</h3>
+
       <Document file={file} onLoadSuccess={onDocumentLoadSuccess}>
         {pageControls}
         <Page pageNumber={pageNumber} renderTextLayer={false} scale={1.5} />
         {pageControls}
       </Document>
-    </section>
-  ))
+    </>
+  )
 }
 
 const MagazinePage = ({ data }) => {
@@ -111,8 +109,17 @@ const MagazinePage = ({ data }) => {
     <Layout title={title}>
       <Seo title={title} />
       {collections.map(
-        (collection, i) =>
-          isClient && <Magazine key={i} collection={collection} />
+        ({ title, file, documents }, i) =>
+          isClient && (
+            <section className="position-relative mb-3" key={i}>
+              <h2>{title}</h2>
+              <a href={file} download>
+                Download
+              </a>
+              {documents?.length &&
+                documents.map((document, j) => <Magazine key={j} {...document} />)}
+            </section>
+          )
       )}
     </Layout>
   )
@@ -131,9 +138,10 @@ export const pageQuery = graphql`
         frontmatter {
           title
           collections {
+            title
+            file
             documents {
               title
-              cover_image
               file
             }
           }
