@@ -37,6 +37,7 @@ function useKeyPress(targetKey) {
 }
 
 function Magazine({ collection }) {
+  const [isClient, setIsClient] = React.useState(false)
   const [numPages, setNumPages] = React.useState(null)
   const [pageNumber, setPageNumber] = React.useState(1)
   const leftPress = useKeyPress("ArrowLeft")
@@ -61,6 +62,12 @@ function Magazine({ collection }) {
         pageNumber !== numPages ? pageNumber + 1 : numPages
       )
   }, [leftPress, rightPress])
+
+  React.useEffect(() => {
+    setIsClient(true)
+  }, [])
+
+  if (isClient) return null
 
   const pageControls = (
     <div className={`my-3 ${styles.controls}`}>
@@ -92,11 +99,7 @@ function Magazine({ collection }) {
       </a>
       <Document file={file} onLoadSuccess={onDocumentLoadSuccess}>
         {pageControls}
-        <Page
-          pageNumber={pageNumber}
-          renderTextLayer={false}
-          scale={1.5}
-        />
+        <Page pageNumber={pageNumber} renderTextLayer={false} scale={1.5} />
         {pageControls}
       </Document>
     </section>
