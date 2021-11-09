@@ -5,6 +5,8 @@ import { Document, Page } from "react-pdf/dist/esm/entry.webpack"
 import Layout from "../components/layout"
 import Seo from "../components/seo"
 
+import * as styles from "../components/magazine.module.css"
+
 // Hook
 function useKeyPress(targetKey) {
   // State for keeping track of whether key is pressed
@@ -35,7 +37,6 @@ function useKeyPress(targetKey) {
 }
 
 function Magazine({ collection }) {
-  const [show, setShow] = React.useState(false)
   const [numPages, setNumPages] = React.useState(null)
   const [pageNumber, setPageNumber] = React.useState(1)
   const leftPress = useKeyPress("ArrowLeft")
@@ -45,8 +46,6 @@ function Magazine({ collection }) {
     setNumPages(numPages)
   }
 
-  const handleClose = () => setShow(false)
-  const handleShow = () => setShow(true)
   const handlePrevPage = () =>
     setPageNumber(pageNumber => (pageNumber !== 0 ? pageNumber - 1 : 0))
   const handleNextPage = () =>
@@ -63,37 +62,44 @@ function Magazine({ collection }) {
       )
   }, [leftPress, rightPress])
 
-  return collection.documents.map(({ title, file }, i) => (
-    <div key={i}>
-      <section>
-        <h2>{title}</h2>
-        <a href={file} download>
-          Download
-        </a>
-        <Document file={file} onLoadSuccess={onDocumentLoadSuccess}>
-          <Page pageNumber={pageNumber} />
-          <div class="page-controls">
-            <button
-              disabled={pageNumber === 1}
-              type="button"
-              onClick={handlePrevPage}
-            >
-              ‹
-            </button>
-            <span>
-              {pageNumber} of {numPages}
-            </span>
-            <button
-              disabled={pageNumber === numPages}
-              type="button"
-              onClick={handleNextPage}
-            >
-              ›
-            </button>
-          </div>
-        </Document>
-      </section>
+  const pageControls = (
+    <div className={`my-3 ${styles.controls}`}>
+      <button
+        disabled={pageNumber === 1}
+        type="button"
+        onClick={handlePrevPage}
+      >
+        ‹
+      </button>
+      <span>
+        {pageNumber} of {numPages}
+      </span>
+      <button
+        disabled={pageNumber === numPages}
+        type="button"
+        onClick={handleNextPage}
+      >
+        ›
+      </button>
     </div>
+  )
+
+  return collection.documents.map(({ title, file }, i) => (
+    <section className="position-relative mb-3" key={i}>
+      <h2>{title}</h2>
+      <a href={file} download>
+        Download
+      </a>
+      <Document file={file} onLoadSuccess={onDocumentLoadSuccess}>
+        {pageControls}
+        <Page
+          pageNumber={pageNumber}
+          renderTextLayer={false}
+          scale={1.5}
+        />
+        {pageControls}
+      </Document>
+    </section>
   ))
 }
 
