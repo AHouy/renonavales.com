@@ -1,0 +1,56 @@
+:global .react-pdf__Page__canvas {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 100%;
+  height: auto !important;
+}
+
+.controls {
+  background: #303030;
+  opacity: 1;
+  transition: opacity ease-in-out 0.2s;
+  box-shadow: 0 30px 40px 0 rgba(16, 36, 94, 0.2);
+  border-radius: 4px;
+  width: 75%;
+  margin: 0 auto;
+}
+.controls span {
+  font: inherit;
+  font-size: 0.8em;
+  padding: 0 0.5em;
+}
+.controls button {
+  width: 44px;
+  height: 44px;
+  background: #303030;
+  border: 0;
+  font: inherit;
+  font-size: 0.8em;
+  border-radius: 4px;
+}
+.controls button:enabled:hover {
+  cursor: pointer;
+}
+.controls button:enabled:hover,
+.controls button:enabled:focus {
+  background-color: #222222;
+}
+.controls button:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.controls button:last-child {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+@media (min-width: 1024px) {
+  .controls {
+    opacity: 0;
+    width: 25%;
+  }
+
+  :global .react-pdf__Document:hover :local .controls {
+    opacity: 1;
+  }
+}
