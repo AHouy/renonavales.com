@@ -1,6 +1,5 @@
 import * as React from "react"
 import { graphql } from "gatsby"
-import { Modal } from "react-bootstrap"
 import { Document, Page } from "react-pdf/dist/esm/entry.webpack"
 
 import Layout from "../components/layout"
@@ -64,53 +63,36 @@ function Magazine({ collection }) {
       )
   }, [leftPress, rightPress])
 
-  return collection.documents.map(({ title, cover_image, file }, i) => (
+  return collection.documents.map(({ title, file }, i) => (
     <div key={i}>
       <section>
         <h2>{title}</h2>
-        <img
-          src={cover_image}
-          className="img-fluid"
-          onClick={handleShow}
-          style={{ cursor: "pointer" }}
-        />
+        <a href={file} download>
+          Download
+        </a>
+        <Document file={file} onLoadSuccess={onDocumentLoadSuccess}>
+          <Page pageNumber={pageNumber} />
+          <div class="page-controls">
+            <button
+              disabled={pageNumber === 1}
+              type="button"
+              onClick={handlePrevPage}
+            >
+              ‹
+            </button>
+            <span>
+              {pageNumber} of {numPages}
+            </span>
+            <button
+              disabled={pageNumber === numPages}
+              type="button"
+              onClick={handleNextPage}
+            >
+              ›
+            </button>
+          </div>
+        </Document>
       </section>
-
-      <Modal show={show} onHide={handleClose} fullscreen="md-down" size="lg">
-        <Modal.Header closeButton>
-          <Modal.Title>{title}</Modal.Title>
-        </Modal.Header>
-        <Modal.Body className="p-0" style={{ backgroundColor: "transparent" }}>
-          <a href={file} download>
-            Download
-          </a>
-          <Document file={file} onLoadSuccess={onDocumentLoadSuccess}>
-            <Page pageNumber={pageNumber} />
-            <div class="page-controls">
-              <button
-                disabled={pageNumber === 1}
-                type="button"
-                onClick={handlePrevPage}
-              >
-                ‹
-              </button>
-              <span>
-                {pageNumber} of {numPages}
-              </span>
-              <button
-                disabled={pageNumber === numPages}
-                type="button"
-                onClick={handleNextPage}
-              >
-                ›
-              </button>
-            </div>
-          </Document>
-          <a href={file} download>
-            Download
-          </a>
-        </Modal.Body>
-      </Modal>
     </div>
   ))
 }
