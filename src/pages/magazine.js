@@ -111,16 +111,21 @@ const MagazineDocument = ({ title, file, documents }) => {
         Download
       </a>
       {documents?.length &&
-        documents.map((document, i) => (
-          <Magazine
-            key={i}
-            i={i}
-            {...document}
-            numPages={numPages[i]}
-            setNumPages={childrenSetNumPages}
-            offset={i != 0 ? numPages[i - 1] : 0}
-          />
-        ))}
+        documents.map((document, i) => {
+          let offset = 0
+          for (let j = 0; j < i; j++) offset += numPages[j]
+
+          return (
+            <Magazine
+              key={i}
+              i={i}
+              {...document}
+              numPages={numPages[i]}
+              setNumPages={childrenSetNumPages}
+              offset={offset}
+            />
+          )
+        })}
     </section>
   )
 }
