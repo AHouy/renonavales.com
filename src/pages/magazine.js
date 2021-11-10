@@ -98,7 +98,7 @@ function Magazine({ i, title, file, numPages, setNumPages, offset }) {
 
 const MagazineDocument = ({ title, file, documents }) => {
   const [numPages, setNumPages] = React.useState(
-    collections.reduce((a, x, i) => ({ ...a, [i]: 0 }), {})
+    documents.reduce((a, x, i) => ({ ...a, [i]: 0 }), {})
   )
 
   const childrenSetNumPages = (i, numPages) =>
