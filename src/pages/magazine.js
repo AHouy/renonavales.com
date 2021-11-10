@@ -36,28 +36,27 @@ function useKeyPress(targetKey) {
   return keyPressed
 }
 
-function Magazine({ title, file }) {
-  const [numPages, setNumPages] = React.useState(null)
+function Magazine({ i, title, file, numPages, setNumPages, offset }) {
   const [pageNumber, setPageNumber] = React.useState(1)
   const leftPress = useKeyPress("ArrowLeft")
   const rightPress = useKeyPress("ArrowRight")
 
   function onDocumentLoadSuccess({ numPages }) {
-    setNumPages(numPages)
+    setNumPages(i, numPages)
   }
 
   const handlePrevPage = () =>
-    setPageNumber(pageNumber => (pageNumber !== 0 ? pageNumber - 1 : 0))
+    setPageNumber((pageNumber) => (pageNumber !== 0 ? pageNumber - 1 : 0))
   const handleNextPage = () =>
-    setPageNumber(pageNumber =>
+    setPageNumber((pageNumber) =>
       pageNumber !== numPages ? pageNumber + 1 : numPages
     )
 
   React.useEffect(() => {
     if (leftPress)
-      setPageNumber(pageNumber => (pageNumber !== 0 ? pageNumber - 1 : 0))
+      setPageNumber((pageNumber) => (pageNumber !== 0 ? pageNumber - 1 : 0))
     else if (rightPress)
-      setPageNumber(pageNumber =>
+      setPageNumber((pageNumber) =>
         pageNumber !== numPages ? pageNumber + 1 : numPages
       )
   }, [leftPress, rightPress])
@@ -72,7 +71,7 @@ function Magazine({ title, file }) {
         ‹
       </button>
       <span>
-        {pageNumber} of {numPages}
+        {pageNumber + offset} of {numPages + offset}
       </span>
       <button
         disabled={pageNumber === numPages}
@@ -97,6 +96,35 @@ function Magazine({ title, file }) {
   )
 }
 
+const MagazineDocument = ({ title, file, documents }) => {
+  const [numPages, setNumPages] = React.useState(
+    collections.reduce((a, x, i) => ({ ...a, [i]: 0 }), {})
+  )
+
+  const childrenSetNumPages = (numPages, i) =>
+    setNumPages((oldNumPages) => ({ ...oldNumPages, [i]: numPages }))
+
+  return (
+    <section className="position-relative mb-3">
+      <h2>{title}</h2>
+      <a href={file} download>
+        Download
+      </a>
+      {documents?.length &&
+        documents.map((document, i) => (
+          <Magazine
+            key={i}
+            i={i}
+            {...document}
+            numPages={numPages[i]}
+            setNumPages={childrenSetNumPages}
+            offset={i != 0 ? numPages[i - 1] : 0}
+          />
+        ))}
+    </section>
+  )
+}
+
 const MagazinePage = ({ data }) => {
   const [isClient, setIsClient] = React.useState(false)
   const { collections, title } = data.allMarkdownRemark.nodes[0].frontmatter
@@ -109,17 +137,8 @@ const MagazinePage = ({ data }) => {
     <Layout title={title}>
       <Seo title={title} />
       {collections.map(
-        ({ title, file, documents }, i) =>
-          isClient && (
-            <section className="position-relative mb-3" key={i}>
-              <h2>{title}</h2>
-              <a href={file} download>
-                Download
-              </a>
-              {documents?.length &&
-                documents.map((document, j) => <Magazine key={j} {...document} />)}
-            </section>
-          )
+        (collection, i) =>
+          isClient && <MagazineDocument key={i} {...collection} />
       )}
     </Layout>
   )
