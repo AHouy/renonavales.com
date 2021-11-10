@@ -101,7 +101,7 @@ const MagazineDocument = ({ title, file, documents }) => {
     collections.reduce((a, x, i) => ({ ...a, [i]: 0 }), {})
   )
 
-  const childrenSetNumPages = (numPages, i) =>
+  const childrenSetNumPages = (i, numPages) =>
     setNumPages((oldNumPages) => ({ ...oldNumPages, [i]: numPages }))
 
   return (
