@@ -7,7 +7,7 @@ import Seo from "../components/seo"
 import Hero from "../components/hero"
 import Content, { HTMLContent } from "../components/content"
 
-export const AboutPageTemplate = ({ title, content, contentComponent }) => {
+const AboutPageTemplate = ({ title, content, contentComponent }) => {
   const PageContent = contentComponent || Content
 
   return (
