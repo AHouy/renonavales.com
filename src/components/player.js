@@ -17,39 +17,43 @@ class Player extends React.Component {
   constructor(props) {
     super(props)
     this.ref = React.createRef()
+    this.songIndex = 0
 
-    this.onEnded = this.onEnded.bind(this)
+    this.getSong = this.getSong.bind(this)
+    this.getPrevSong = this.getPrevSong.bind(this)
+    this.getNextSong = this.getNextSong.bind(this)
   }
 
-  getRandomSong() {
-    const { library } = songData
-    // Keep track of old song
-    const { file: oldFile } = this.props.player
-
-    let song
-    // 3 tries to get a random song
-    for (let i = 0; i < 3; i++) {
-      song = library[Math.floor(Math.random() * library.length)]
-      // No need to continue looking
-      if (song.file !== oldFile) break
-    }
-
-    // Update song
+  getSong(song) {
+    if (!song) song = songData.library[this.songIndex]
     this.props.setPlayerInfo(song)
     return song
   }
 
+  getPrevSong() {
+    this.songIndex = this.songIndex ? this.songIndex - 1 : 0
+    return this.getSong(songData.library[this.songIndex])
+  }
+
+  getNextSong() {
+    this.songIndex =
+      this.songIndex + 1 === songData.library.length
+        ? this.songIndex
+        : this.songIndex + 1
+    return this.getSong(songData.library[this.songIndex])
+  }
+
   onEnded(e) {
     const ref = e.target
-    const data = this.getRandomSong()
+    const data = this.getNextSong()
     ref.src = data.src
     ref.play()
   }
-  
+
   componentDidMount() {
     const ref = this.ref.current
 
-    this.getRandomSong()
+    this.getSong()
     this.interval = setInterval(() => {
       this.setState({
         currentTime: ref?.currentTime || 0,
@@ -81,6 +85,14 @@ class Player extends React.Component {
         })
     } else if (status === "paused" && prevProps.status !== "paused") {
       playerRef.pause()
+    } else if (status === "playing" && prevProps.player.src !== player.src) {
+      playerRef.src = player.src
+      setPlayerStatus({ status: "loading" })
+      let playPromise = playerRef.play()
+      if (playPromise !== undefined)
+        playPromise.then(_ => {
+          setPlayerStatus({ status: "playing" })
+        })
     }
   }
 
@@ -134,6 +146,14 @@ class Player extends React.Component {
               {/* Controls */}
               <Row>
                 <Col>
+                  <Button
+                    variant="link"
+                    className={`${playerbutton} my-1 me-3`}
+                    disabled={this.songIndex === 0}
+                    onClick={this.getPrevSong}
+                  >
+                    PREV
+                  </Button>
                   {status === "paused" && (
                     <Button
                       variant="link"
@@ -161,8 +181,16 @@ class Player extends React.Component {
                       PAUSE
                     </Button>
                   )}
+                  <Button
+                    variant="link"
+                    className={`${playerbutton} my-1 ms-3`}
+                    disabled={this.songIndex === songData.library.length - 1}
+                    onClick={this.getNextSong}
+                  >
+                    NEXT
+                  </Button>
                 </Col>
-                <Col className="text-end">
+                <Col xs="auto" className="text-end">
                   <Button
                     variant="link"
                     className={`${playerbutton} my-1`}
