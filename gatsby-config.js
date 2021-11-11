@@ -81,5 +81,11 @@ module.exports = {
     },
     "gatsby-plugin-netlify-cms",
     "gatsby-plugin-sass",
+    {
+      resolve: `gatsby-plugin-google-gtag`,
+      options: {
+        trackingIds: ["UA-212457930-1"],
+      },
+    },
   ],
 }
