@@ -7,7 +7,7 @@ import Seo from "../components/seo"
 import YouTubeVideo from "../components/youtube-video"
 import VideosNav from "../components/videos-nav"
 
-export const VideosPageTemplate = ({
+const VideosPageTemplate = ({
   categories,
   location,
   pageContext,

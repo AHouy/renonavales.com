@@ -7,7 +7,7 @@ import Seo from "../components/seo"
 import MusicCarousel from "../components/music-carousel"
 import Content, { HTMLContent } from "../components/content"
 
-export const MusicPageTemplate = ({
+const MusicPageTemplate = ({
   content,
   contentComponent,
   pageContext,

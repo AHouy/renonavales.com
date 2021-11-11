@@ -31,7 +31,7 @@ function Magazine({ i, title, file, numPages, setNumPages, offset }) {
       setPageNumber((pageNumber) =>
         pageNumber !== numPages ? pageNumber + 1 : numPages
       )
-  }, [leftPress, rightPress])
+  }, [leftPress, rightPress, numPages])
 
   const pageControls = (
     <div className={`my-3 ${styles.controls}`}>
