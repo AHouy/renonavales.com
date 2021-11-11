@@ -33,7 +33,7 @@ function Magazine({ i, title, file, numPages, setNumPages, offset }) {
   }
 
   const handlePrevPage = () =>
-    setPageNumber(pageNumber => (pageNumber !== 0 ? pageNumber - 1 : 0))
+    setPageNumber(pageNumber => (pageNumber !== 1 ? pageNumber - 1 : 1))
   const handleNextPage = () =>
     setPageNumber(pageNumber =>
       pageNumber !== numPages ? pageNumber + 1 : numPages
