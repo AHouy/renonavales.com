@@ -177,7 +177,7 @@ a {
 #___loader {
   display: flex;
   flex-direction: row;
-  background-image: url("../images/background.gif");
+  /* background-image: url("../images/background.gif"); */
   transform: translate3d(0, 0, 0);
 }
 
@@ -450,8 +450,9 @@ a {
   #___gatsby {
     animation-name: none;
   }
-  #___loader,
-  #___gatsby {
+  /* #___loader,
+  #___gatsby, */
+  #container {
     background-image: url("../images/background.png");
   }
 }
