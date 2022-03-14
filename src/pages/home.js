@@ -1,17 +1,18 @@
-import * as React from "react"
-import { Link } from "gatsby"
-import { Col, Row } from "react-bootstrap"
+import * as React from "react";
+import { Link } from "gatsby";
+import { Col, Row } from "react-bootstrap";
 import {
   FaMusic,
   FaNewspaper,
   FaPenFancy,
+  FaShoppingCart,
   FaUserTie,
   FaVideo,
-} from "react-icons/fa"
+} from "react-icons/fa";
 
-import Layout from "../components/layout"
-import Seo from "../components/seo"
-import Hero from "../components/hero"
+import Layout from "../components/layout";
+import Seo from "../components/seo";
+import Hero from "../components/hero";
 
 const navLinks = [
   {
@@ -39,7 +40,12 @@ const navLinks = [
     icon: <FaUserTie className="nav-icon" />,
     url: "/about/",
   },
-]
+  {
+    title: "Shop",
+    icon: <FaShoppingCart className="nav-icon" />,
+    url: "https://square.link/u/vkGnn1IR",
+  },
+];
 
 const Home = ({ location }) => {
   return (
@@ -53,18 +59,31 @@ const Home = ({ location }) => {
           as="nav"
         >
           {navLinks.map((navLink, i) => (
-            <Col key={i} xs={i === 4 ? 12 : 6} md={i < 3 ? 4 : 6} className="mb-3">
-              <Link to={navLink.url} className="hvr-bob">
-                {navLink.icon}
-                <br />
-                <span className="nav-a">{navLink.title}</span>
-              </Link>
+            <Col
+              key={i}
+              xs="6"
+              md="4"
+              className="mb-3"
+            >
+              {navLink.url.includes("https") ? (
+                <a href={navLink.url} className="hvr-bob" target="_blank">
+                  {navLink.icon}
+                  <br />
+                  <span className="nav-a">{navLink.title}</span>
+                </a>
+              ) : (
+                <Link to={navLink.url} className="hvr-bob">
+                  {navLink.icon}
+                  <br />
+                  <span className="nav-a">{navLink.title}</span>
+                </Link>
+              )}
             </Col>
           ))}
         </Row>
       </Layout>
     </>
-  )
-}
+  );
+};
 
-export default Home
+export default Home;
