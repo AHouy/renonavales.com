@@ -126,9 +126,11 @@ const MagazineDocument = ({ title, file, documents }) => {
       <a href={file} download>
         Download
       </a>
-      <a href={buy} className="ml-3" target="_blank">
-        Buy
-      </a>
+      {buy ? (
+        <a href={buy} className="ml-3" target="_blank">
+          Buy
+        </a>
+      ) : null}
       {documents?.length &&
         documents.map((document, i) => {
           let offset = 0
