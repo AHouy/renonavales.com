@@ -70,7 +70,31 @@ function Magazine({ i, title, file, numPages, setNumPages, offset }) {
     }
   }
 
-  /* Render */
+  return (
+    <div ref={containerRef}>
+      <h3>{title}</h3>
+
+      <div
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+      >
+        <Document file={file} onLoadSuccess={onDocumentLoadSuccess}>
+          <Page pageNumber={pageNumber} renderTextLayer={false} scale={1.5} />
+        </Document>
+      </div>
+    </div>
+  )
+}
+
+const MagazineDocument = ({ title, file, documents }) => {
+  const [numPages, setNumPages] = React.useState(
+    documents.reduce((a, x, i) => ({ ...a, [i]: 0 }), {})
+  )
+
+  const childrenSetNumPages = (i, numPages) =>
+    setNumPages(oldNumPages => ({ ...oldNumPages, [i]: numPages }))
+
   const pageControls = (
     <div className={`my-3 ${styles.controls}`}>
       <button
@@ -92,33 +116,6 @@ function Magazine({ i, title, file, numPages, setNumPages, offset }) {
       </button>
     </div>
   )
-
-  return (
-    <div ref={containerRef}>
-      <h3>{title}</h3>
-
-      <div
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-      >
-        <Document file={file} onLoadSuccess={onDocumentLoadSuccess}>
-          {pageControls}
-          <Page pageNumber={pageNumber} renderTextLayer={false} scale={1.5} />
-          {pageControls}
-        </Document>
-      </div>
-    </div>
-  )
-}
-
-const MagazineDocument = ({ title, file, documents }) => {
-  const [numPages, setNumPages] = React.useState(
-    documents.reduce((a, x, i) => ({ ...a, [i]: 0 }), {})
-  )
-
-  const childrenSetNumPages = (i, numPages) =>
-    setNumPages(oldNumPages => ({ ...oldNumPages, [i]: numPages }))
 
   return (
     <section className="position-relative mb-3">
