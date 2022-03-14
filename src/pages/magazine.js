@@ -127,7 +127,7 @@ const MagazineDocument = ({ title, file, buy, documents }) => {
         Download
       </a>
       {buy ? (
-        <a href={buy} className="ml-3" target="_blank">
+        <a href={buy} className="ms-3" target="_blank">
           Buy
         </a>
       ) : null}
