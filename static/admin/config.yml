@@ -120,6 +120,7 @@ collections:
             fields:
               - { label: "Title", name: "title", widget: "string" }
               - { label: "File", name: "file", widget: "file" }
+              - { label: "Buy", name: "buy", widget: "string", required: false }
               - label: "Documents"
                 name: "documents"
                 widget: "list"
