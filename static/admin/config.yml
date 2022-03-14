@@ -8,7 +8,7 @@ local_backend: true
 publish_mode: editorial_workflow
 media_folder: static/assets
 public_folder: /assets
-site_url: https://renonavales.com
+site_url: https://itsrenowned.com
 # logo_url: https://your-site.com/images/logo.svg
 
 collections:
