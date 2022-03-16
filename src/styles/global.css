@@ -90,7 +90,7 @@ a {
 }
 
 .nav-icon {
-  color: purple;
+  color: var(--bs-pink);
   font-size: 30px;
   margin-bottom: 10px;
 }
