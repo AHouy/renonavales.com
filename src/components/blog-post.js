@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Badge, Col, Row } from "react-bootstrap"
+import { Badge, Col, Row, Carousel } from "react-bootstrap"
 
 import { year } from "./blog-post.module.css"
 
@@ -24,6 +24,18 @@ const NewBadge = () => (
   </span>
 )
 
+const CarouselWidget = ({ title, images }) => {
+  return (
+    <Carousel interval={null}>
+      {images.map(({ image }, i) => (
+        <Carousel.Item key={i}>
+          <img className="d-block w-100" src={image} alt={title} />
+        </Carousel.Item>
+      ))}
+    </Carousel>
+  )
+}
+
 const BlogPost = ({ frontmatter, html }) => {
   const date = new Date(frontmatter.date),
     today = new Date(),
@@ -46,6 +58,13 @@ const BlogPost = ({ frontmatter, html }) => {
           {date.getTime() > lastWeek ? <NewBadge /> : null}
         </h2>
         <div className="border-bottom w-25 mb-3"></div>
+        {frontmatter.carousels.map((carousel, i) => (
+          <div className="mb-3">
+            <h4>{carousel.title}</h4>
+            <p>{carousel.description}</p>
+            <CarouselWidget key={i} {...carousel} />
+          </div>
+        ))}
         <section className="small" dangerouslySetInnerHTML={{ __html: html }} />
       </Col>
     </Row>

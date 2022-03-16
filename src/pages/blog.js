@@ -32,6 +32,13 @@ export const pageQuery = graphql`
         frontmatter {
           title
           date
+          carousels {
+            title
+            description
+            images {
+              image
+            }
+          }
         }
       }
     }
