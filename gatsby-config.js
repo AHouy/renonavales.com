@@ -79,7 +79,16 @@ module.exports = {
         windowKey: "__PRELOADED_STATE__",
       },
     },
-    "gatsby-plugin-netlify-cms",
+    {
+      resolve: `gatsby-plugin-netlify-cms`,
+      options: {
+        /**
+         * One convention is to place your Netlify CMS customization code in a
+         * `src/cms` directory.
+         */
+        modulePath: `${__dirname}/src/cms/cms.js`,
+      },
+    },
     "gatsby-plugin-sass",
     {
       resolve: `gatsby-plugin-google-gtag`,
