@@ -127,7 +127,7 @@ const MagazineDocument = ({ title, file, buy, documents }) => {
         Download
       </a>
       {buy ? (
-        <a href={buy} className="ms-3" target="_blank">
+        <a href={buy} className="ms-3" target="_blank" rel="noreferrer">
           Buy
         </a>
       ) : null}
@@ -162,7 +162,9 @@ const MagazinePage = ({ data }) => {
   return (
     <Layout title={title}>
       <Seo title={title} />
-      <p className="text-muted small">You can use arrow keys or swipe to switch pages.</p>
+      <p className="text-muted small">
+        You can use arrow keys or swipe to switch pages.
+      </p>
       {collections.map(
         (collection, i) =>
           isClient && <MagazineDocument key={i} {...collection} />

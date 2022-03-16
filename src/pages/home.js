@@ -1,6 +1,6 @@
-import * as React from "react";
-import { Link } from "gatsby";
-import { Col, Row } from "react-bootstrap";
+import * as React from "react"
+import { Link } from "gatsby"
+import { Col, Row } from "react-bootstrap"
 import {
   FaMusic,
   FaNewspaper,
@@ -8,11 +8,11 @@ import {
   FaShoppingCart,
   FaUserTie,
   FaVideo,
-} from "react-icons/fa";
+} from "react-icons/fa"
 
-import Layout from "../components/layout";
-import Seo from "../components/seo";
-import Hero from "../components/hero";
+import Layout from "../components/layout"
+import Seo from "../components/seo"
+import Hero from "../components/hero"
 
 const navLinks = [
   {
@@ -45,7 +45,7 @@ const navLinks = [
     icon: <FaShoppingCart className="nav-icon" />,
     url: "https://square.link/u/vkGnn1IR",
   },
-];
+]
 
 const Home = ({ location }) => {
   return (
@@ -59,14 +59,14 @@ const Home = ({ location }) => {
           as="nav"
         >
           {navLinks.map((navLink, i) => (
-            <Col
-              key={i}
-              xs="6"
-              md="4"
-              className="mb-3"
-            >
+            <Col key={i} xs="6" md="4" className="mb-3">
               {navLink.url.includes("https") ? (
-                <a href={navLink.url} className="hvr-bob" target="_blank">
+                <a
+                  href={navLink.url}
+                  className="hvr-bob"
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   {navLink.icon}
                   <br />
                   <span className="nav-a">{navLink.title}</span>
@@ -83,7 +83,7 @@ const Home = ({ location }) => {
         </Row>
       </Layout>
     </>
-  );
-};
+  )
+}
 
-export default Home;
+export default Home
