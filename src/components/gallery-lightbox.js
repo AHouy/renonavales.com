@@ -20,6 +20,7 @@ const ModalWidget = ({ images, show, onHide }) => {
       onHide={onHide}
       size="lg"
       centered
+      dialogClassName="gallery"
     >
       <CarouselWidget images={images} />
     </Modal>
