@@ -44,7 +44,7 @@ const GalleryLightbox = ({ frontmatter }) => {
         onHide={() => setModalShow(false)}
         images={carousel.images}
       />
-      {carousel.images.map({ image }, (i) => (
+      {carousel.images.map(({ image }, i) => (
         <img
           className="d-block w-100"
           src={image}
