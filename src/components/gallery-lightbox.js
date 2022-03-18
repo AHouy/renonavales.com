@@ -55,3 +55,5 @@ const GalleryLightbox = ({ frontmatter }) => {
     </div>
   ));
 };
+
+export default GalleryLightbox;
