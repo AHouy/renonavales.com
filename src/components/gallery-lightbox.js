@@ -13,10 +13,6 @@ const CarouselWidget = ({ title, images }) => {
   );
 };
 
-const ModalDialog = ({ children }) => {
-  return children;
-};
-
 const ModalWidget = ({ images, show, onHide }) => {
   return (
     <Modal
@@ -24,7 +20,6 @@ const ModalWidget = ({ images, show, onHide }) => {
       onHide={onHide}
       size="lg"
       centered
-      dialogAs={ModalDialog}
     >
       <CarouselWidget images={images} />
     </Modal>
