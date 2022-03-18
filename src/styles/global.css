@@ -456,3 +456,12 @@ a {
     background-image: url("../images/background.png");
   }
 }
+
+.carousel-item {
+  max-height: 100vh;
+}
+
+.carousel-item img {
+  max-height: 100vh;
+  margin: 0 auto;
+}

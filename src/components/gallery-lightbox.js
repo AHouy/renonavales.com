@@ -6,7 +6,7 @@ const CarouselWidget = ({ title, images }) => {
     <Carousel interval={null}>
       {images.map(({ image }, i) => (
         <Carousel.Item key={i}>
-          <img className="d-block w-100" src={image} alt={title} />
+          <img className="d-block" src={image} alt={title} />
         </Carousel.Item>
       ))}
     </Carousel>
