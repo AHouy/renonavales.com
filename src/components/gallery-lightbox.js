@@ -44,15 +44,12 @@ const ModalWidget = ({ images, show, onHide, selectedIndex }) => {
   )
 }
 
-const GalleryLightbox = ({ frontmatter }) => {
+const GalleryLightbox = ({ carousel }) => {
   const [modalShow, setModalShow] = React.useState(false)
   const [selectedIndex, setSelectedIndex] = React.useState(0)
-  const carousels = frontmatter.carousels
 
-  return carousels.map((carousel, i) => (
-    <div key={i} className="mb-3">
-      <h4>{carousel.title}</h4>
-      <p>{carousel.description}</p>
+  return (
+    <>
       <ModalWidget
         show={modalShow}
         onHide={() => setModalShow(false)}
@@ -75,8 +72,20 @@ const GalleryLightbox = ({ frontmatter }) => {
           </div>
         ))}
       </Masonry>
+    </>
+  )
+}
+
+const GalleryCollection = ({ frontmatter }) => {
+  const carousels = frontmatter.carousels
+
+  return carousels.map((carousel, i) => (
+    <div key={i} className="mb-3">
+      <h4>{carousel.title}</h4>
+      <p>{carousel.description}</p>
+      <GalleryLightbox carousel={carousel} />
     </div>
   ))
 }
 
-export default GalleryLightbox
+export default GalleryCollection
