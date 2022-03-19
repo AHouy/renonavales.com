@@ -456,3 +456,22 @@ a {
     background-image: url("../images/background.png");
   }
 }
+
+.gallery {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.gallery .modal-content {
+  border: none;
+  background-color: inherit;
+}
+
+.gallery .carousel-item {
+  max-height: 100vh;
+}
+
+.gallery .carousel-item img {
+  max-height: 100vh;
+  margin: 0 auto;
+}
