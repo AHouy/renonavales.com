@@ -4,7 +4,8 @@ import { Col, Row } from "react-bootstrap"
 import {
   FaMusic,
   FaNewspaper,
-  FaPenFancy,
+  // FaPenFancy,
+  FaPhotoVideo,
   FaShoppingCart,
   FaUserTie,
   FaVideo,
@@ -31,10 +32,15 @@ const navLinks = [
     url: "/magazine/",
   },
   {
-    title: "Blog",
-    icon: <FaPenFancy className="nav-icon" />,
-    url: "/blog/",
+    title: "Gallery",
+    icon: <FaPhotoVideo className="nav-icon" />,
+    url: "/gallery/",
   },
+  // {
+  //   title: "Blog",
+  //   icon: <FaPenFancy className="nav-icon" />,
+  //   url: "/blog/",
+  // },
   {
     title: "About",
     icon: <FaUserTie className="nav-icon" />,

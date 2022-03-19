@@ -475,3 +475,14 @@ a {
   max-height: 100vh;
   margin: 0 auto;
 }
+
+@media screen and (orientation:portrait) {
+  .gallery .carousel-item img {
+    max-width: 100%;
+  }
+}
+@media screen and (orientation:landscape) {
+  .gallery .carousel-item img {
+    max-height: 100vh;
+  }
+}
