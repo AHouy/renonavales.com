@@ -50,6 +50,7 @@ export default async (request, context) => {
 
   if (acceptRangeContentTypes.includes(contentType)) {
     response.headers.set("Accept-Ranges", "bytes")
+    response.headers.set("Content-Encoding", "identity")
   }
 
   return response
