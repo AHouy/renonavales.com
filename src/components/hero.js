@@ -4,6 +4,7 @@ import { Image } from "react-bootstrap"
 
 import { caret, hero } from "./hero.module.css"
 
+// https://www.digitalocean.com/community/tutorials/react-countdown-timer-react-hooks
 const calculateTimeLeft = () => {
   let year = new Date().getFullYear()
   let difference = +new Date(`12/05/${year}`) - +new Date()

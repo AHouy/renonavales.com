@@ -1,13 +1,15 @@
-import * as React from "react";
+import * as React from "react"
 
-import Socials from "./socials";
+import Socials from "./socials"
 
 const Footer = () => {
+  let year = new Date().getFullYear()
+
   return (
     <footer className="footer text-center mt-3">
       <Socials />
       <p className="small text-muted">
-        <span className="border-bottom p-1">© 2021 Renowned</span>
+        <span className="border-bottom p-1">© {year} Renowned</span>
         <br />
         <a
           href="https://www.instagram.com/steeze_nasty/"
@@ -19,7 +21,7 @@ const Footer = () => {
         </a>
       </p>
     </footer>
-  );
-};
+  )
+}
 
-export default Footer;
+export default Footer
