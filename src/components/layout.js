@@ -12,7 +12,7 @@ const Layout = ({ children, location, title }) => {
   }
 
   return (
-    <div className="d-flex flex-column" style={{ flexGrow: 1 }}>
+    <>
       {displayBack ? (
         <nav className="mb-3">
           <Link to="/home/" className="position-relative-zindex nav-a">
@@ -20,10 +20,8 @@ const Layout = ({ children, location, title }) => {
           </Link>
         </nav>
       ) : null}
-      <section id="content" className="my-auto">
-        <h1 className="position-relative-zindex">{title}</h1>
-        {children}
-      </section>
+      <h1 className="position-relative-zindex">{title}</h1>
+      {children}
       {displayBack ? (
         <nav className="mt-3">
           <Link to="/home/" className="position-relative-zindex nav-a">
@@ -31,7 +29,7 @@ const Layout = ({ children, location, title }) => {
           </Link>
         </nav>
       ) : null}
-    </div>
+    </>
   )
 }
 
