@@ -9,7 +9,9 @@ publish_mode: editorial_workflow
 media_folder: static/assets
 public_folder: /assets
 site_url: https://itsrenowned.com
-# logo_url: https://your-site.com/images/logo.svg
+logo_url: /assets/renowned-planets.png
+editor:
+  preview: false
 
 collections:
   - name: "blog" # Used in routes, e.g., /admin/collections/blog
