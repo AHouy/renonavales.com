@@ -111,48 +111,47 @@ import Seo from "../components/seo"
 //   )
 // }
 
-// const MagazineDocument = ({ title, file, buy, documents }) => {
-//   return (
-//     <section className="position-relative mb-3">
-//       <h2>{title}</h2>
-//       <a href={file} download>
-//         Download
-//       </a>
-//       {buy ? (
-//         <a href={buy} className="ms-3" target="_blank" rel="noreferrer">
-//           Buy
-//         </a>
-//       ) : null}
-//       <Magazine title={title} file={file} />
-//     </section>
-//   )
-// }
+const MagazineDocument = ({ title, file, buy }) => {
+  return (
+    <>
+      <h2 className="mt-3">{title}</h2>
+      <div className="row mb-1">
+        <div className="col">
+          <a href={file} download>
+            Download
+          </a>
+        </div>
+        <div className="col">
+          {buy ? (
+            <a href={buy} target="_blank" rel="noreferrer">
+              Buy
+            </a>
+          ) : null}
+        </div>
+      </div>
+
+      <iframe
+        title={title}
+        src={file}
+        width="100%"
+        style={{ minHeight: "50vh" }}
+        // height="100%"
+        allow="autoplay,fullscreen"
+        className="flex-fill mb-3"
+      />
+    </>
+  )
+}
 
 const MagazinePage = ({ data }) => {
-  const [isClient, setIsClient] = React.useState(false)
   const { collections, title } = data.allMarkdownRemark.nodes[0].frontmatter
-
-  React.useEffect(() => {
-    setIsClient(true)
-  }, [])
 
   return (
     <Layout title={title}>
       <Seo title={title} />
-      {collections.map(
-        (collection, i) =>
-          isClient && (
-            <iframe
-              key={collection.title}
-              title={collection.title}
-              src={collection.file}
-              width="100%"
-              height="100%"
-              allow="autoplay,fullscreen"
-              className="flex-fill"
-            />
-          )
-      )}
+      {collections.map((collection, i) => (
+        <MagazineDocument key={collection.title} {...collection} />
+      ))}
     </Layout>
   )
 }
