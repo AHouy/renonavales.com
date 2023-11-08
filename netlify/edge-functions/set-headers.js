@@ -9,6 +9,7 @@ export default async (request, context) => {
   if (!contentType || contentType.startsWith("text/html")) {
     return response
   }
+  console.log(response.headers)
 
   // This is a list of headers that only need to be sent on
   // HTML/document responses. It's a waste of bytes to send
