@@ -1,4 +1,3 @@
-[[headers]]
-  for = "/assets/*"
-  [headers.values]
-    Accept-Ranges = "bytes"
+[[edge_functions]]
+  path = "/*"
+  function = "set-headers"
