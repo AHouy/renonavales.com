@@ -9,8 +9,9 @@ import useKeyPress from "../components/common/use-key-press"
 
 import * as styles from "../components/magazine.module.css"
 
-function Magazine({ i, title, file, numPages, setNumPages, offset }) {
+function Magazine({ title, file }) {
   const [pageNumber, setPageNumber] = React.useState(1)
+  const [numPages, setNumPages] = React.useState(1)
   /* Handling switching pages through gestures */
   // Page switching with arrow keys
   const leftPress = useKeyPress("ArrowLeft")
@@ -29,7 +30,7 @@ function Magazine({ i, title, file, numPages, setNumPages, offset }) {
 
   /* Handle the logic for switching pages */
   function onDocumentLoadSuccess({ numPages }) {
-    setNumPages(i, numPages)
+    setNumPages(numPages)
   }
 
   const handlePrevPage = () =>
@@ -81,7 +82,7 @@ function Magazine({ i, title, file, numPages, setNumPages, offset }) {
         ‹
       </button>
       <span>
-        {pageNumber + offset} of {numPages + offset}
+        {pageNumber} of {numPages}
       </span>
       <button
         disabled={pageNumber === numPages}
@@ -95,8 +96,6 @@ function Magazine({ i, title, file, numPages, setNumPages, offset }) {
 
   return (
     <div ref={containerRef}>
-      <h3>{title}</h3>
-
       <div
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
@@ -113,13 +112,6 @@ function Magazine({ i, title, file, numPages, setNumPages, offset }) {
 }
 
 const MagazineDocument = ({ title, file, buy, documents }) => {
-  const [numPages, setNumPages] = React.useState(
-    documents.reduce((a, x, i) => ({ ...a, [i]: 0 }), {})
-  )
-
-  const childrenSetNumPages = (i, numPages) =>
-    setNumPages(oldNumPages => ({ ...oldNumPages, [i]: numPages }))
-
   return (
     <section className="position-relative mb-3">
       <h2>{title}</h2>
@@ -131,22 +123,7 @@ const MagazineDocument = ({ title, file, buy, documents }) => {
           Buy
         </a>
       ) : null}
-      {documents?.length &&
-        documents.map((document, i) => {
-          let offset = 0
-          for (let j = 0; j < i; j++) offset += numPages[j]
-
-          return (
-            <Magazine
-              key={i}
-              i={i}
-              {...document}
-              numPages={numPages[i]}
-              setNumPages={childrenSetNumPages}
-              offset={offset}
-            />
-          )
-        })}
+      <Magazine title={title} file={file} />
     </section>
   )
 }
@@ -167,7 +144,9 @@ const MagazinePage = ({ data }) => {
       </p>
       {collections.map(
         (collection, i) =>
-          isClient && <MagazineDocument key={i} {...collection} />
+          isClient && (
+            <MagazineDocument key={collection.title} {...collection} />
+          )
       )}
     </Layout>
   )
@@ -189,10 +168,6 @@ export const pageQuery = graphql`
             title
             file
             buy
-            documents {
-              title
-              file
-            }
           }
         }
       }
