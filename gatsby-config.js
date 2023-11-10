@@ -10,7 +10,7 @@ module.exports = {
       "I am an ambitious, competitive and highly motivated individual who does not settle for average. I pride myself on being efficient, creative and an avid thinker outside the box.",
     siteUrl: "https://itsrenowned.com",
     image: "/assets/renowned-planets.png",
-    twitterUsername: "@renosregions",
+    twitterUsername: "@itsrenowned",
   },
   plugins: [
     "gatsby-plugin-image",

@@ -11,11 +11,11 @@ import {
 const socials = [
   {
     icon: <FaTwitter />,
-    url: "https://twitter.com/renosregions",
+    url: "https://twitter.com/itsrenowned",
   },
   {
     icon: <FaInstagram />,
-    url: "https://www.instagram.com/noir.renoir/",
+    url: "https://www.instagram.com/itsrenowned/",
   },
   {
     icon: <FaSpotify />,
