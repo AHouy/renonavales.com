@@ -112,7 +112,7 @@ class Player extends React.Component {
     return (
       <header className="position-relative-zindex">
         <Row>
-          <Col xs={12} md={5}>
+          <Col xs={12} md={6}>
             <div className="text-start">
               {/* Song Information */}
               <div className="mb-2">
@@ -124,7 +124,7 @@ class Player extends React.Component {
                 ) : null}
               </div>
               {/* Elapsed Time */}
-              <div className="row text-muted" style={{ fontSize: "10px" }}>
+              <div className="row text-muted text-small">
                 <div className="col">
                   {currentTimeMinutes}:
                   {currentTimeSeconds < 10
