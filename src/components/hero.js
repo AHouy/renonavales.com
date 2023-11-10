@@ -71,7 +71,7 @@ const Hero = () => {
           alt="Logo"
         />
         <h1 className="glow">
-          <Link to="/magazine/">{title}</Link>
+          <Link to="/mercury/">{title}</Link>
         </h1>
         <p className="mt-3 mb-5">
           {timerComponents.length ? (

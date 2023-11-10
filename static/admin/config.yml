@@ -165,6 +165,25 @@ collections:
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Google Drive Link", name: "file", widget: "string", comment: "Copy and paste the Google Drive link and make sure it ends with '/preview'" }
               - { label: "Buy", name: "buy", widget: "string", required: false }
+      - name: "Mercury"
+        label: "Mercury"
+        file: "content/mercury.md"
+        fields: # The fields for each document, usually in front matter
+          - label: "Layout"
+            name: "layout"
+            widget: "hidden"
+            default: "magazine"
+          - label: "Title"
+            name: "title"
+            widget: "string"
+            default: "Mercury"
+          - label: "Collections"
+            name: "collections"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Google Drive Link", name: "file", widget: "string", comment: "Copy and paste the Google Drive link and make sure it ends with '/preview'" }
+              - { label: "Buy", name: "buy", widget: "string", required: false }
   - name: "misc"
     label: "Miscellaneous"
     files:
