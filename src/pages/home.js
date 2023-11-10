@@ -58,35 +58,37 @@ const Home = ({ location }) => {
     <>
       <Layout location={location}>
         <Seo title={"Home"} />
-        <Hero />
-        <Row
-          className="align-items-center"
-          style={{ minHeight: "25vh" }}
-          as="nav"
-        >
-          {navLinks.map((navLink, i) => (
-            <Col key={i} xs="6" md="4" className="mb-3">
-              {navLink.url.includes("https") ? (
-                <a
-                  href={navLink.url}
-                  className="hvr-bob"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {navLink.icon}
-                  <br />
-                  <span className="nav-a">{navLink.title}</span>
-                </a>
-              ) : (
-                <Link to={navLink.url} className="hvr-bob">
-                  {navLink.icon}
-                  <br />
-                  <span className="nav-a">{navLink.title}</span>
-                </Link>
-              )}
-            </Col>
-          ))}
-        </Row>
+        <div className="d-flex flex-column justify-content-center flex-fill">
+          <Hero />
+          <Row
+            className="align-items-center"
+            style={{ minHeight: "25vh" }}
+            as="nav"
+          >
+            {navLinks.map((navLink, i) => (
+              <Col key={i} xs="6" md="4" className="mb-3">
+                {navLink.url.includes("https") ? (
+                  <a
+                    href={navLink.url}
+                    className="hvr-bob"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {navLink.icon}
+                    <br />
+                    <span className="nav-a">{navLink.title}</span>
+                  </a>
+                ) : (
+                  <Link to={navLink.url} className="hvr-bob">
+                    {navLink.icon}
+                    <br />
+                    <span className="nav-a">{navLink.title}</span>
+                  </Link>
+                )}
+              </Col>
+            ))}
+          </Row>
+        </div>
       </Layout>
     </>
   )

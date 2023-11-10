@@ -8,11 +8,9 @@ import MusicCarousel from "../components/music-carousel"
 import Content, { HTMLContent } from "../components/content"
 
 const MusicPageTemplate = ({
-  content,
   contentComponent,
   pageContext,
   artists,
-  title,
 }) => {
   let currentIndex = 0
   for (let i = 0; i < artists.length; i++)
@@ -30,11 +28,10 @@ const MusicPageTemplate = ({
       <Seo
         title={
           pageContext.slug === "/music/"
-            ? title
+            ? "Music"
             : currentArtist.frontmatter.title + " | Music"
         }
       />
-      <PageContent content={content} />
       <MusicCarousel artists={artists} index={index} setIndex={setIndex} />
       <h2>{currentArtist.frontmatter.title}</h2>
       <PageContent content={currentArtist.html} />
@@ -51,17 +48,14 @@ MusicPageTemplate.propTypes = {
 }
 
 const MusicPage = ({ data, pageContext }) => {
-  const { frontmatter, html } = data.markdownRemark
   const artists = data.allMarkdownRemark.nodes
 
   return (
     <Layout title={"Music"}>
       <MusicPageTemplate
-        content={html}
         contentComponent={HTMLContent}
         artists={artists}
         pageContext={pageContext}
-        {...frontmatter}
       />
     </Layout>
   )
@@ -77,16 +71,6 @@ export default MusicPage
 
 export const pageQuery = graphql`
   query Music {
-    markdownRemark(
-      fileAbsolutePath: { regex: "/(music)/" }
-      fields: { slug: { eq: "/music/" } }
-    ) {
-      id
-      html
-      frontmatter {
-        title
-      }
-    }
     allMarkdownRemark(
       filter: {
         fileAbsolutePath: { regex: "/(music)/" }

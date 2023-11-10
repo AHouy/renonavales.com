@@ -40,7 +40,7 @@ const IndexPage = ({ location }) => {
   return (
     <Layout location={location}>
       <Seo title={"Landing Page"} />
-      <Row className="h-100">
+      <Row className="h-100 flex-fill">
         <Col className="my-auto">
           <h1
             className="glow position-relative-zindex"

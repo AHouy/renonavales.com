@@ -11,7 +11,6 @@ const VideosPageTemplate = ({
   categories,
   location,
   pageContext,
-  title,
 }) => {
   // Get the current category
   let currentIndex = 0
@@ -59,7 +58,7 @@ const VideosPageTemplate = ({
       <Seo
         title={
           pageContext.slug === "/videos/"
-            ? title
+            ? "Videos"
             : categories[activeKey].frontmatter.title + " | Videos"
         }
       />
@@ -103,15 +102,12 @@ const VideosPageTemplate = ({
 }
 
 const VideosPage = ({ data, location, pageContext }) => {
-  const { frontmatter } = data.markdownRemark
-
   return (
     <Layout title={"Videos"}>
       <VideosPageTemplate
         categories={data.allMarkdownRemark.nodes}
         location={location}
         pageContext={pageContext}
-        {...frontmatter}
       />
     </Layout>
   )
@@ -121,16 +117,6 @@ export default VideosPage
 
 export const pageQuery = graphql`
   query Videos {
-    markdownRemark(
-      fileAbsolutePath: { regex: "/(videos)/" }
-      fields: { slug: { eq: "/videos/" } }
-    ) {
-      id
-      html
-      frontmatter {
-        title
-      }
-    }
     allMarkdownRemark(
       filter: {
         fileAbsolutePath: { regex: "/(videos)/" }
