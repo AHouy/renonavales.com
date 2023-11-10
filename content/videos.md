@@ -1,7 +1,7 @@
 ---
 layout: videos
 templateKey: videos-page
-title: Videos
+title: "Artist Portfolios "
 categories:
   - title: Pre-Texas
     videos: []
