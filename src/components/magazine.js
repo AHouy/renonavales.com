@@ -109,6 +109,12 @@ function Magazine({ title, file }) {
 }
 
 const MagazineDocument = ({ title, file, buy }) => {
+  const [isClient, setIsClient] = React.useState(false)
+
+  React.useEffect(() => {
+    setIsClient(true)
+  }, [])
+  
   return (
     <>
       <h2 className="mt-3">{title}</h2>
@@ -136,7 +142,7 @@ const MagazineDocument = ({ title, file, buy }) => {
         allow="autoplay"
         className="flex-fill mb-3"
       /> */}
-      <Magazine title={title} file={file} />
+      {isClient && <Magazine title={title} file={file} />}
     </>
   )
 }
