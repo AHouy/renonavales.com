@@ -58,7 +58,7 @@ const BlogPost = ({ frontmatter, html }) => {
           {date.getTime() > lastWeek ? <NewBadge /> : null}
         </h2>
         <div className="border-bottom w-25 mb-3"></div>
-        {frontmatter.carousels.map((carousel, i) => (
+        {frontmatter.carousels && frontmatter.carousels.map((carousel, i) => (
           <div className="mb-3">
             <h4>{carousel.title}</h4>
             <p>{carousel.description}</p>
