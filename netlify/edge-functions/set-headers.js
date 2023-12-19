@@ -51,6 +51,8 @@ export default async (request, context) => {
   if (acceptRangeContentTypes.includes(contentType)) {
     response.headers.set("Accept-Ranges", "bytes")
     response.headers.set("Content-Encoding", "identity")
+
+    response.headers.set("Content-Length", response.headers.get("x-goog-stored-content-length"));
   }
 
   return response
