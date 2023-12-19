@@ -49,7 +49,7 @@ const navLinks = [
   {
     title: "Shop",
     icon: <FaShoppingCart className="nav-icon" />,
-    url: "https://square.link/u/vkGnn1IR",
+    url: "https://itsrenowned.square.site/",
   },
 ]
 
