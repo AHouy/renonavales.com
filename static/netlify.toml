@@ -1,0 +1,6 @@
+[[redirects]]
+  from = "/files/*"
+  to = "https://storage.googleapis.com/itsrenowned/:splat"
+  status = 200
+  force = true
+  headers = {Accept-Encoding = "identity"}
