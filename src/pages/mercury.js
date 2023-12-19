@@ -9,7 +9,7 @@ import Seo from "../components/seo"
 import MagazineDocument from "../components/magazine"
 
 const MercuryPage = ({ data }) => {
-  const [authenticated, setAuthenticated] = React.useState(false)
+  const [authenticated, setAuthenticated] = React.useState(true)
   const [password, setPassword] = React.useState("")
   const [incorrectPassword, setIncorrectPassword] = React.useState(false)
   const { collections, title } = data.allMarkdownRemark.nodes[0].frontmatter
