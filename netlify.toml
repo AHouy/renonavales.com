@@ -1,7 +1,3 @@
-[[edge_functions]]
-  path = "/files/*"
-  function = "set-headers"
-
 [[redirects]]
   from = "/files/*"
   to = "https://storage.googleapis.com/itsrenowned/:splat"
