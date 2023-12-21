@@ -7,6 +7,8 @@
   Gatsby minimal starter
 </h1>
 
+gs -dBATCH -dNOPAUSE -sDEVICE=png16m -r300 -dUseCropBox -sOutputFile="static/assets/The Raffle/The Raffle-%03d.png" "static/assets/The Raffle/RENOWNED - The Raffle.pdf"
+
 ## 🚀 Quick start
 
 1.  **Create a Gatsby site.**

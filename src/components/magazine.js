@@ -1,14 +1,13 @@
 import * as React from "react"
-import { Document, Page } from "react-pdf/dist/esm/entry.webpack"
 import useIntersectionObserver from "@react-hook/intersection-observer"
 
 import useKeyPress from "../components/common/use-key-press"
 
 import * as styles from "../components/magazine.module.css"
 
-function Magazine({ title, file }) {
+function Magazine({ title, file, pages }) {
   const [pageNumber, setPageNumber] = React.useState(1)
-  const [numPages, setNumPages] = React.useState(1)
+  const [numPages] = React.useState(pages ? pages.length : 0)
   /* Handling switching pages through gestures */
   // Page switching with arrow keys
   const leftPress = useKeyPress("ArrowLeft")
@@ -23,11 +22,6 @@ function Magazine({ title, file }) {
   const { isIntersecting } = useIntersectionObserver(containerRef)
   if (isIntersecting && !lockRef.current) {
     lockRef.current = true
-  }
-
-  /* Handle the logic for switching pages */
-  function onDocumentLoadSuccess({ numPages }) {
-    setNumPages(numPages)
   }
 
   const handlePrevPage = () =>
@@ -98,23 +92,25 @@ function Magazine({ title, file }) {
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
       >
-        <Document file={file} onLoadSuccess={onDocumentLoadSuccess}>
-          {pageControls}
-          <Page pageNumber={pageNumber} renderTextLayer={false} scale={1.5} />
-          {pageControls}
-        </Document>
+        {pageControls}
+        <img
+          src={pages[pageNumber]}
+          className="d-block w-100"
+          alt={`${title} page ${pageNumber}`}
+        />
+        {pageControls}
       </div>
     </div>
   )
 }
 
-const MagazineDocument = ({ title, file, buy }) => {
+const MagazineDocument = ({ title, file, buy, pages }) => {
   const [isClient, setIsClient] = React.useState(false)
 
   React.useEffect(() => {
     setIsClient(true)
   }, [])
-  
+
   return (
     <>
       <h2 className="mt-3">{title}</h2>
@@ -133,16 +129,7 @@ const MagazineDocument = ({ title, file, buy }) => {
         </div>
       </div>
 
-      {/* <iframe
-        title={title}
-        src={file}
-        width="100%"
-        style={{ minHeight: "50vh" }}
-        // height="100%"
-        allow="autoplay"
-        className="flex-fill mb-3"
-      /> */}
-      {isClient && <Magazine title={title} file={file} />}
+      {isClient && <Magazine title={title} file={file} pages={pages} />}
     </>
   )
 }

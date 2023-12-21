@@ -36,6 +36,7 @@ export const pageQuery = graphql`
             title
             file
             buy
+            pages
           }
         }
       }
