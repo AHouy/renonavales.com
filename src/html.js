@@ -24,7 +24,7 @@ export default function HTML(props) {
         <div key={`loader`} id="___loader" className="flex-column">
           <h3 className="my-auto">Loading...</h3>
         </div>
-        <audio id="player" />
+        {/* <audio id="player" /> */}
         {props.postBodyComponents}
       </body>
     </html>

@@ -13,7 +13,7 @@ const useWrapPageElement = ({ element, props }) => {
       <main id="wrapper">
         <div id="container">
           <Container>
-            <Player />
+            {/* <Player /> */}
             {element}
             <Footer />
           </Container>
