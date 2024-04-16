@@ -267,4 +267,6 @@ collections:
       - /assets/The Raffle/The Raffle-124.png
       - /assets/The Raffle/The Raffle-125.png
       - /assets/The Raffle/The Raffle-126.png
+  - title: Earth
+    file: https://drive.google.com/file/d/1V1i-4L9ELzsqS4ZletXDNQ0WqiYuSkjL/view?usp=sharing
 ---
